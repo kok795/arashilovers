@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARASHI LOVERS | 嵐大好きな人の公式ファンサイト</title>
+  <style>
+    /* ベース設定 */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+      color: #222;
+      background-color: #fafafa;
+      line-height: 1.7;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* 5色のメンバーカラーライン */
+    .color-bar {
+      display: flex;
+      height: 5px;
+      width: 100%;
+    }
+    .c-blue   { flex: 1; background-color: #0068b7; }
+    .c-red    { flex: 1; background-color: #e60012; }
+    .c-green  { flex: 1; background-color: #009944; }
+    .c-yellow { flex: 1; background-color: #f39800; }
+    .c-purple { flex: 1; background-color: #8f3f96; }
+
+    /* ヘッダー・ナビゲーション */
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #eaeaea;
+      z-index: 100;
+    }
+    .header-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+    }
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+      transition: 0.2s;
+    }
+    nav a:hover {
+      border-bottom-color: #222;
+    }
+
+    /* HOME（メインビジュアル） */
+    #home {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      color: #fff;
+      text-align: center;
+      padding: 100px 20px;
+    }
+    #home h1 {
+      font-size: 2.2rem;
+      letter-spacing: 0.12em;
+      margin-bottom: 16px;
+    }
+    #home p {
+      font-size: 1rem;
+      opacity: 0.9;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* 共通セクションスタイル */
+    section {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 70px 20px;
+      border-bottom: 1px solid #e5e5e5;
+    }
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .section-sub {
+      display: block;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #777;
+      margin-bottom: 40px;
+    }
+
+    /* NEWS */
+    .news-list {
+      list-style: none;
+    }
+    .news-item {
+      display: flex;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid #eee;
+      align-items: baseline;
+    }
+    .news-date {
+      font-size: 0.85rem;
+      color: #666;
+      min-width: 95px;
+    }
+    .news-tag {
+      font-size: 0.72rem;
+      font-weight: bold;
+      padding: 2px 8px;
+      border-radius: 3px;
+      background: #222;
+      color: #fff;
+    }
+
+    /* MOVIE & DISCOGRAPHY カードグリッド */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #eaeaea;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    .card-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: bold;
+      color: #0068b7;
+      margin-bottom: 6px;
+    }
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+    .card p {
+      font-size: 0.88rem;
+      color: #555;
+    }
+
+    /* BIOGRAPHY */
+    .bio-box {
+      background: #fff;
+      border: 1px solid #eaeaea;
+      border-radius: 8px;
+      padding: 30px;
+    }
+    .bio-box h3 {
+      margin-bottom: 12px;
+      font-size: 1.15rem;
+    }
+    .bio-history {
+      margin-top: 24px;
+      padding-left: 18px;
+      border-left: 3px solid #222;
+    }
+    .bio-history li {
+      list-style: none;
+      margin-bottom: 12px;
+      font-size: 0.92rem;
+    }
+
+    /* フッター */
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      font-size: 0.8rem;
+      color: #777;
+    }
+
+    /* スマホ表示調整 */
+    @media (max-width: 600px) {
+      #home h1 { font-size: 1.6rem; }
+      nav ul { gap: 12px; }
+      nav a { font-size: 0.78rem; }
+      .news-item { flex-direction: column; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- メンバーカラーバー -->
+  <div class="color-bar">
+    <div class="c-blue"></div>
+    <div class="c-red"></div>
+    <div class="c-green"></div>
+    <div class="c-yellow"></div>
+    <div class="c-purple"></div>
+  </div>
+
+  <!-- ヘッダー・メニュー -->
+  <header>
+    <div class="header-inner">
+      <div class="logo"><a href="#home">ARASHI LOVERS</a></div>
+      <nav>
+        <ul>
+          <li><a href="#home">HOME</a></li>
+          <li><a href="#movie">MOVIE</a></li>
+          <li><a href="#discography">DISCOGRAPHY</a></li>
+          <li><a href="#news">NEWS</a></li>
+          <li><a href="#biography">BIOGRAPHY</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HOME -->
+  <div id="home">
+    <h1>ARASHI LOVERS</h1>
+    <p>5人の音楽・ライブ・輝きを記録し続ける、嵐大好きな人のファンサイト</p>
+  </div>
+
+  <!-- MOVIE -->
+  <section id="movie">
+    <h2 class="section-title">MOVIE</h2>
+    <span class="section-sub">ライブ映像・おすすめの円盤レビュー</span>
+    <div class="grid">
+      <div class="card">
+        <span class="card-label">LIVE Blu-ray / DVD</span>
+        <h3>ARASHI Anniversary Tour 5×20</h3>
+        <p>全50公演の集大成。5人の絆と会場の一体感が詰まった永久保存版ライブ映像の感想ページです。</p>
+      </div>
+      <div class="card">
+        <span class="card-label">LIVE Blu-ray / DVD</span>
+        <h3>アラフェス 2020 at 国立競技場</h3>
+        <p>ファンのリクエスト曲で構成された特別なステージ。演出のスケールと熱量を語ります。</p>
+      </div>
+      <div class="card">
+        <span class="card-label">LIVE Blu-ray / DVD</span>
+        <h3>ARASHI LIVE TOUR 2017-2018「untitled」</h3>
+        <p>組曲「Song for you」をはじめ、ライブ構成の完成度が際立つ名盤レビュー。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DISCOGRAPHY -->
+  <section id="discography">
+    <h2 class="section-title">DISCOGRAPHY</h2>
+    <span class="section-sub">好きなシングル・アルバム・名曲アーカイブ</span>
+    <div class="grid">
+      <div class="card">
+        <span class="card-label">SINGLE</span>
+        <h3>A・RA・SHI（1999）</h3>
+        <p>すべてが始まったデビュー曲。いつ聴いても原点に返れる大切な1曲。</p>
+      </div>
+      <div class="card">
+        <span class="card-label">SINGLE</span>
+        <h3>Love so sweet / Happiness（2007）</h3>
+        <p>笑顔と元気をくれる王道ソング。ライブで盛り上がる定番の輝き。</p>
+      </div>
+      <div class="card">
+        <span class="card-label">ALBUM</span>
+        <h3>5×20 All the BEST!! 1999-2019</h3>
+        <p>20年間の軌跡が詰まったベストアルバム。お気に入りの収録曲ピックアップ。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section id="news">
+    <h2 class="section-title">NEWS</h2>
+    <span class="section-sub">サイト更新情報・推し活メモ</span>
+    <ul class="news-list">
+      <li class="news-item">
+        <span class="news-date">2026.12.23</span>
+        <span class="news-tag">INFO</span>
+        <span>公式ファンサイト「arashilovers.com」を公開しました！</span>
+      </li>
+      <li class="news-item">
+        <span class="news-date">2026.12.23</span>
+        <span class="news-tag">MOVIE</span>
+        <span>ライブ映像レビューのコーナーを追加しました。</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- BIOGRAPHY -->
+  <section id="biography">
+    <h2 class="section-title">BIOGRAPHY</h2>
+    <span class="section-sub">管理人プロフィール・推し活の歩み</span>
+    <div class="bio-box">
+      <h3>管理人について</h3>
+      <p>嵐5人の音楽とステージが大好きで、好きな作品や思い出を自分の言葉で残すためにこのサイトを立ち上げました。</p>
+      <ul class="bio-history">
+        <li><strong>推し始めたきっかけ：</strong>ドラマや音楽番組で見た5人の空気感とライブ映像に惹かれたこと</li>
+        <li><strong>好きなこと：</strong>歴代ライブBlu-ray鑑賞、名曲の歌詞考察、5人それぞれの活動の応援</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- フッター -->
+  <footer>
+    <p>※当サイトは個人が運営する非公式ファンサイトです。各公式サイト・事務所とは一切関係ありません。</p>
+    <p style="margin-top: 8px;">&copy; 2026 ARASHI LOVERS</p>
+  </footer>
+
+</body>
+</html>
