@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARASHI LOVERS | 嵐大好きな人の公式ファンサイト</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body oncontextmenu="return false;" onselectstart="return false;" oncopy="return false;">
+
+  <div class="color-bar">
+    <div class="c-blue"></div><div class="c-red"></div><div class="c-green"></div><div class="c-yellow"></div><div class="c-purple"></div>
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <img src="favicon.png" alt="アイコン">
+        <span>ARASHI LOVERS</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html" class="active">HOME</a></li>
+          <li><a href="movie.html">MOVIE</a></li>
+          <li><a href="discography.html">DISCOGRAPHY</a></li>
+          <li><a href="news.html">NEWS</a></li>
+          <li><a href="biography.html">BIOGRAPHY</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>ARASHI LOVERS</h1>
+      <p>5人の音楽・ライブ・輝きを記録し続ける、嵐大好きな人のファンサイト</p>
+    </div>
+
+    <div class="page-container">
+      <h2 class="section-title">LATEST NEWS</h2>
+      <span class="section-sub">最新の更新情報</span>
+      <ul class="news-list">
+        <li class="news-item">
+          <span class="news-date">2026.12.23</span>
+          <span class="news-tag">INFO</span>
+          <span>サイトをリニューアルし、各コンテンツを専用ページに分けました！</span>
+        </li>
+        <li class="news-item">
+          <span class="news-date">2026.12.23</span>
+          <span class="news-tag">OPEN</span>
+          <span>公式ファンサイト「arashilovers.com」を公開しました。</span>
+        </li>
+      </ul>
+      <div style="text-align: center;">
+        <a href="news.html" class="btn-more">VIEW ALL NEWS</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>※当サイトは個人が運営する非公式ファンサイトです。各公式サイト・事務所とは一切関係ありません。</p>
+    <p style="margin-top: 8px;">&copy; 2026 ARASHI LOVERS</p>
+  </footer>
+</body>
+</html>
