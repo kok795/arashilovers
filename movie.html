@@ -262,6 +262,19 @@
         ? '-0:00'
         : `-${Math.floor(Math.max(0, s) / 60)}:${String(Math.floor(Math.max(0, s) % 60)).padStart(2, '0')}`;
 
+      // 全画面解除時に画面の向きロックを元に戻す
+      const handleFullscreenChange = () => {
+        if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+          if (screen.orientation && screen.orientation.unlock) {
+            try {
+              screen.orientation.unlock();
+            } catch (e) {}
+          }
+        }
+      };
+      document.addEventListener('fullscreenchange', handleFullscreenChange);
+      document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
+
       players.forEach(p => {
         if (p.querySelector('.center-play-btn')) return;
 
@@ -308,12 +321,35 @@
         const v = p.querySelector('video');
         const srcEl = v.querySelector('source');
 
+        // 横向き全画面を開く共通関数
+        const enterLandscapeFullscreen = async () => {
+          try {
+            // Android / Chrome 等：カスタムプレイヤーごと全画面＋横画面ロック
+            if (p.requestFullscreen) {
+              await p.requestFullscreen();
+              if (screen.orientation && screen.orientation.lock) {
+                await screen.orientation.lock('landscape').catch(() => {});
+              }
+            } else if (p.webkitRequestFullscreen) {
+              await p.webkitRequestFullscreen();
+              if (screen.orientation && screen.orientation.lock) {
+                await screen.orientation.lock('landscape').catch(() => {});
+              }
+            } else if (v.webkitEnterFullscreen) {
+              // iPhone Safari：標準プレイヤーを全画面表示（16:9動画は自動で横向き）
+              v.webkitEnterFullscreen();
+            }
+          } catch (err) {
+            console.error('全画面エラー:', err);
+          }
+        };
+
         const tog = async e => {
           e.preventDefault();
           e.stopPropagation();
           const srcUrl = srcEl ? srcEl.getAttribute('src') : v.currentSrc;
           if (!srcUrl || !srcUrl.includes('.mp4')) {
-            alert('動画ファイルのURLが正しく設定されていません: ' + srcUrl);
+            alert('動画ファイルのURLが正しく設定されていません');
             return;
           }
           if (v.paused) {
@@ -327,6 +363,10 @@
                 v.load();
               }
               await v.play();
+              // スマホ（画面幅768px以下）で再生開始したら自動で横向き全画面にする
+              if (window.innerWidth <= 768 && !document.fullscreenElement && !document.webkitFullscreenElement) {
+                await enterLandscapeFullscreen();
+              }
             } catch (err) {
               alert('再生できませんでした: ' + err.message);
             }
@@ -368,17 +408,11 @@
         };
         fBtn.onclick = async e => {
           e.stopPropagation();
-          try {
-            if (!document.fullscreenElement && !document.webkitFullscreenElement) {
-              if (p.requestFullscreen) await p.requestFullscreen();
-              else if (p.webkitRequestFullscreen) p.webkitRequestFullscreen();
-              else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
-            } else {
-              if (document.exitFullscreen) await document.exitFullscreen();
-              else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
-            }
-          } catch (err) {
-            console.error('全画面エラー:', err);
+          if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+            await enterLandscapeFullscreen();
+          } else {
+            if (document.exitFullscreen) await document.exitFullscreen();
+            else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
           }
         };
       });
