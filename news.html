@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>【ページ名】 | 嵐大好きな人公式サイト</title>
+<meta name="description" content="ARASHI LOVERS - 嵐の音楽と記憶を辿るファンサイト">
+<link rel="icon" href="/favicon.ico">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <a href="index.html" class="logo">ARASHI <span>LOVERS</span></a>
+  <nav class="navigation">
+    <a href="index.html">HOME</a>
+    <a href="news" class="active">NEWS</a>
+    <a href="discography">DISCOGRAPHY</a>
+    <a href="biography">BIOGRAPHY</a>
+    <a href="movie">MOVIE</a>
+  </nav>
+</header>
+
+<main class="page-container">
+  <section class="page-heading">
+    <h1>NEWS</h1>
+    <p>INFORMATION & ARCHIVE</p>
+  </section>
+
+  <!-- ここに各ページのコンテンツを追加 -->
+  <article class="content-card">
+    <p style="color:#b18435; font-size:12px;">2026.05.31</p>
+    <h3>タイトル</h3>
+    <p>ここに本文が入ります。</p>
+  </article>
+</main>
+
+<footer class="footer">
+  <h2>ARASHI <span>LOVERS</span></h2>
+  <p>MUSIC · HISTORY · MEMORIES</p>
+  <div class="footer-nav">
+    <a href="index.html">HOME</a>
+    <a href="news">NEWS</a>
+    <a href="discography">DISCOGRAPHY</a>
+    <a href="biography">BIOGRAPHY</a>
+    <a href="movie">MOVIE</a>
+  </div>
+  <p class="copyright">© ARASHI LOVERS. ALL RIGHTS RESERVED.</p>
+  <small>当サイトはファンによる非公式サイトです。</small>
+</footer>
+
+<script>
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('copy', e => e.preventDefault());
+document.addEventListener('cut', e => e.preventDefault());
+document.addEventListener('selectstart', e => {
+  if (!['INPUT', 'TEXTAREA'].includes(e.target.tagName)) e.preventDefault();
+});
+document.addEventListener('dragstart', e => {
+  if (['IMG', 'VIDEO'].includes(e.target.tagName)) e.preventDefault();
+});
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && ['c', 'x', 's', 'u', 'p'].includes(e.key.toLowerCase())) {
+    e.preventDefault();
+  }
+});
+</script>
+<script>
+// 右クリック禁止
+document.addEventListener('contextmenu', function(e) {
+  e.preventDefault();
+});
+
+// コピー・切り取り禁止
+document.addEventListener('copy', function(e) {
+  e.preventDefault();
+});
+document.addEventListener('cut', function(e) {
+  e.preventDefault();
+});
+
+// テキスト選択禁止
+document.addEventListener('selectstart', function(e) {
+  if (!['INPUT', 'TEXTAREA'].includes(e.target.tagName)) {
+    e.preventDefault();
+  }
+});
+
+// 画像・動画のドラッグ禁止
+document.addEventListener('dragstart', function(e) {
+  if (['IMG', 'VIDEO'].includes(e.target.tagName)) {
+    e.preventDefault();
+  }
+});
+
+// ショートカットキー禁止（コピー・切り取り・保存・ソース表示・印刷・検証ツール）
+document.addEventListener('keydown', function(e) {
+  if (e.ctrlKey || e.metaKey) {
+    if (['c', 'x', 's', 'u', 'p'].includes(e.key.toLowerCase())) {
+      e.preventDefault();
+    }
+    if (e.shiftKey && ['i', 'j', 'c'].includes(e.key.toLowerCase())) {
+      e.preventDefault();
+    }
+  }
+  if (e.key === 'F12') {
+    e.preventDefault();
+  }
+});
+</script>
+</body>
+</html>
