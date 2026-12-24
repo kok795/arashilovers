@@ -10,26 +10,60 @@
 <link rel="apple-touch-icon" sizes="180x180" href="https://cloudinary.com">
 <link rel="stylesheet" href="style.css?v=3">
 <style>
+  /* ページ上部バナーのデザイン */
+  .page-banner {
+    background: linear-gradient(135deg, #0a1931 0%, #162b4d 60%, #0a1931 100%);
+    border-bottom: 2px solid #d4af37;
+    padding: 48px 20px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  }
+  .page-banner h1 {
+    color: #d4af37;
+    font-size: 2.2rem;
+    letter-spacing: 0.15em;
+    margin: 0 0 8px;
+  }
+  .page-banner p {
+    color: #e0e6ed;
+    font-size: 0.95rem;
+    letter-spacing: 0.1em;
+    margin: 0;
+  }
+
+  /* セクション・グリッド・カード */
   .movie-section { max-width: 1200px; margin: 40px auto 60px; padding: 0 20px; }
   .movie-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 32px; }
   .movie-card { background: rgba(15, 25, 50, 0.85); border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); }
+
+  /* 動画プレイヤー */
   .custom-video-player { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; overflow: hidden; user-select: none; }
   .custom-video-player:fullscreen, .custom-video-player:-webkit-full-screen { width: 100vw; height: 100vh; aspect-ratio: auto; border-radius: 0; }
   .custom-video-player video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; cursor: pointer; }
   .custom-video-player video::-webkit-media-controls { display: none !important; }
+
+  /* 中央再生ボタン＆下部バー */
   .center-play-btn { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 92px; height: 56px; background: rgba(45, 45, 45, 0.65); border: 1.5px solid rgba(255, 255, 255, 0.85); border-radius: 16px; display: flex; align-items: center; justify-content: center; cursor: pointer; backdrop-filter: blur(3px); transition: 0.2s; z-index: 5; }
   .center-play-btn:hover { background: rgba(20, 20, 20, 0.85); transform: translate(-50%, -50%) scale(1.06); }
   .custom-video-player.is-playing .center-play-btn { opacity: 0; pointer-events: none; }
   .custom-controls { position: absolute; bottom: 0; left: 0; right: 0; height: 44px; padding: 0 12px; background: linear-gradient(transparent, rgba(0, 0, 0, 0.85)); display: flex; align-items: center; gap: 10px; opacity: 0; transition: opacity 0.25s; z-index: 6; }
   .custom-video-player:hover .custom-controls, .custom-video-player.is-playing .custom-controls { opacity: 1; }
   .ctrl-btn { background: none; border: none; padding: 4px; cursor: pointer; display: flex; align-items: center; color: #fff; opacity: 0.9; }
-  .ctrl-btn:hover { opacity: 1; }
   .seek-bar { flex: 1; -webkit-appearance: none; appearance: none; height: 4px; background: rgba(255, 255, 255, 0.35); border-radius: 2px; cursor: pointer; }
   .seek-bar::-webkit-slider-thumb { -webkit-appearance: none; width: 13px; height: 13px; border-radius: 50%; background: #fff; }
   .time-remaining { color: #fff; font-size: 13px; font-variant-numeric: tabular-nums; min-width: 46px; text-align: right; }
+
+  /* 情報欄＆青いハッシュタグ */
   .movie-info { padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; word-break: break-all; }
   .movie-info p { font-size: 0.9rem; line-height: 1.6; margin: 0; }
-  .movie-hashtags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .movie-info a { color: #4da6ff; text-decoration: underline; }
+  .movie-hashtags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .movie-hashtags span, .movie-hashtags a {
+    color: #38bdf8;
+    font-weight: 600;
+    font-size: 0.88rem;
+    text-decoration: none;
+  }
 </style>
 </head>
 <body>
@@ -44,6 +78,12 @@
   </nav>
 </header>
 
+<!-- 復活させたページ上部バナー -->
+<div class="page-banner">
+  <h1>MOVIE</h1>
+  <p>ライブ映像・ミュージックビデオ・スペシャルアーカイブ</p>
+</div>
+
 <main>
   <section class="movie-section">
     <h2 class="section-title">LIVE <span>ライブ映像</span></h2>
@@ -51,7 +91,7 @@
 
       <article class="movie-card">
         <div class="custom-video-player">
-          <video poster="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798149504/images_4.jpg" playsinline preload="metadata" oncontextmenu="return false;">
+          <video poster="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798144178/images_1.jpg" playsinline preload="metadata" oncontextmenu="return false;">
             <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798135738/snapgram.io_5i96aizksdk5.mp4" type="video/mp4">
           </video>
         </div>
@@ -65,7 +105,7 @@
 
       <article class="movie-card">
         <div class="custom-video-player">
-          <video poster="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798149566/images_5.jpg" playsinline preload="metadata" oncontextmenu="return false;">
+          <video poster="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798144127/images.jpg" playsinline preload="metadata" oncontextmenu="return false;">
             <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798116095/snapgram.io_ur5zt6sqp67w.mp4" type="video/mp4">
           </video>
         </div>
@@ -79,7 +119,7 @@
 
       <article class="movie-card">
         <div class="custom-video-player">
-          <video poster="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798149648/images_6.jpg" playsinline preload="metadata" oncontextmenu="return false;">
+          <video poster="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798144357/images_2.jpg" playsinline preload="metadata" oncontextmenu="return false;">
             <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798106883/snapgram.io_ud76yhl55x1s.mp4" type="video/mp4">
           </video>
         </div>
@@ -91,6 +131,8 @@
         </div>
       </article>
 
+    </div>
+  </section>
       <article class="movie-card">
         <div class="custom-video-player">
           <video poster="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798145625/ff4b2b14b8ea10b71b5cf1c60fbb0f9870fb628e2aa52546e5122b9dc00c3d76._SX1080_FMjpg_.jpg" playsinline preload="metadata" oncontextmenu="return false;">
@@ -316,14 +358,26 @@ document.addEventListener('DOMContentLoaded', () => {
     p.append(cBtn, bar);
 
     const v = p.querySelector('video');
-    const tog = e => {
+    const srcEl = v.querySelector('source');
+
+    const tog = async e => {
       e.stopPropagation();
+      const srcUrl = srcEl ? srcEl.getAttribute('src') : '';
+      if (!srcUrl || srcUrl.includes('ここに')) {
+        alert('この動画のCloudinary URLがまだ設定されていません。');
+        return;
+      }
       if (v.paused) {
         players.forEach(o => {
           const ov = o.querySelector('video');
           if (ov !== v) ov.pause();
         });
-        v.play();
+        try {
+          if (v.readyState === 0) v.load();
+          await v.play();
+        } catch (err) {
+          console.error('再生エラー:', err);
+        }
       } else {
         v.pause();
       }
