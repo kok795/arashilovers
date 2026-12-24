@@ -5,1045 +5,374 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MOVIE | 嵐大好きな人公式サイト</title>
 <meta name="description" content="ARASHI LOVERS - 嵐のライブ映像・ミュージックビデオアーカイブ">
-<link rel="icon" type="image/png" sizes="32x32" href="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798009275/9da061aa9402d04ae3362753e6a30.jpg?v=1">
-<link rel="icon" type="image/png" sizes="192x192" href="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798009275/9da061aa9402d04ae3362753e6a30.jpg?v=1">
-<link rel="apple-touch-icon" sizes="180x180" href="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798009275/9da061aa9402d04ae3362753e6a30.jpg?v=1">
+<link rel="icon" type="image/png" sizes="32x32" href="https://cloudinary.com">
+<link rel="icon" type="image/png" sizes="192x192" href="https://cloudinary.com">
+<link rel="apple-touch-icon" sizes="180x180" href="https://cloudinary.com">
 <link rel="stylesheet" href="style.css?v=3">
-<!-- ▼ 動画を並べるグリッド枠 ▼ -->
-<div class="movie-grid">
-  <div class="movie-card">
-    <div class="custom-video-player">
-      <!-- ※重要：controls属性は絶対に書かないでください -->
-      <video class="video-element" poster="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798144178/images_1.jpg" playsinline preload="metadata" oncontextmenu="return false;">
-        <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798135738/snapgram.io_5i96aizksdk5.mp4" type="video/mp4">
-      </video>
+<style>
+  .movie-section { max-width: 1200px; margin: 40px auto 60px; padding: 0 20px; }
+  .movie-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 32px; }
+  .movie-card { background: rgba(15, 25, 50, 0.85); border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); }
+  .custom-video-player { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; overflow: hidden; user-select: none; }
+  .custom-video-player:fullscreen, .custom-video-player:-webkit-full-screen { width: 100vw; height: 100vh; aspect-ratio: auto; border-radius: 0; }
+  .custom-video-player video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; cursor: pointer; }
+  .custom-video-player video::-webkit-media-controls { display: none !important; }
+  .center-play-btn { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 92px; height: 56px; background: rgba(45, 45, 45, 0.65); border: 1.5px solid rgba(255, 255, 255, 0.85); border-radius: 16px; display: flex; align-items: center; justify-content: center; cursor: pointer; backdrop-filter: blur(3px); transition: 0.2s; z-index: 5; }
+  .center-play-btn:hover { background: rgba(20, 20, 20, 0.85); transform: translate(-50%, -50%) scale(1.06); }
+  .custom-video-player.is-playing .center-play-btn { opacity: 0; pointer-events: none; }
+  .custom-controls { position: absolute; bottom: 0; left: 0; right: 0; height: 44px; padding: 0 12px; background: linear-gradient(transparent, rgba(0, 0, 0, 0.85)); display: flex; align-items: center; gap: 10px; opacity: 0; transition: opacity 0.25s; z-index: 6; }
+  .custom-video-player:hover .custom-controls, .custom-video-player.is-playing .custom-controls { opacity: 1; }
+  .ctrl-btn { background: none; border: none; padding: 4px; cursor: pointer; display: flex; align-items: center; color: #fff; opacity: 0.9; }
+  .ctrl-btn:hover { opacity: 1; }
+  .seek-bar { flex: 1; -webkit-appearance: none; appearance: none; height: 4px; background: rgba(255, 255, 255, 0.35); border-radius: 2px; cursor: pointer; }
+  .seek-bar::-webkit-slider-thumb { -webkit-appearance: none; width: 13px; height: 13px; border-radius: 50%; background: #fff; }
+  .time-remaining { color: #fff; font-size: 13px; font-variant-numeric: tabular-nums; min-width: 46px; text-align: right; }
+  .movie-info { padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; word-break: break-all; }
+  .movie-info p { font-size: 0.9rem; line-height: 1.6; margin: 0; }
+  .movie-hashtags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+</style>
+</head>
+<body>
 
-      <!-- 1枚目画像再現：中央の角丸再生ボタン -->
-      <button type="button" class="center-play-btn" aria-label="再生">
-        <svg viewBox="0 0 24 24" fill="#ffffff" width="34" height="34">
-          <path d="M8 5.5v13l10.5-6.5z"/>
-        </svg>
-      </button>
+<header class="site-header">
+  <nav class="main-nav">
+    <a href="index.html">HOME</a>
+    <a href="news.html">NEWS</a>
+    <a href="discography.html">DISCOGRAPHY</a>
+    <a href="biography.html">BIOGRAPHY</a>
+    <a href="movie.html" class="active">MOVIE</a>
+  </nav>
+</header>
 
-      <!-- 2枚目画像再現：下部の操作バー -->
-      <div class="custom-controls">
-        <button type="button" class="ctrl-btn play-pause-btn" aria-label="再生/一時停止">
-          <svg class="icon-play" viewBox="0 0 24 24" fill="#ffffff" width="22" height="22">
-            <path d="M8 5v14l11-7z"/>
-          </svg>
-          <svg class="icon-pause" viewBox="0 0 24 24" fill="#ffffff" width="22" height="22" style="display:none;">
-            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-          </svg>
-        </button>
-
-        <button type="button" class="ctrl-btn mute-btn" aria-label="ミュート">
-          <svg class="icon-vol" viewBox="0 0 24 24" fill="#ffffff" width="22" height="22">
-            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
-          </svg>
-          <svg class="icon-mute" viewBox="0 0 24 24" fill="#ffffff" width="22" height="22" style="display:none;">
-            <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
-          </svg>
-        </button>
-
-        <input type="range" class="seek-bar" value="0" min="0" max="100" step="0.1">
-        <span class="time-remaining">-0:00</span>
-
-        <button type="button" class="ctrl-btn fullscreen-btn" aria-label="全画面">
-          <svg viewBox="0 0 24 24" fill="#ffffff" width="22" height="22">
-            <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
-          </svg>
-        </button>
-      </div>
-       <!-- LIVE セクション -->
+<main>
   <section class="movie-section">
     <h2 class="section-title">LIVE <span>ライブ映像</span></h2>
-   <div class="movie-info">
-        <span class="category">LIVE</span>
-        <h3>ARASHI - Pray[Official Live Video]</h3>
-        <p>
-        ARASHI LIVE TOUR 2017-2018 「untitled」より、「Pray」ライブ映像公開!<br>
-        </p>
-        <div class="movie-hashtags">
-          <span>#嵐</span>
-          <span>#ARASHI</span>
-          <span>#Pray</span>
-        </div>
-      </div>
-  </article>
-  </div>
-  <!-- 【動画1つ目】ここまで -->
-<!-- ▼ 動画を並べるグリッド枠 ▼ -->
-<div class="movie-grid">
-  <div class="movie-card">
-    <div class="custom-video-player">
-      <!-- ※重要：controls属性は絶対に書かないでください -->
-      <video class="video-element" poster="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798144127/images.jpg" playsinline preload="metadata" oncontextmenu="return false;">
-        <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798116095/snapgram.io_ur5zt6sqp67w.mp4" type="video/mp4">
-      </video>
+    <div class="movie-grid">
 
-      <!-- 1枚目画像再現：中央の角丸再生ボタン -->
-      <button type="button" class="center-play-btn" aria-label="再生">
-        <svg viewBox="0 0 24 24" fill="#ffffff" width="34" height="34">
-          <path d="M8 5.5v13l10.5-6.5z"/>
-        </svg>
-      </button>
-
-      <!-- 2枚目画像再現：下部の操作バー -->
-      <div class="custom-controls">
-        <button type="button" class="ctrl-btn play-pause-btn" aria-label="再生/一時停止">
-          <svg class="icon-play" viewBox="0 0 24 24" fill="#ffffff" width="22" height="22">
-            <path d="M8 5v14l11-7z"/>
-          </svg>
-          <svg class="icon-pause" viewBox="0 0 24 24" fill="#ffffff" width="22" height="22" style="display:none;">
-            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-          </svg>
-        </button>
-
-        <button type="button" class="ctrl-btn mute-btn" aria-label="ミュート">
-          <svg class="icon-vol" viewBox="0 0 24 24" fill="#ffffff" width="22" height="22">
-            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
-          </svg>
-          <svg class="icon-mute" viewBox="0 0 24 24" fill="#ffffff" width="22" height="22" style="display:none;">
-            <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
-          </svg>
-        </button>
-
-        <input type="range" class="seek-bar" value="0" min="0" max="100" step="0.1">
-        <span class="time-remaining">-0:00</span>
-
-        <button type="button" class="ctrl-btn fullscreen-btn" aria-label="全画面">
-          <svg viewBox="0 0 24 24" fill="#ffffff" width="22" height="22">
-            <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
-          </svg>
-        </button>
-      </div>
-      <!-- LIVE 追加動画 -->
-    <article class="movie-card">
-      <div class="movie-video">
-        <video controls controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false;" playsinline preload="metadata">
-          <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798116095/snapgram.io_ur5zt6sqp67w.mp4" type="video/mp4">
-        </video>
-      </div>
-      <div class="movie-info">
-        <span class="category">LIVE</span>
-        <h3>二宮和也 - メリークリスマス[Official Live Video]</h3>
-        <p>ARASHI LIVE TOUR 2014 THE DIGITALIANより、二宮和也のソロ曲「メリークリスマス」のライブ映像を公開!<br></p>
-        <div class="movie-hashtags">
-          <span>#嵐</span>
-          <span>#ARASHI</span>
-          <span>#二宮和也</span>
-          <span>#メリークリスマス</span>
-        </div>
-      </div>
-    </article>
-      <!-- 【動画2つ目】ここまで -->
-      <!-- ▼ 動画を並べるグリッド枠 ▼ -->
-<div class="movie-grid">
-  <div class="movie-card">
-    <div class="custom-video-player">
-      <!-- ※重要：controls属性は絶対に書かないでください -->
-      <video class="video-element" poster="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798144357/images_2.jpg" playsinline preload="metadata" oncontextmenu="return false;">
-        <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798106883/snapgram.io_ud76yhl55x1s.mp4" type="video/mp4">
-      </video>
-
-      <!-- 1枚目画像再現：中央の角丸再生ボタン -->
-      <button type="button" class="center-play-btn" aria-label="再生">
-        <svg viewBox="0 0 24 24" fill="#ffffff" width="34" height="34">
-          <path d="M8 5.5v13l10.5-6.5z"/>
-        </svg>
-      </button>
-
-      <!-- 2枚目画像再現：下部の操作バー -->
-      <div class="custom-controls">
-        <button type="button" class="ctrl-btn play-pause-btn" aria-label="再生/一時停止">
-          <svg class="icon-play" viewBox="0 0 24 24" fill="#ffffff" width="22" height="22">
-            <path d="M8 5v14l11-7z"/>
-          </svg>
-          <svg class="icon-pause" viewBox="0 0 24 24" fill="#ffffff" width="22" height="22" style="display:none;">
-            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-          </svg>
-        </button>
-
-        <button type="button" class="ctrl-btn mute-btn" aria-label="ミュート">
-          <svg class="icon-vol" viewBox="0 0 24 24" fill="#ffffff" width="22" height="22">
-            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
-          </svg>
-          <svg class="icon-mute" viewBox="0 0 24 24" fill="#ffffff" width="22" height="22" style="display:none;">
-            <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
-          </svg>
-        </button>
-
-        <input type="range" class="seek-bar" value="0" min="0" max="100" step="0.1">
-        <span class="time-remaining">-0:00</span>
-
-        <button type="button" class="ctrl-btn fullscreen-btn" aria-label="全画面">
-          <svg viewBox="0 0 24 24" fill="#ffffff" width="22" height="22">
-            <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
-          </svg>
-        </button>
-      </div>
-       <!-- LIVE 追加動画 -->
-    <article class="movie-card">
-      <div class="movie-video">
-        <video controls controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false;" playsinline preload="metadata">
-          <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798106883/snapgram.io_ud76yhl55x1s.mp4" type="video/mp4">
-        </video>
-      </div>
-      <div class="movie-info">
-        <span class="category">LIVE</span>
-        <h3>ARASHI - Sugar[Official Live Video]</h3>
-        <p>
-        ARASHI LIVE TOUR 2017-2018「untitled」より、「Sugar」ライブ映像公開!<br>
-        </p>
-        <div class="movie-hashtags">
-          <span>#嵐</span>
-          <span>#ARASHI</span>
-          <span>#Sugar</span>
-        </div>
-    </article>
-      <!-- 【動画3つ目】ここまで -->
-      <!-- ▼ 動画を並べるグリッド枠 ▼ -->
-<div class="movie-grid">
-  <div class="movie-card">
-    <div class="custom-video-player">
-      <!-- ※重要：controls属性は絶対に書かないでください -->
-      <video class="video-element" poster="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798145625/ff4b2b14b8ea10b71b5cf1c60fbb0f9870fb628e2aa52546e5122b9dc00c3d76._SX1080_FMjpg_.jpg" playsinline preload="metadata" oncontextmenu="return false;">
-        <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798102853/ARASHI_LIVE_TOUR_2026_We_are_ARASHI_Selection.mp4" type="video/mp4">
-      </video>
-
-      <!-- 1枚目画像再現：中央の角丸再生ボタン -->
-      <button type="button" class="center-play-btn" aria-label="再生">
-        <svg viewBox="0 0 24 24" fill="#ffffff" width="34" height="34">
-          <path d="M8 5.5v13l10.5-6.5z"/>
-        </svg>
-      </button>
-
-      <!-- 2枚目画像再現：下部の操作バー -->
-      <div class="custom-controls">
-        <button type="button" class="ctrl-btn play-pause-btn" aria-label="再生/一時停止">
-          <svg class="icon-play" viewBox="0 0 24 24" fill="#ffffff" width="22" height="22">
-            <path d="M8 5v14l11-7z"/>
-          </svg>
-          <svg class="icon-pause" viewBox="0 0 24 24" fill="#ffffff" width="22" height="22" style="display:none;">
-            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-          </svg>
-        </button>
-
-        <button type="button" class="ctrl-btn mute-btn" aria-label="ミュート">
-          <svg class="icon-vol" viewBox="0 0 24 24" fill="#ffffff" width="22" height="22">
-            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
-          </svg>
-          <svg class="icon-mute" viewBox="0 0 24 24" fill="#ffffff" width="22" height="22" style="display:none;">
-            <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
-          </svg>
-        </button>
-
-        <input type="range" class="seek-bar" value="0" min="0" max="100" step="0.1">
-        <span class="time-remaining">-0:00</span>
-
-        <button type="button" class="ctrl-btn fullscreen-btn" aria-label="全画面">
-          <svg viewBox="0 0 24 24" fill="#ffffff" width="22" height="22">
-            <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
-          </svg>
-        </button>
-      </div>
       <article class="movie-card">
-      <div class="movie-video">
-        <video controls controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false;" playsinline preload="metadata">
-          <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798102853/ARASHI_LIVE_TOUR_2026_We_are_ARASHI_Selection.mp4" type="video/mp4">
-        </video>
-      </div>
-      <div class="movie-info">
-        <span class="category">LIVE</span>
-        <h3>ARASHI LIVE TOUR 2026「We are ARASHI」Selection</h3>
-        <p>
-        ARASHI LIVE TOUR 2026「We are ARASHI」より、少し特別に公開!
-        </p>
-        <div class="movie-hashtags">
-          <span>#嵐</span>
-          <span>#ARASHI</span>
-          <span>#WeareARASHI</span>
+        <div class="custom-video-player">
+          <video poster="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798149504/images_4.jpg" playsinline preload="metadata" oncontextmenu="return false;">
+            <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798135738/snapgram.io_5i96aizksdk5.mp4" type="video/mp4">
+          </video>
         </div>
-      </div>
+        <div class="movie-info">
+          <span class="category">LIVE</span>
+          <h3>ARASHI - Pray[Official Live Video]</h3>
+          <p>ARASHI LIVE TOUR 2017-2018 「untitled」より、「Pray」ライブ映像公開!</p>
+          <div class="movie-hashtags"><span>#嵐</span><span>#ARASHI</span><span>#Pray</span></div>
+        </div>
       </article>
-       <!-- 【動画4つ目】ここまで -->
-       <!-- MUSIC VIDEO セクション -->
+
+      <article class="movie-card">
+        <div class="custom-video-player">
+          <video poster="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798149566/images_5.jpg" playsinline preload="metadata" oncontextmenu="return false;">
+            <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798116095/snapgram.io_ur5zt6sqp67w.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="movie-info">
+          <span class="category">LIVE</span>
+          <h3>二宮和也 - メリークリスマス[Official Live Video]</h3>
+          <p>ARASHI LIVE TOUR 2014 THE DIGITALIANより、二宮和也のソロ曲「メリークリスマス」のライブ映像を公開!</p>
+          <div class="movie-hashtags"><span>#嵐</span><span>#ARASHI</span><span>#二宮和也</span><span>#メリークリスマス</span></div>
+        </div>
+      </article>
+
+      <article class="movie-card">
+        <div class="custom-video-player">
+          <video poster="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798149648/images_6.jpg" playsinline preload="metadata" oncontextmenu="return false;">
+            <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798106883/snapgram.io_ud76yhl55x1s.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="movie-info">
+          <span class="category">LIVE</span>
+          <h3>ARASHI - Sugar[Official Live Video]</h3>
+          <p>ARASHI LIVE TOUR 2017-2018「untitled」より、「Sugar」ライブ映像公開!</p>
+          <div class="movie-hashtags"><span>#嵐</span><span>#ARASHI</span><span>#Sugar</span></div>
+        </div>
+      </article>
+
+      <article class="movie-card">
+        <div class="custom-video-player">
+          <video poster="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798145625/ff4b2b14b8ea10b71b5cf1c60fbb0f9870fb628e2aa52546e5122b9dc00c3d76._SX1080_FMjpg_.jpg" playsinline preload="metadata" oncontextmenu="return false;">
+            <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798102853/ARASHI_LIVE_TOUR_2026_We_are_ARASHI_Selection.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="movie-info">
+          <span class="category">LIVE</span>
+          <h3>ARASHI LIVE TOUR 2026「We are ARASHI」Selection</h3>
+          <p>ARASHI LIVE TOUR 2026「We are ARASHI」より、少し特別に公開!</p>
+          <div class="movie-hashtags"><span>#嵐</span><span>#ARASHI</span><span>#WeareARASHI</span></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
   <section class="movie-section">
     <h2 class="section-title">MUSIC VIDEO <span>ミュージックビデオ</span></h2>
-     <!-- ▼ 動画を並べるグリッド枠 ▼ -->
-<div class="movie-grid">
-  <div class="movie-card">
-    <div class="custom-video-player">
-      <!-- ※重要：controls属性は絶対に書かないでください -->
-      <video class="video-element" poster="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798145894/thumbnail-4OymTTMGC4o-1280x720.jpg" playsinline preload="metadata" oncontextmenu="return false;">
-        <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798135896/ARASHI_-_%E5%A4%8F%E7%96%BE%E9%A2%A8_%E9%AB%98%E6%A0%A1%E7%94%9F%E3%82%B3%E3%83%A9%E3%83%9Cver._Official_Music_Video.mp4" type="video/mp4">
-      </video>
-
-      <!-- 1枚目画像再現：中央の角丸再生ボタン -->
-      <button type="button" class="center-play-btn" aria-label="再生">
-        <svg viewBox="0 0 24 24" fill="#ffffff" width="34" height="34">
-          <path d="M8 5.5v13l10.5-6.5z"/>
-        </svg>
-      </button>
-
-      <!-- 2枚目画像再現：下部の操作バー -->
-      <div class="custom-controls">
-        <button type="button" class="ctrl-btn play-pause-btn" aria-label="再生/一時停止">
-          <svg class="icon-play" viewBox="0 0 24 24" fill="#ffffff" width="22" height="22">
-            <path d="M8 5v14l11-7z"/>
-          </svg>
-          <svg class="icon-pause" viewBox="0 0 24 24" fill="#ffffff" width="22" height="22" style="display:none;">
-            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-          </svg>
-        </button>
-
-        <button type="button" class="ctrl-btn mute-btn" aria-label="ミュート">
-          <svg class="icon-vol" viewBox="0 0 24 24" fill="#ffffff" width="22" height="22">
-            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
-          </svg>
-          <svg class="icon-mute" viewBox="0 0 24 24" fill="#ffffff" width="22" height="22" style="display:none;">
-            <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
-          </svg>
-        </button>
-
-        <input type="range" class="seek-bar" value="0" min="0" max="100" step="0.1">
-        <span class="time-remaining">-0:00</span>
-
-        <button type="button" class="ctrl-btn fullscreen-btn" aria-label="全画面">
-          <svg viewBox="0 0 24 24" fill="#ffffff" width="22" height="22">
-            <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
-          </svg>
-        </button>
-      </div>
-      <article class="movie-card">
-      <div class="movie-video">
-      </div>
-         <!-- MUSIC VIDEO 追加動画 -->
-    <article class="movie-card">
-      <div class="movie-video">
-        <video controls controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false;" playsinline preload="metadata">
-          <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798135896/ARASHI_-_%E5%A4%8F%E7%96%BE%E9%A2%A8_%E9%AB%98%E6%A0%A1%E7%94%9F%E3%82%B3%E3%83%A9%E3%83%9Cver._Official_Music_Video.mp4" type="video/mp4">
-        </video>
-      </div>
-      <div class="movie-info">
-        <span class="category">MUSIC VIDEO</span>
-        <h3>ARASHI - 夏疾風(高校生コラボver.)</h3>
-        <p>
-          ARASHI - 夏疾風 (高校生コラボver.) [Official Music Video]<br>
-          2018.07.25 Release<br>
-          <a href="https://stormlabels.lnk.to/5x20YT" target="_blank" rel="noopener noreferrer">https://stormlabels.lnk.to/5x20YT</a><br><br>
-          YouTube：<a href="https://youtube.com/@arashi_5_official" target="_blank" rel="noopener noreferrer">https://youtube.com/@arashi_5_official</a><br>
-          X：<a href="https://x.com/arashi5official" target="_blank" rel="noopener noreferrer">https://x.com/arashi5official</a><br>
-          Instagram：<a href="https://www.instagram.com/arashi_5_official" target="_blank" rel="noopener noreferrer">https://www.instagram.com/arashi_5_official</a><br>
-          TikTok：<a href="https://www.tiktok.com/@arashi_5_official" target="_blank" rel="noopener noreferrer">https://www.tiktok.com/@arashi_5_official</a><br>
-          Facebook：<a href="https://www.facebook.com/@arashi5official/" target="_blank" rel="noopener noreferrer">https://www.facebook.com/@arashi5official/</a><br>
-          Weibo：<a href="https://www.weibo.com/arashi5official" target="_blank" rel="noopener noreferrer">https://www.weibo.com/arashi5official</a>
-        </p>
-        <div class="movie-hashtags">
-          <span>#嵐</span>
-          <span>#ARASHI</span>
-          <span>#夏疾風</span>
-        </div>
-    </article>
-        <!-- 【動画1つ目】ここまで -->
-        <!-- ▼ 動画を並べるグリッド枠 ▼ -->
-<div class="movie-grid">
-  <div class="movie-card">
-    <div class="custom-video-player">
-      <!-- ※重要：controls属性は絶対に書かないでください -->
-      <video class="video-element" poster="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798146899/thumbnail-K6VzvhuKAeM-1280x720.jpg" playsinline preload="metadata" oncontextmenu="return false;">
-        <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798116100/ARASHI_-_%E5%90%9B%E3%81%AE%E3%81%86%E3%81%9F_Official_Music_Video.mp4" type="video/mp4">
-      </video>
-
-      <!-- 1枚目画像再現：中央の角丸再生ボタン -->
-      <button type="button" class="center-play-btn" aria-label="再生">
-        <svg viewBox="0 0 24 24" fill="#ffffff" width="34" height="34">
-          <path d="M8 5.5v13l10.5-6.5z"/>
-        </svg>
-      </button>
-
-      <!-- 2枚目画像再現：下部の操作バー -->
-      <div class="custom-controls">
-        <button type="button" class="ctrl-btn play-pause-btn" aria-label="再生/一時停止">
-          <svg class="icon-play" viewBox="0 0 24 24" fill="#ffffff" width="22" height="22">
-            <path d="M8 5v14l11-7z"/>
-          </svg>
-          <svg class="icon-pause" viewBox="0 0 24 24" fill="#ffffff" width="22" height="22" style="display:none;">
-            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-          </svg>
-        </button>
-
-        <button type="button" class="ctrl-btn mute-btn" aria-label="ミュート">
-          <svg class="icon-vol" viewBox="0 0 24 24" fill="#ffffff" width="22" height="22">
-            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
-          </svg>
-          <svg class="icon-mute" viewBox="0 0 24 24" fill="#ffffff" width="22" height="22" style="display:none;">
-            <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
-          </svg>
-        </button>
-
-        <input type="range" class="seek-bar" value="0" min="0" max="100" step="0.1">
-        <span class="time-remaining">-0:00</span>
-
-        <button type="button" class="ctrl-btn fullscreen-btn" aria-label="全画面">
-          <svg viewBox="0 0 24 24" fill="#ffffff" width="22" height="22">
-            <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
-          </svg>
-        </button>
-      </div>
-      <article class="movie-card">
-      <div class="movie-video">
-      </div>
-         <!-- MUSIC VIDEO 追加動画 -->
-    <article class="movie-card">
-      <div class="movie-video">
-        <video controls controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false;" playsinline preload="metadata">
-          <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798116100/ARASHI_-_%E5%90%9B%E3%81%AE%E3%81%86%E3%81%9F_Official_Music_Video.mp4" type="video/mp4">
-        </video>
-      </div>
-      <div class="movie-info">
-        <span class="category">MUSIC VIDEO</span>
-        <h3>ARASHI - 君のうた [Official Music Video]</h3>
-        <p>
-        ARASHI - 君のうた [Official Music Video]<br>
-        2018.10.24 Release<br>
-        <a href="https://stormlabels.lnk.to/5x20YT" target="_blank" rel="noopener noreferrer">https://stormlabels.lnk.to/5x20YT</a><br><br>
-        YouTube：<a href="https://youtube.com/@arashi_5_official" target="_blank" rel="noopener noreferrer">https://youtube.com/@arashi_5_official</a><br>
-        X：<a href="https://x.com/arashi5official" target="_blank" rel="noopener noreferrer">https://x.com/arashi5official</a><br>
-        Instagram：<a href="https://www.instagram.com/arashi_5_official" target="_blank" rel="noopener noreferrer">https://www.instagram.com/arashi_5_official</a><br>
-        TikTok：<a href="https://www.tiktok.com/@arashi_5_official" target="_blank" rel="noopener noreferrer">https://www.tiktok.com/@arashi_5_official</a><br>
-        Facebook：<a href="https://www.facebook.com/@arashi5official/" target="_blank" rel="noopener noreferrer">https://www.facebook.com/@arashi5official/</a><br>
-        Weibo：<a href="https://www.weibo.com/arashi5official" target="_blank" rel="noopener noreferrer">https://www.weibo.com/arashi5official</a>
-        </p>
-        <div class="movie-hashtags">
-          <span>#嵐</span>
-          <span>#ARASHI</span>
-          <span>#君のうた</span>
-        </div>
-      </div>
-    </article>
-         <!-- 【動画2つ目】ここまで -->
-          <!-- ▼ 動画を並べるグリッド枠 ▼ -->
-<div class="movie-grid">
-  <div class="movie-card">
-    <div class="custom-video-player">
-      <!-- ※重要：controls属性は絶対に書かないでください -->
-      <video class="video-element" poster="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798147080/thumbnail-matbhWLff8U-1280x720.jpg" playsinline preload="metadata" oncontextmenu="return false;">
-        <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798106386/ARASHI_-_5_20_Official_Music_Video.mp4" type="video/mp4">
-      </video>
-
-      <!-- 1枚目画像再現：中央の角丸再生ボタン -->
-      <button type="button" class="center-play-btn" aria-label="再生">
-        <svg viewBox="0 0 24 24" fill="#ffffff" width="34" height="34">
-          <path d="M8 5.5v13l10.5-6.5z"/>
-        </svg>
-      </button>
-
-      <!-- 2枚目画像再現：下部の操作バー -->
-      <div class="custom-controls">
-        <button type="button" class="ctrl-btn play-pause-btn" aria-label="再生/一時停止">
-          <svg class="icon-play" viewBox="0 0 24 24" fill="#ffffff" width="22" height="22">
-            <path d="M8 5v14l11-7z"/>
-          </svg>
-          <svg class="icon-pause" viewBox="0 0 24 24" fill="#ffffff" width="22" height="22" style="display:none;">
-            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-          </svg>
-        </button>
-
-        <button type="button" class="ctrl-btn mute-btn" aria-label="ミュート">
-          <svg class="icon-vol" viewBox="0 0 24 24" fill="#ffffff" width="22" height="22">
-            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
-          </svg>
-          <svg class="icon-mute" viewBox="0 0 24 24" fill="#ffffff" width="22" height="22" style="display:none;">
-            <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
-          </svg>
-        </button>
-
-        <input type="range" class="seek-bar" value="0" min="0" max="100" step="0.1">
-        <span class="time-remaining">-0:00</span>
-
-        <button type="button" class="ctrl-btn fullscreen-btn" aria-label="全画面">
-          <svg viewBox="0 0 24 24" fill="#ffffff" width="22" height="22">
-            <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
-          </svg>
-        </button>
-      </div>
-      <article class="movie-card">
-      <div class="movie-video">
-      </div>
-        <!-- MUSIC VIDEO 追加動画 -->
-    <article class="movie-card">
-      <div class="movie-video">
-        <video controls controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false;" playsinline preload="metadata">
-          <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798106386/ARASHI_-_5_20_Official_Music_Video.mp4" type="video/mp4">
-        </video>
-      </div>
-      <div class="movie-info">
-        <span class="category">MUSIC VIDEO</span>
-        <h3>ARASHI - 5×20 [Official Music Video]</h3>
-        <p>
-        ARASHI - 5×20 [Official Music Video]<br>
-          2019.06.26 Release<br>
-          <a href="https://stormlabels.lnk.to/5x20YT" target="_blank" rel="noopener noreferrer" style="color:#6ab0f3; text-decoration:underline;">https://stormlabels.lnk.to/5x20YT</a><br><br>
-          YouTube：<a href="https://youtube.com/@arashi_5_official" target="_blank" rel="noopener noreferrer" style="color:#6ab0f3; text-decoration:underline;">https://youtube.com/@arashi_5_official</a><br>
-          X：<a href="https://x.com/arashi5official" target="_blank" rel="noopener noreferrer" style="color:#6ab0f3; text-decoration:underline;">https://x.com/arashi5official</a><br>
-          Instagram：<a href="https://www.instagram.com/arashi_5_official" target="_blank" rel="noopener noreferrer" style="color:#6ab0f3; text-decoration:underline;">https://www.instagram.com/arashi_5_official</a><br>
-          TikTok：<a href="https://www.tiktok.com/@arashi_5_official" target="_blank" rel="noopener noreferrer" style="color:#6ab0f3; text-decoration:underline;">https://www.tiktok.com/@arashi_5_official</a><br>
-          Facebook：<a href="https://www.facebook.com/@arashi5official/" target="_blank" rel="noopener noreferrer" style="color:#6ab0f3; text-decoration:underline;">https://www.facebook.com/@arashi5official/</a><br>
-          Weibo：<a href="https://www.weibo.com/arashi5official" target="_blank" rel="noopener noreferrer" style="color:#6ab0f3; text-decoration:underline;">https://www.weibo.com/arashi5official</a>
-        </p>
-        <div class="movie-hashtags">
-          <span>#嵐</span>
-          <span>#ARASHI</span>
-          <span>#5_20</span>
-        </div>
-      </div>
-    </article>
-         <!-- 【動画3つ目】ここまで -->
-        <!-- ▼ 動画を並べるグリッド枠 ▼ -->
-<div class="movie-grid">
-  <div class="movie-card">
-    <div class="custom-video-player">
-      <!-- ※重要：controls属性は絶対に書かないでください -->
-      <video class="video-element" poster="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798147306/thumbnail-1DzBKtD3JzI-1280x720.jpg" playsinline preload="metadata" oncontextmenu="return false;">
-        <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798101616/ARASHI_-_Five_Official_Music_Video.mp4" type="video/mp4">
-      </video>
-
-      <!-- 1枚目画像再現：中央の角丸再生ボタン -->
-      <button type="button" class="center-play-btn" aria-label="再生">
-        <svg viewBox="0 0 24 24" fill="#ffffff" width="34" height="34">
-          <path d="M8 5.5v13l10.5-6.5z"/>
-        </svg>
-      </button>
-
-      <!-- 2枚目画像再現：下部の操作バー -->
-      <div class="custom-controls">
-        <button type="button" class="ctrl-btn play-pause-btn" aria-label="再生/一時停止">
-          <svg class="icon-play" viewBox="0 0 24 24" fill="#ffffff" width="22" height="22">
-            <path d="M8 5v14l11-7z"/>
-          </svg>
-          <svg class="icon-pause" viewBox="0 0 24 24" fill="#ffffff" width="22" height="22" style="display:none;">
-            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-          </svg>
-        </button>
-
-        <button type="button" class="ctrl-btn mute-btn" aria-label="ミュート">
-          <svg class="icon-vol" viewBox="0 0 24 24" fill="#ffffff" width="22" height="22">
-            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
-          </svg>
-          <svg class="icon-mute" viewBox="0 0 24 24" fill="#ffffff" width="22" height="22" style="display:none;">
-            <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
-          </svg>
-        </button>
-
-        <input type="range" class="seek-bar" value="0" min="0" max="100" step="0.1">
-        <span class="time-remaining">-0:00</span>
-
-        <button type="button" class="ctrl-btn fullscreen-btn" aria-label="全画面">
-          <svg viewBox="0 0 24 24" fill="#ffffff" width="22" height="22">
-            <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
-          </svg>
-        </button>
-      </div>
-      <article class="movie-card">
-      <div class="movie-video">
-      </div>
-          <article class="movie-card">
-      <div class="movie-video">
-        <video controls controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false;" playsinline preload="metadata">
-          <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798101616/ARASHI_-_Five_Official_Music_Video.mp4" type="video/mp4">
-        </video>
-      </div>
-      <div class="movie-info">
-        <span class="category">MUSIC VIDEO</span>
-         <h3>ARASHI - Five [Official Music Video]</h3>
-        <p>
-          2026.03.04 Release<br><br>
-          ■Streaming &amp; Download<br>
-          <a href="https://stormlabels.lnk.to/FiveYT" target="_blank" rel="noopener noreferrer" style="color:#6ab0f3; text-decoration:underline;">https://stormlabels.lnk.to/FiveYT</a><br><br>
-          ◆ARASHI Official SNS<br>
-          YouTube：<a href="https://youtube.com/@arashi_5_official" target="_blank" rel="noopener noreferrer" style="color:#6ab0f3; text-decoration:underline;">https://youtube.com/@arashi_5_official</a><br>
-          X：<a href="https://x.com/arashi5official" target="_blank" rel="noopener noreferrer" style="color:#6ab0f3; text-decoration:underline;">https://x.com/arashi5official</a><br>
-          Instagram：<a href="https://www.instagram.com/arashi_5_official" target="_blank" rel="noopener noreferrer" style="color:#6ab0f3; text-decoration:underline;">https://www.instagram.com/arashi_5_official</a><br>
-          TikTok：<a href="https://www.tiktok.com/@arashi_5_official" target="_blank" rel="noopener noreferrer" style="color:#6ab0f3; text-decoration:underline;">https://www.tiktok.com/@arashi_5_official</a><br>
-          Facebook：<a href="https://www.facebook.com/@arashi5official/" target="_blank" rel="noopener noreferrer" style="color:#6ab0f3; text-decoration:underline;">https://www.facebook.com/@arashi5official/</a><br>
-          Weibo：<a href="https://www.weibo.com/arashi5official" target="_blank" rel="noopener noreferrer" style="color:#6ab0f3; text-decoration:underline;">https://www.weibo.com/arashi5official</a>
-        </p>
-        <div class="movie-hashtags">
-          <span>#嵐</span>
-          <span>#ARASHI</span>
-          <span>#Five</span>
-        </div>
-          </article>
-        <!-- 【動画4つ目】ここまで -->
-        <!-- SPECIAL / ATTENTION セクション -->
+    <div class="movie-grid">
   <section class="movie-section">
-    <h2 class="section-title">SPECIAL <span>特別映像・お知らせ</span></h2>
-   <!-- ▼ 動画を並べるグリッド枠 ▼ -->
-<div class="movie-grid">
-  <div class="movie-card">
-    <div class="custom-video-player">
-      <!-- ※重要：controls属性は絶対に書かないでください -->
-      <video class="video-element" poster="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798147548/maxresdefault.jpg" playsinline preload="metadata" oncontextmenu="return false;">
-        <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798135864/ARASHI_-_%E5%83%95%E3%81%8C%E5%83%95%E3%81%AE%E3%81%99%E3%81%B9%E3%81%A6_Official_Special_Video.mp4" type="video/mp4">
-      </video>
+    <h2 class="section-title">MUSIC VIDEO <span>ミュージックビデオ</span></h2>
+    <div class="movie-grid">
 
-      <!-- 1枚目画像再現：中央の角丸再生ボタン -->
-      <button type="button" class="center-play-btn" aria-label="再生">
-        <svg viewBox="0 0 24 24" fill="#ffffff" width="34" height="34">
-          <path d="M8 5.5v13l10.5-6.5z"/>
-        </svg>
-      </button>
-
-      <!-- 2枚目画像再現：下部の操作バー -->
-      <div class="custom-controls">
-        <button type="button" class="ctrl-btn play-pause-btn" aria-label="再生/一時停止">
-          <svg class="icon-play" viewBox="0 0 24 24" fill="#ffffff" width="22" height="22">
-            <path d="M8 5v14l11-7z"/>
-          </svg>
-          <svg class="icon-pause" viewBox="0 0 24 24" fill="#ffffff" width="22" height="22" style="display:none;">
-            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-          </svg>
-        </button>
-
-        <button type="button" class="ctrl-btn mute-btn" aria-label="ミュート">
-          <svg class="icon-vol" viewBox="0 0 24 24" fill="#ffffff" width="22" height="22">
-            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
-          </svg>
-          <svg class="icon-mute" viewBox="0 0 24 24" fill="#ffffff" width="22" height="22" style="display:none;">
-            <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
-          </svg>
-        </button>
-
-        <input type="range" class="seek-bar" value="0" min="0" max="100" step="0.1">
-        <span class="time-remaining">-0:00</span>
-
-        <button type="button" class="ctrl-btn fullscreen-btn" aria-label="全画面">
-          <svg viewBox="0 0 24 24" fill="#ffffff" width="22" height="22">
-            <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
-          </svg>
-        </button>
-      </div>
+      <!-- MV 1：夏疾風 -->
       <article class="movie-card">
-      <div class="movie-video">
-      </div>
-        <!-- SPECIAL 追加動画 -->
-    <article class="movie-card">
-      <div class="movie-video">
-        <video controls controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false;" playsinline preload="metadata">
-          <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798135864/ARASHI_-_%E5%83%95%E3%81%8C%E5%83%95%E3%81%AE%E3%81%99%E3%81%B9%E3%81%A6_Official_Special_Video.mp4" type="video/mp4">
-        </video>
-      </div>
-      <div class="movie-info">
-        <span class="category">SPECIAL</span>
-        <h3>ARASHI - 僕が僕のすべて[Special Live Video]</h3>
-        <p>
-        嵐の代表曲「僕が僕のすべて」の特別なパフォーマンス映像をぜひ、ご覧ください。<br>
-        </p>
-        <div class="movie-hashtags">
-          <span>#嵐</span>
-          <span>#ARASHI</span>
-          <span>#僕が僕のすべて</span>
+        <div class="custom-video-player">
+          <video poster="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798145894/thumbnail-4OymTTMGC4o-1280x720.jpg" playsinline preload="metadata" oncontextmenu="return false;">
+            <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798135896/ARASHI_-_%E5%A4%8F%E7%96%BE%E9%A2%A8_%E9%AB%98%E6%A0%A1%E7%94%9F%E3%82%B3%E3%83%A9%E3%83%9Cver._Official_Music_Video.mp4" type="video/mp4">
+          </video>
         </div>
-      </div>
-    </article>
-        <!-- 【動画1つ目】ここまで -->
-        <!-- ▼ 動画を並べるグリッド枠 ▼ -->
-<div class="movie-grid">
-  <div class="movie-card">
-    <div class="custom-video-player">
-      <!-- ※重要：controls属性は絶対に書かないでください -->
-      <video class="video-element" poster="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798147836/_42A3475_%E3%82%A8%E3%83%8A%E3%82%B8%E3%83%BC%E3%82%BD%E3%83%B3%E3%82%B0.jpg" playsinline preload="metadata" oncontextmenu="return false;">
-        <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798116099/ARASHI_%E7%A9%BA%E9%AB%98%E3%81%8F_Special_Live_Video.mp4" type="video/mp4">
-      </video>
-
-      <!-- 1枚目画像再現：中央の角丸再生ボタン -->
-      <button type="button" class="center-play-btn" aria-label="再生">
-        <svg viewBox="0 0 24 24" fill="#ffffff" width="34" height="34">
-          <path d="M8 5.5v13l10.5-6.5z"/>
-        </svg>
-      </button>
-
-      <!-- 2枚目画像再現：下部の操作バー -->
-      <div class="custom-controls">
-        <button type="button" class="ctrl-btn play-pause-btn" aria-label="再生/一時停止">
-          <svg class="icon-play" viewBox="0 0 24 24" fill="#ffffff" width="22" height="22">
-            <path d="M8 5v14l11-7z"/>
-          </svg>
-          <svg class="icon-pause" viewBox="0 0 24 24" fill="#ffffff" width="22" height="22" style="display:none;">
-            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-          </svg>
-        </button>
-
-        <button type="button" class="ctrl-btn mute-btn" aria-label="ミュート">
-          <svg class="icon-vol" viewBox="0 0 24 24" fill="#ffffff" width="22" height="22">
-            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
-          </svg>
-          <svg class="icon-mute" viewBox="0 0 24 24" fill="#ffffff" width="22" height="22" style="display:none;">
-            <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
-          </svg>
-        </button>
-
-        <input type="range" class="seek-bar" value="0" min="0" max="100" step="0.1">
-        <span class="time-remaining">-0:00</span>
-
-        <button type="button" class="ctrl-btn fullscreen-btn" aria-label="全画面">
-          <svg viewBox="0 0 24 24" fill="#ffffff" width="22" height="22">
-            <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
-          </svg>
-        </button>
-      </div>
-      <article class="movie-card">
-      <div class="movie-video">
-      </div>
-    <!-- 3. SPECIAL 追加動画 -->
-    <article class="movie-card">
-      <div class="movie-video">
-        <video controls controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false;" playsinline preload="metadata">
-          <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798116099/ARASHI_%E7%A9%BA%E9%AB%98%E3%81%8F_Special_Live_Video.mp4" type="video/mp4">
-        </video>
-      </div>
-      <div class="movie-info">
-        <span class="category">SPECIAL</span>
-        <h3>ARASHI - 空高く[Special Live Video]</h3>
-        <p>
-        嵐の代表曲「空高く」の特別なパフォーマンス映像をぜひ、ご覧ください。<br>
-        </p>
-        <div class="movie-hashtags">
-        <span>#嵐</span>
-        <span>#ARASHI</span>
-        <span>#空高く</span>
-      </div>
-    </article>
-         <!-- 【動画2つ目】ここまで -->
-         <!-- ▼ 動画を並べるグリッド枠 ▼ -->
-<div class="movie-grid">
-  <div class="movie-card">
-    <div class="custom-video-player">
-      <!-- ※重要：controls属性は絶対に書かないでください -->
-      <video class="video-element" poster="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798148079/images_3.jpg" playsinline preload="metadata" oncontextmenu="return false;">
-        <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798105986/ARASHI_%E3%83%88%E3%83%93%E3%83%A9_Special_Live_Video.mp4" type="video/mp4">
-      </video>
-
-      <!-- 1枚目画像再現：中央の角丸再生ボタン -->
-      <button type="button" class="center-play-btn" aria-label="再生">
-        <svg viewBox="0 0 24 24" fill="#ffffff" width="34" height="34">
-          <path d="M8 5.5v13l10.5-6.5z"/>
-        </svg>
-      </button>
-
-      <!-- 2枚目画像再現：下部の操作バー -->
-      <div class="custom-controls">
-        <button type="button" class="ctrl-btn play-pause-btn" aria-label="再生/一時停止">
-          <svg class="icon-play" viewBox="0 0 24 24" fill="#ffffff" width="22" height="22">
-            <path d="M8 5v14l11-7z"/>
-          </svg>
-          <svg class="icon-pause" viewBox="0 0 24 24" fill="#ffffff" width="22" height="22" style="display:none;">
-            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-          </svg>
-        </button>
-
-        <button type="button" class="ctrl-btn mute-btn" aria-label="ミュート">
-          <svg class="icon-vol" viewBox="0 0 24 24" fill="#ffffff" width="22" height="22">
-            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
-          </svg>
-          <svg class="icon-mute" viewBox="0 0 24 24" fill="#ffffff" width="22" height="22" style="display:none;">
-            <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
-          </svg>
-        </button>
-
-        <input type="range" class="seek-bar" value="0" min="0" max="100" step="0.1">
-        <span class="time-remaining">-0:00</span>
-
-        <button type="button" class="ctrl-btn fullscreen-btn" aria-label="全画面">
-          <svg viewBox="0 0 24 24" fill="#ffffff" width="22" height="22">
-            <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
-          </svg>
-        </button>
-      </div>
-      <article class="movie-card">
-      <div class="movie-video">
-      </div>
-    <!-- SPECIAL 追加動画 -->
-    <article class="movie-card">
-      <div class="movie-video">
-        <video controls controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false;" playsinline preload="metadata">
-          <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798102004/ARASHI_LIVE_TOUR_2026_We_are_ARASHI_531%E6%97%A5_TOUR_FINAL_%E7%94%9F%E9%85%8D%E4%BF%A1.mp4" type="video/mp4">
-        </video>
-      </div>
-      <div class="movie-info">
-        <span class="category">SPECIAL</span>
-        <h3>ARASHI - トビラ[Special Live Video]</h3>
-        <p>
-        嵐の「トビラ」の特別なパフォーマンス映像をぜひ、ご覧ください。<br>
-        </p>
-        <div class="movie-hashtags">
-          <span>#嵐</span>
-          <span>#ARASHI</span>
-          <span>#トビラ</span>
+        <div class="movie-info">
+          <span class="category">MUSIC VIDEO</span>
+          <h3>ARASHI - 夏疾風(高校生コラボver.)</h3>
+          <p>
+            ARASHI - 夏疾風 (高校生コラボver.) [Official Music Video]<br>
+            2018.07.25 Release<br>
+            <a href="https://lnk.to" target="_blank" rel="noopener noreferrer">https://lnk.to</a><br><br>
+            YouTube：<a href="https://youtube.com" target="_blank" rel="noopener noreferrer">https://youtube.com</a><br>
+            X：<a href="https://x.com" target="_blank" rel="noopener noreferrer">https://x.com</a><br>
+            Instagram：<a href="https://instagram.com" target="_blank" rel="noopener noreferrer">https://instagram.com</a><br>
+            TikTok：<a href="https://tiktok.com" target="_blank" rel="noopener noreferrer">https://tiktok.com</a><br>
+            Facebook：<a href="https://facebook.com" target="_blank" rel="noopener noreferrer">https://facebook.com</a><br>
+            Weibo：<a href="https://weibo.com" target="_blank" rel="noopener noreferrer">https://weibo.com</a>
+          </p>
+          <div class="movie-hashtags"><span>#嵐</span><span>#ARASHI</span><span>#夏疾風</span></div>
         </div>
-      </div>
-    </article>
-         <!-- 【動画3つ目】ここまで -->
-        <!-- ▼ 動画を並べるグリッド枠 ▼ -->
-<div class="movie-grid">
-  <div class="movie-card">
-    <div class="custom-video-player">
-      <!-- ※重要：controls属性は絶対に書かないでください -->
-      <video class="video-element" poster="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798148519/thumbnail-kT0LpsI1Lzo-1280x720.jpg" playsinline preload="metadata" oncontextmenu="return false;">
-        <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798102004/ARASHI_LIVE_TOUR_2026_We_are_ARASHI_531%E6%97%A5_TOUR_FINAL_%E7%94%9F%E9%85%8D%E4%BF%A1.mp4" type="video/mp4">
-      </video>
+      </article>
 
-      <!-- 1枚目画像再現：中央の角丸再生ボタン -->
-      <button type="button" class="center-play-btn" aria-label="再生">
-        <svg viewBox="0 0 24 24" fill="#ffffff" width="34" height="34">
-          <path d="M8 5.5v13l10.5-6.5z"/>
-        </svg>
-      </button>
-
-      <!-- 2枚目画像再現：下部の操作バー -->
-      <div class="custom-controls">
-        <button type="button" class="ctrl-btn play-pause-btn" aria-label="再生/一時停止">
-          <svg class="icon-play" viewBox="0 0 24 24" fill="#ffffff" width="22" height="22">
-            <path d="M8 5v14l11-7z"/>
-          </svg>
-          <svg class="icon-pause" viewBox="0 0 24 24" fill="#ffffff" width="22" height="22" style="display:none;">
-            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-          </svg>
-        </button>
-
-        <button type="button" class="ctrl-btn mute-btn" aria-label="ミュート">
-          <svg class="icon-vol" viewBox="0 0 24 24" fill="#ffffff" width="22" height="22">
-            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
-          </svg>
-          <svg class="icon-mute" viewBox="0 0 24 24" fill="#ffffff" width="22" height="22" style="display:none;">
-            <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
-          </svg>
-        </button>
-
-        <input type="range" class="seek-bar" value="0" min="0" max="100" step="0.1">
-        <span class="time-remaining">-0:00</span>
-
-        <button type="button" class="ctrl-btn fullscreen-btn" aria-label="全画面">
-          <svg viewBox="0 0 24 24" fill="#ffffff" width="22" height="22">
-            <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
-          </svg>
-        </button>
-      </div>
+      <!-- MV 2：君のうた -->
       <article class="movie-card">
-      <div class="movie-video">
-    <article class="movie-card">
-      <div class="movie-video">
-        
-      </div>
-      <div class="movie-info">
-         <video controls controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false;" playsinline preload="metadata">
-          <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798102004/ARASHI_LIVE_TOUR_2026_We_are_ARASHI_531%E6%97%A5_TOUR_FINAL_%E7%94%9F%E9%85%8D%E4%BF%A1.mp4" type="video/mp4">
-         </video>
-        <span class="category">SPECIAL</span>
-        <h3>ARASHI LIVE TOUR 2026「We are ARASHI」生配信予告</h3>
-        “みんなへありがとう” ARASHI LIVE TOUR 2026 「We are ARASHI」TOUR FINAL 5/31(日) 東京ドーム公演 生配信!!<br>
-        <p>
-          ■生配信日時：5/31(日)18:00〜<br>
-          ※開演前の15:00より特別映像を配信予定<br>
-          ■見逃し配信：準備でき次第〜6/15(月)23:59<br><br>
-          🎫 視聴チケット販売中<br>
-          詳細は”FAMILY CLUB online”のサイトをご確認ください<br>
-          <a href="https://WeareARASHI.com/" target="_blank" rel="noopener noreferrer" style="color:#6ab0f3; text-decoration:underline;">https://WeareARASHI.com/</a><br><br>
-          ◆ARASHI Official SNS<br>
-          YouTube：<a href="https://youtube.com/@arashi_5_official" target="_blank" rel="noopener noreferrer" style="color:#6ab0f3; text-decoration:underline;">https://youtube.com/@arashi_5_official</a><br>
-          X：<a href="https://x.com/arashi5official" target="_blank" rel="noopener noreferrer" style="color:#6ab0f3; text-decoration:underline;">https://x.com/arashi5official</a><br>
-          Instagram：<a href="https://www.instagram.com/arashi_5_official" target="_blank" rel="noopener noreferrer" style="color:#6ab0f3; text-decoration:underline;">https://www.instagram.com/arashi_5_official</a><br>
-          TikTok：<a href="https://www.tiktok.com/@arashi_5_official" target="_blank" rel="noopener noreferrer" style="color:#6ab0f3; text-decoration:underline;">https://www.tiktok.com/@arashi_5_official</a><br>
-          Facebook：<a href="https://www.facebook.com/@arashi5official/" target="_blank" rel="noopener noreferrer" style="color:#6ab0f3; text-decoration:underline;">https://www.facebook.com/@arashi5official/</a><br>
-          Weibo：<a href="https://www.weibo.com/arashi5official" target="_blank" rel="noopener noreferrer" style="color:#6ab0f3; text-decoration:underline;">https://www.weibo.com/arashi5official</a>
-        </p>
-        <div class="movie-hashtags">
-          <span>#531はおウチで嵐</span>
-          <span>#嵐</span>
-          <span>#ARASHI</span>
-          <span>#WeareARASHI</span>
+        <div class="custom-video-player">
+          <video poster="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798146899/thumbnail-K6VzvhuKAeM-1280x720.jpg" playsinline preload="metadata" oncontextmenu="return false;">
+            <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798116100/ARASHI_-_%E5%90%9B%E3%81%AE%E3%81%86%E3%81%9F_Official_Music_Video.mp4" type="video/mp4">
+          </video>
         </div>
-      </div>
-    </article>
-         <!-- 【動画4つ目】ここまで -->
-  <header class="header">
-  <a href="index.html" class="logo">ARASHI <span>LOVERS</span></a>
-  <nav class="navigation">
-    <a href="index.html">HOME</a>
-    <a href="news">NEWS</a>
-    <a href="discography">DISCOGRAPHY</a>
-    <a href="biography">BIOGRAPHY</a>
-    <a href="movie" class="active">MOVIE</a>
-  </nav>
-  </header>
-  <div class="movie-note">
-    <p>いつまでも、5人とともに。</p>
-    <p>嵐大好きな人公式サイト</p>
-  </div>
-</main>
+        <div class="movie-info">
+          <span class="category">MUSIC VIDEO</span>
+          <h3>ARASHI - 君のうた [Official Music Video]</h3>
+          <p>ARASHI - 君のうた [Official Music Video]</p>
+          <div class="movie-hashtags"><span>#嵐</span><span>#ARASHI</span><span>#君のうた</span></div>
+        </div>
+      </article>
 
-<footer class="footer">
-  <h2>ARASHI <span>LOVERS</span></h2>
-  <p style="font-size:12px; letter-spacing:3px; color:#d4af37;">MUSIC · HISTORY · MEMORIES</p>
+      <!-- MV 3：5×20 -->
+      <article class="movie-card">
+        <div class="custom-video-player">
+          <video poster="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798147080/thumbnail-matbhWLff8U-1280x720.jpg" playsinline preload="metadata" oncontextmenu="return false;">
+            <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798106386/ARASHI_-_5_20_Official_Music_Video.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="movie-info">
+          <span class="category">MUSIC VIDEO</span>
+          <h3>ARASHI - 5×20 [Official Music Video]</h3>
+          <p>ベストアルバム「5×20 All the BEST!! 1999-2019」より、「5×20」ビデオ・クリップ公開!</p>
+          <div class="movie-hashtags"><span>#嵐</span><span>#ARASHI</span><span>#5x20</span></div>
+        </div>
+      </article>
 
-  <div class="footer-nav">
-    <a href="index.html">HOME</a>
-    <a href="news">NEWS</a>
-    <a href="discography">DISCOGRAPHY</a>
-    <a href="biography">BIOGRAPHY</a>
-    <a href="movie">MOVIE</a>
-  </div>
+      <!-- MV 4：Five -->
+      <article class="movie-card">
+        <div class="custom-video-player">
+          <video poster="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798147306/thumbnail-1DzBKtD3JzI-1280x720.jpg" playsinline preload="metadata" oncontextmenu="return false;">
+            <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798101616/ARASHI_-_Five_Official_Music_Video.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="movie-info">
+          <span class="category">MUSIC VIDEO</span>
+          <h3>ARASHI - Five [Official Music Video]</h3>
+          <p>ARASHI - Five [Official Music Video]</p>
+          <div class="movie-hashtags"><span>#嵐</span><span>#ARASHI</span><span>#Five</span></div>
+        </div>
+      </article>
 
-  <p class="copyright">© ARASHI LOVERS. ALL RIGHTS RESERVED.</p>
-  <small style="color:#7e8aa6;">当サイトはファンによる非公式サイトです。</small>
-</footer>
+      <!-- MV 5：トビラ（追加） -->
+      <article class="movie-card">
+        <div class="custom-video-player">
+          <video poster="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798148079/images_3.jpg" playsinline preload="metadata" oncontextmenu="return false;">
+            <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798105986/ARASHI_%E3%83%88%E3%83%93%E3%83%A9_Special_Live_Video.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="movie-info">
+          <span class="category">MUSIC VIDEO</span>
+          <h3>ARASHI - トビラ [Special Music Video]</h3>
+          <p>ARASHI - トビラ [Special Music Video]</p>
+          <div class="movie-hashtags"><span>#嵐</span><span>#ARASHI</span><span>#トビラ</span></div>
+        </div>
+      </article>
 
-<script>
-// 右クリック禁止（動画プレイヤー上も含む）
-document.addEventListener('contextmenu', function(e) {
-  e.preventDefault();
-});
+      <!-- MV 6：空高く（追加） -->
+      <article class="movie-card">
+        <div class="custom-video-player">
+          <video poster="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798147836/_42A3475_%E3%82%A8%E3%83%8A%E3%82%B8%E3%83%BC%E3%82%BD%E3%83%B3%E3%82%B0.jpg" playsinline preload="metadata" oncontextmenu="return false;">
+            <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798116099/ARASHI_%E7%A9%BA%E9%AB%98%E3%81%8F_Special_Live_Video.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="movie-info">
+          <span class="category">MUSIC VIDEO</span>
+          <h3>ARASHI - 空高く [Special Music Video]</h3>
+          <p>ARASHI - 空高く [Special Music Video]</p>
+          <div class="movie-hashtags"><span>#嵐</span><span>#ARASHI</span><span>#空高く</span></div>
+        </div>
+      </article>
 
-// コピー・切り取り禁止
-document.addEventListener('copy', function(e) {
-  e.preventDefault();
-});
-document.addEventListener('cut', function(e) {
-  e.preventDefault();
-});
+      <!-- MV 7：僕が僕のすべて（追加） -->
+      <article class="movie-card">
+        <div class="custom-video-player">
+          <video poster="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798147548/maxresdefault.jpg" playsinline preload="metadata" oncontextmenu="return false;">
+            <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798135864/ARASHI_-_%E5%83%95%E3%81%8C%E5%83%95%E3%81%AE%E3%81%99%E3%81%B9%E3%81%A6_Official_Special_Video.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="movie-info">
+          <span class="category">MUSIC VIDEO</span>
+          <h3>ARASHI - 僕が僕のすべて [Special Music Video]</h3>
+          <p>ARASHI - 僕が僕のすべて [Special Music Video]</p>
+          <div class="movie-hashtags"><span>#嵐</span><span>#ARASHI</span><span>#僕が僕のすべて</span></div>
+        </div>
+      </article>
 
-// テキスト選択禁止
-document.addEventListener('selectstart', function(e) {
-  if (!['INPUT', 'TEXTAREA'].includes(e.target.tagName)) {
-    e.preventDefault();
-  }
-});
+    </div>
+  </section>
 
-// 画像・動画のドラッグ禁止
-document.addEventListener('dragstart', function(e) {
-  if (['IMG', 'VIDEO'].includes(e.target.tagName)) {
-    e.preventDefault();
-  }
-});
+  <!-- ================= SPECIAL セクション ================= -->
+  <section class="movie-section">
+    <h2 class="section-title">SPECIAL <span>スペシャル映像</span></h2>
+    <div class="movie-grid">
 
-// ショートカットキー禁止（保存 Ctrl+S / ソース表示 Ctrl+U / 検証ツール F12 等）
-document.addEventListener('keydown', function(e) {
-  if (e.ctrlKey || e.metaKey) {
-    if (['c', 'x', 's', 'u', 'p'].includes(e.key.toLowerCase())) {
-      e.preventDefault();
-    }
-    if (e.shiftKey && ['i', 'j', 'c'].includes(e.key.toLowerCase())) {
-      e.preventDefault();
-    }
-  }
-  if (e.key === 'F12') {
-    e.preventDefault();
-  }
-});
-</script>
-<script>
+      <!-- SPECIAL 1：We are ARASHI -->
+      <article class="movie-card">
+        <div class="custom-video-player">
+          <video poster="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798145625/ff4b2b14b8ea10b71b5cf1c60fbb0f9870fb628e2aa52546e5122b9dc00c3d76._SX1080_FMjpg_.jpg" playsinline preload="metadata" oncontextmenu="return false;">
+            <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798102004/ARASHI_LIVE_TOUR_2026_We_are_ARASHI_531%E6%97%A5_TOUR_FINAL_%E7%94%9F%E9%85%8D%E4%BF%A1.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="movie-info">
+          <span class="category">SPECIAL</span>
+          <h3>ARASHI LIVE TOUR 2026「We are ARASHI」Selection</h3>
+          <p>ARASHI LIVE TOUR 2026「We are ARASHI」より、少し特別に公開!</p>
+          <div class="movie-hashtags"><span>#嵐</span><span>#ARASHI</span><span>#WeareARASHI</span></div>
+        </div>
+      </article>
+      <script>
 document.addEventListener('DOMContentLoaded', () => {
+  const createSVG = (d, w = 22) => {
+    const s = document.createElementNS('http://w3.org', 'svg');
+    s.setAttribute('viewBox', '0 0 24 24');
+    s.setAttribute('fill', '#ffffff');
+    s.setAttribute('width', w);
+    s.setAttribute('height', w);
+    const p = document.createElementNS('http://w3.org', 'path');
+    p.setAttribute('d', d);
+    s.appendChild(p);
+    return s;
+  };
+
   const players = document.querySelectorAll('.custom-video-player');
+  const fmt = s => isNaN(s) || !isFinite(s)
+    ? '-0:00'
+    : `-${Math.floor(Math.max(0, s) / 60)}:${String(Math.floor(Math.max(0, s) % 60)).padStart(2, '0')}`;
 
-  players.forEach(player => {
-    const video = player.querySelector('.video-element');
-    const centerBtn = player.querySelector('.center-play-btn');
-    const playPauseBtn = player.querySelector('.play-pause-btn');
-    const iconPlay = player.querySelector('.icon-play');
-    const iconPause = player.querySelector('.icon-pause');
-    const muteBtn = player.querySelector('.mute-btn');
-    const iconVol = player.querySelector('.icon-vol');
-    const iconMute = player.querySelector('.icon-mute');
-    const seekBar = player.querySelector('.seek-bar');
-    const timeRemaining = player.querySelector('.time-remaining');
-    const fullscreenBtn = player.querySelector('.fullscreen-btn');
+  players.forEach(p => {
+    const cBtn = document.createElement('button');
+    cBtn.type = 'button';
+    cBtn.className = 'center-play-btn';
+    cBtn.appendChild(createSVG('M8 5.5v13l10.5-6.5z', 34));
 
-    const formatRemaining = (sec) => {
-      if (isNaN(sec) || !isFinite(sec)) return '-0:00';
-      const rem = Math.max(0, Math.floor(sec));
-      const m = Math.floor(rem / 60);
-      const s = rem % 60;
-      return `-${m}:${s < 10 ? '0' : ''}${s}`;
-    };
+    const bar = document.createElement('div');
+    bar.className = 'custom-controls';
 
-    const togglePlay = (e) => {
+    const ppBtn = document.createElement('button');
+    ppBtn.type = 'button';
+    ppBtn.className = 'ctrl-btn';
+    const ip = createSVG('M8 5v14l11-7z');
+    const ipa = createSVG('M6 19h4V5H6v14zm8-14v14h4V5h-4z');
+    ipa.style.display = 'none';
+    ppBtn.append(ip, ipa);
+
+    const mBtn = document.createElement('button');
+    mBtn.type = 'button';
+    mBtn.className = 'ctrl-btn';
+    const iv = createSVG('M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z');
+    const im = createSVG('M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z');
+    im.style.display = 'none';
+    mBtn.append(iv, im);
+
+    const sb = document.createElement('input');
+    sb.type = 'range';
+    sb.className = 'seek-bar';
+    sb.value = 0;
+    sb.min = 0;
+    sb.max = 100;
+    sb.step = 0.1;
+
+    const tm = document.createElement('span');
+    tm.className = 'time-remaining';
+    tm.textContent = '-0:00';
+
+    const fBtn = document.createElement('button');
+    fBtn.type = 'button';
+    fBtn.className = 'ctrl-btn';
+    fBtn.appendChild(createSVG('M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z'));
+
+    bar.append(ppBtn, mBtn, sb, tm, fBtn);
+    p.append(cBtn, bar);
+
+    const v = p.querySelector('video');
+    const tog = e => {
       e.stopPropagation();
-      if (video.paused) {
-        // 他の動画が再生中なら自動で一時停止する
-        players.forEach(otherPlayer => {
-          const otherVideo = otherPlayer.querySelector('.video-element');
-          if (otherVideo !== video && !otherVideo.paused) {
-            otherVideo.pause();
-          }
+      if (v.paused) {
+        players.forEach(o => {
+          const ov = o.querySelector('video');
+          if (ov !== v) ov.pause();
         });
-        video.play();
+        v.play();
       } else {
-        video.pause();
+        v.pause();
       }
     };
 
-    centerBtn.addEventListener('click', togglePlay);
-    playPauseBtn.addEventListener('click', togglePlay);
-    video.addEventListener('click', togglePlay);
+    cBtn.onclick = tog;
+    ppBtn.onclick = tog;
+    v.onclick = tog;
 
-    video.addEventListener('play', () => {
-      player.classList.add('is-playing');
-      iconPlay.style.display = 'none';
-      iconPause.style.display = 'block';
-    });
-
-    video.addEventListener('pause', () => {
-      player.classList.remove('is-playing');
-      iconPlay.style.display = 'block';
-      iconPause.style.display = 'none';
-    });
-
-    video.addEventListener('ended', () => {
-      player.classList.remove('is-playing');
-      iconPlay.style.display = 'block';
-      iconPause.style.display = 'none';
-    });
-
-    const updateDuration = () => {
-      if (video.duration) {
-        timeRemaining.textContent = formatRemaining(video.duration - video.currentTime);
-      }
+    v.onplay = () => {
+      p.classList.add('is-playing');
+      ip.style.display = 'none';
+      ipa.style.display = 'block';
+    };
+    v.onpause = v.onended = () => {
+      p.classList.remove('is-playing');
+      ip.style.display = 'block';
+      ipa.style.display = 'none';
+    };
+    v.onloadedmetadata = () => {
+      tm.textContent = fmt(v.duration);
+    };
+    v.ontimeupdate = () => {
+      if (!v.duration) return;
+      const pct = (v.currentTime / v.duration) * 100;
+      sb.value = pct;
+      sb.style.background = `linear-gradient(to right, #fff ${pct}%, rgba(255,255,255,0.35) ${pct}%)`;
+      tm.textContent = fmt(v.duration - v.currentTime);
     };
 
-    video.addEventListener('loadedmetadata', updateDuration);
-    if (video.readyState >= 1) updateDuration();
-
-    video.addEventListener('timeupdate', () => {
-      if (!video.duration) return;
-      const progress = (video.currentTime / video.duration) * 100;
-      seekBar.value = progress;
-      seekBar.style.background = `linear-gradient(to right, #ffffff ${progress}%, rgba(255,255,255,0.35) ${progress}%)`;
-      timeRemaining.textContent = formatRemaining(video.duration - video.currentTime);
-    });
-
-    seekBar.addEventListener('input', (e) => {
+    sb.oninput = e => {
       e.stopPropagation();
-      if (!video.duration) return;
-      video.currentTime = (seekBar.value / 100) * video.duration;
-    });
-
-    muteBtn.addEventListener('click', (e) => {
+      if (v.duration) v.currentTime = (sb.value / 100) * v.duration;
+    };
+    mBtn.onclick = e => {
       e.stopPropagation();
-      video.muted = !video.muted;
-      iconVol.style.display = video.muted ? 'none' : 'block';
-      iconMute.style.display = video.muted ? 'block' : 'none';
-    });
-
-    fullscreenBtn.addEventListener('click', (e) => {
+      v.muted = !v.muted;
+      iv.style.display = v.muted ? 'none' : 'block';
+      im.style.display = v.muted ? 'block' : 'none';
+    };
+    fBtn.onclick = e => {
       e.stopPropagation();
       if (!document.fullscreenElement) {
-        if (player.requestFullscreen) player.requestFullscreen();
-        else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+        if (p.requestFullscreen) p.requestFullscreen();
+        else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
       } else {
-        if (document.exitFullscreen) document.exitFullscreen();
+        document.exitFullscreen();
       }
-    });
+    };
   });
 });
 </script>
