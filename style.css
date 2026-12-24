@@ -354,3 +354,230 @@ img, video {
     padding: 130px 16px 60px;
   }
 }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* コピー・テキスト選択・スマホ長押し禁止 */
+body {
+  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+  background-color: #0b1324;
+  color: #f4f1ea;
+  line-height: 1.8;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+img, video {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+
+/* ヘッダー（常に横一列） */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(11, 19, 36, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+  padding: 16px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  z-index: 1000;
+}
+
+.logo {
+  font-family: Georgia, serif;
+  font-size: 21px;
+  letter-spacing: 3px;
+  text-decoration: none;
+  color: #ffffff;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.logo span {
+  color: #d4af37;
+}
+
+.navigation {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 22px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.navigation::-webkit-scrollbar {
+  display: none;
+}
+
+.navigation a {
+  text-decoration: none !important;
+  color: #cfd6e6;
+  font-size: 13px;
+  letter-spacing: 2px;
+  padding-bottom: 4px;
+  white-space: nowrap;
+  transition: color 0.25s;
+}
+
+.navigation a:hover,
+.navigation a.active {
+  color: #d4af37;
+  border-bottom: 2px solid #d4af37;
+}
+
+/* 共通レイアウト */
+.page-container {
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 110px 24px 80px;
+}
+
+.section-title {
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: normal;
+  letter-spacing: 4px;
+  color: #ffffff;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.45);
+  padding-bottom: 12px;
+  margin-bottom: 28px;
+}
+
+.section-title span {
+  color: #d4af37;
+  font-size: 13px;
+  letter-spacing: 2px;
+  margin-left: 12px;
+}
+
+/* カードデザイン */
+.content-card {
+  background: #13203b;
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  border-radius: 8px;
+  padding: 28px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  margin-bottom: 28px;
+}
+
+/* 豪華ゴールドボタン（青い下線を完全消去） */
+.btn-gold,
+.btn-gold:link,
+.btn-gold:visited {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 32px;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.18) 0%, rgba(245, 215, 110, 0.06) 50%, rgba(212, 175, 55, 0.22) 100%);
+  border: 1px solid #d4af37;
+  box-shadow: 0 0 14px rgba(212, 175, 55, 0.22), inset 0 0 10px rgba(212, 175, 55, 0.12);
+  color: #f3d678 !important;
+  text-decoration: none !important;
+  font-family: Georgia, "Hiragino Mincho ProN", serif;
+  font-size: 13px;
+  letter-spacing: 2.5px;
+  border-radius: 30px;
+  transition: all 0.3s ease;
+}
+
+.btn-gold::after {
+  content: "›";
+  font-size: 16px;
+  line-height: 1;
+  transition: transform 0.3s ease;
+}
+
+.btn-gold:hover {
+  background: linear-gradient(135deg, #f3d678 0%, #d4af37 50%, #b58d22 100%);
+  color: #0b1324 !important;
+  font-weight: bold;
+  box-shadow: 0 4px 20px rgba(212, 175, 55, 0.5);
+  transform: translateY(-2px);
+}
+
+.btn-gold:hover::after {
+  transform: translateX(4px);
+}
+
+/* フッター */
+.footer {
+  background: #070c18;
+  border-top: 1px solid rgba(212, 175, 55, 0.3);
+  color: #cfd6e6;
+  text-align: center;
+  padding: 55px 20px;
+}
+
+.footer h2 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+  letter-spacing: 4px;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.footer h2 span {
+  color: #d4af37;
+}
+
+.footer-nav {
+  margin: 24px 0;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.footer-nav a {
+  color: #b8c2d8;
+  text-decoration: none !important;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.footer-nav a:hover {
+  color: #d4af37;
+}
+
+.copyright {
+  font-size: 12px;
+  color: #7e8aa6;
+  margin-bottom: 6px;
+}
+
+/* スマホでもナビを横一列に維持 */
+@media (max-width: 768px) {
+  .header {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+  .logo {
+    font-size: 16px;
+    letter-spacing: 1.5px;
+  }
+  .navigation {
+    gap: 11px;
+  }
+  .navigation a {
+    font-size: 10.5px;
+    letter-spacing: 1px;
+  }
+  .page-container {
+    padding: 95px 16px 60px;
+  }
+}
