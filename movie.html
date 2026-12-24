@@ -1,73 +1,344 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MOVIE | ARASHI LOVERS</title>
-  <link rel="icon" href="favicon.ico">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOVIE | 嵐大好きな人公式サイト</title>
+<meta name="description" content="ARASHI LOVERS - 嵐のライブ映像・ミュージックビデオアーカイブ">
+<link rel="icon" type="image/png" sizes="32x32" href="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798009275/9da061aa9402d04ae3362753e6a30.jpg?v=1">
+<link rel="icon" type="image/png" sizes="192x192" href="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798009275/9da061aa9402d04ae3362753e6a30.jpg?v=1">
+<link rel="apple-touch-icon" sizes="180x180" href="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798009275/9da061aa9402d04ae3362753e6a30.jpg?v=1">
+<link rel="stylesheet" href="style.css?v=3">
+<style>
+  /* MOVIE専用スタイル */
+  .movie-heading {
+    text-align: center;
+    margin-bottom: 55px;
+  }
+
+  .movie-heading h1 {
+    font-family: Georgia, serif;
+    font-size: 46px;
+    font-weight: normal;
+    letter-spacing: 7px;
+    color: #ffffff;
+  }
+
+  .movie-heading .sub {
+    color: #d4af37;
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-top: 8px;
+  }
+
+  .movie-heading .desc {
+    color: #cfd6e6;
+    font-size: 14px;
+    margin-top: 12px;
+  }
+
+  .movie-section {
+    margin-bottom: 70px;
+  }
+
+  /* 動画カード */
+  .movie-card {
+    width: 100%;
+    background: linear-gradient(180deg, #162544 0%, #101b33 100%);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    margin-bottom: 36px;
+    transition: border-color 0.25s;
+  }
+
+  .movie-card:hover {
+    border-color: #d4af37;
+  }
+
+  /* 16:9 横型動画枠 */
+  .movie-video {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #050912;
+    overflow: hidden;
+  }
+
+  .movie-card video {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #050912;
+  }
+
+  .movie-info {
+    padding: 28px;
+    overflow-wrap: anywhere;
+  }
+
+  .movie-info .category {
+    display: inline-block;
+    background: rgba(212, 175, 55, 0.15);
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    color: #f3d678;
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    padding: 3px 12px;
+    border-radius: 4px;
+  }
+
+  .movie-info h3 {
+    font-size: 20px;
+    line-height: 1.6;
+    margin: 14px 0 12px;
+    color: #ffffff;
+  }
+
+  .movie-info p {
+    color: #cfd6e6;
+    font-size: 14px;
+    line-height: 1.95;
+  }
+
+  .movie-links {
+    margin-top: 16px;
+  }
+
+  .movie-links a {
+    color: #6ab0f3;
+    text-decoration: underline;
+    font-size: 14px;
+  }
+
+  .movie-links a:hover {
+    color: #f3d678;
+  }
+
+  .movie-hashtags {
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .movie-hashtags span {
+    color: #6ab0f3;
+    font-size: 13px;
+  }
+
+  .movie-note {
+    text-align: center;
+    color: #b8c2d8;
+    font-size: 13px;
+    line-height: 2.1;
+    margin-top: 50px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(212, 175, 55, 0.25);
+  }
+
+  @media (max-width: 768px) {
+    .movie-heading h1 {
+      font-size: 34px;
+    }
+    .movie-info {
+      padding: 20px;
+    }
+    .movie-info h3 {
+      font-size: 17px;
+    }
+    .movie-info p {
+      font-size: 13px;
+    }
+  }
+</style>
 </head>
-<body oncontextmenu="return false;" onselectstart="return false;" oncopy="return false;">
 
-  <div class="color-bar">
-    <div class="c-blue"></div><div class="c-red"></div><div class="c-green"></div><div class="c-yellow"></div><div class="c-purple"></div>
-  </div>
+<body>
 
-  <header>
-    <div class="header-inner">
-      <a href="index.html" class="logo">
-        <img src="favicon.png" alt="アイコン">
-        <span>ARASHI LOVERS</span>
-      </a>
-      <nav>
-        <ul>
-          <li><a href="index.html">HOME</a></li>
-          <li><a href="movie.html" class="active">MOVIE</a></li>
-          <li><a href="discography.html">DISCOGRAPHY</a></li>
-          <li><a href="news.html">NEWS</a></li>
-          <li><a href="biography.html">BIOGRAPHY</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+<header class="header">
+  <a href="index.html" class="logo">ARASHI <span>LOVERS</span></a>
+  <nav class="navigation">
+    <a href="index.html">HOME</a>
+    <a href="news">NEWS</a>
+    <a href="discography">DISCOGRAPHY</a>
+    <a href="biography">BIOGRAPHY</a>
+    <a href="movie" class="active">MOVIE</a>
+  </nav>
+</header>
 
-  <main>
-    <div class="page-container">
-      <h2 class="section-title">MOVIE</h2>
-      <span class="section-sub">推し活・会場風景ムービーアーカイブ</span>
+<main class="page-container">
+  <section class="movie-heading">
+    <h1>MOVIE</h1>
+    <p class="sub">LIVE & MUSIC VIDEO ARCHIVE</p>
+    <p class="desc">5人が届けてくれた最高のステージと映像を楽しむ特別ページ。</p>
+  </section>
 
-      <div class="grid">
-        <!-- 動画1つ目 -->
-        <div class="card">
-          <div class="video-wrap">
-            <video src="ここにCloudinaryの動画URLを貼る" controls controlsList="nodownload noremoteplayback" disablePictureInPicture oncontextmenu="return false;" playsinline preload="metadata"></video>
-          </div>
-          <div class="card-body">
-            <span class="card-label">MOVIE 01</span>
-            <h3>動画のタイトル1</h3>
-            <p>ここに動画の思い出やコメントを書きます。</p>
-          </div>
-        </div>
+  <!-- LIVE セクション -->
+  <section class="movie-section">
+    <h2 class="section-title">LIVE <span>ライブ映像</span></h2>
 
-        <!-- 動画2つ目 -->
-        <div class="card">
-          <div class="video-wrap">
-            <video src="ここにCloudinaryの動画URLを貼る" controls controlsList="nodownload noremoteplayback" disablePictureInPicture oncontextmenu="return false;" playsinline preload="metadata"></video>
-          </div>
-          <div class="card-body">
-            <span class="card-label">MOVIE 02</span>
-            <h3>動画のタイトル2</h3>
-            <p>ここに動画の思い出やコメントを書きます。</p>
-          </div>
+    <article class="movie-card">
+      <div class="movie-video">
+        <video controls controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false;" playsinline preload="metadata">
+          <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798102853/ARASHI_LIVE_TOUR_2026_We_are_ARASHI_Selection.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="movie-info">
+        <span class="category">LIVE</span>
+        <h3>ARASHI LIVE TOUR 2026「We are ARASHI」Selection</h3>
+        <p>
+        ARASHI LIVE TOUR 2026「We are ARASHI」より、少し特別に公開!
+        </p>
+        <div class="movie-hashtags">
+          <span>#嵐</span>
+          <span>#ARASHI</span>
+          <span>#WeareARASHI</span>
         </div>
       </div>
+    </article>
+  </section>
 
-    </div>
-  </main>
+  <!-- MUSIC VIDEO セクション -->
+  <section class="movie-section">
+    <h2 class="section-title">MUSIC VIDEO <span>ミュージックビデオ</span></h2>
 
-  <footer>
-    <p>※当サイトは個人が運営する非公式ファンサイトです。各公式サイト・事務所とは一切関係ありません。</p>
-    <p style="margin-top: 8px;">&copy; 2026 ARASHI LOVERS</p>
-  </footer>
+    <article class="movie-card">
+      <div class="movie-video">
+        <video controls controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false;" playsinline preload="metadata">
+          <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798101616/ARASHI_-_Five_Official_Music_Video.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="movie-info">
+        <span class="category">MUSIC VIDEO</span>
+         <h3>ARASHI - Five [Official Music Video]</h3>
+        <p>
+          2026.03.04 Release<br><br>
+          ■Streaming &amp; Download<br>
+          <a href="https://stormlabels.lnk.to/FiveYT" target="_blank" rel="noopener noreferrer" style="color:#6ab0f3; text-decoration:underline;">https://stormlabels.lnk.to/FiveYT</a><br><br>
+          ◆ARASHI Official SNS<br>
+          YouTube：<a href="https://youtube.com/@arashi_5_official" target="_blank" rel="noopener noreferrer" style="color:#6ab0f3; text-decoration:underline;">https://youtube.com/@arashi_5_official</a><br>
+          X：<a href="https://x.com/arashi5official" target="_blank" rel="noopener noreferrer" style="color:#6ab0f3; text-decoration:underline;">https://x.com/arashi5official</a><br>
+          Instagram：<a href="https://www.instagram.com/arashi_5_official" target="_blank" rel="noopener noreferrer" style="color:#6ab0f3; text-decoration:underline;">https://www.instagram.com/arashi_5_official</a><br>
+          TikTok：<a href="https://www.tiktok.com/@arashi_5_official" target="_blank" rel="noopener noreferrer" style="color:#6ab0f3; text-decoration:underline;">https://www.tiktok.com/@arashi_5_official</a><br>
+          Facebook：<a href="https://www.facebook.com/@arashi5official/" target="_blank" rel="noopener noreferrer" style="color:#6ab0f3; text-decoration:underline;">https://www.facebook.com/@arashi5official/</a><br>
+          Weibo：<a href="https://www.weibo.com/arashi5official" target="_blank" rel="noopener noreferrer" style="color:#6ab0f3; text-decoration:underline;">https://www.weibo.com/arashi5official</a>
+        </p>
+        <div class="movie-hashtags">
+          <span>#嵐</span>
+          <span>#ARASHI</span>
+          <span>#Five</span>
+        </div>
+      </div>
+    </article>
+  <!-- SPECIAL / ATTENTION セクション -->
+  <section class="movie-section">
+    <h2 class="section-title">SPECIAL <span>特別映像・お知らせ</span></h2>
+
+    <article class="movie-card">
+      <div class="movie-video">
+        <video controls controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false;" playsinline preload="metadata">
+          <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798102004/ARASHI_LIVE_TOUR_2026_We_are_ARASHI_531%E6%97%A5_TOUR_FINAL_%E7%94%9F%E9%85%8D%E4%BF%A1.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="movie-info">
+        <span class="category">SPECIAL</span>
+        <h3>ARASHI LIVE TOUR 2026「We are ARASHI」生配信予告</h3>
+        “みんなへありがとう” ARASHI LIVE TOUR 2026 「We are ARASHI」TOUR FINAL 5/31(日) 東京ドーム公演 生配信!!<br>
+        <p>
+          ■生配信日時：5/31(日)18:00〜<br>
+          ※開演前の15:00より特別映像を配信予定<br>
+          ■見逃し配信：準備でき次第〜6/15(月)23:59<br><br>
+          🎫 視聴チケット販売中<br>
+          詳細は”FAMILY CLUB online”のサイトをご確認ください<br>
+          <a href="https://WeareARASHI.com/" target="_blank" rel="noopener noreferrer" style="color:#6ab0f3; text-decoration:underline;">https://WeareARASHI.com/</a><br><br>
+          ◆ARASHI Official SNS<br>
+          YouTube：<a href="https://youtube.com/@arashi_5_official" target="_blank" rel="noopener noreferrer" style="color:#6ab0f3; text-decoration:underline;">https://youtube.com/@arashi_5_official</a><br>
+          X：<a href="https://x.com/arashi5official" target="_blank" rel="noopener noreferrer" style="color:#6ab0f3; text-decoration:underline;">https://x.com/arashi5official</a><br>
+          Instagram：<a href="https://www.instagram.com/arashi_5_official" target="_blank" rel="noopener noreferrer" style="color:#6ab0f3; text-decoration:underline;">https://www.instagram.com/arashi_5_official</a><br>
+          TikTok：<a href="https://www.tiktok.com/@arashi_5_official" target="_blank" rel="noopener noreferrer" style="color:#6ab0f3; text-decoration:underline;">https://www.tiktok.com/@arashi_5_official</a><br>
+          Facebook：<a href="https://www.facebook.com/@arashi5official/" target="_blank" rel="noopener noreferrer" style="color:#6ab0f3; text-decoration:underline;">https://www.facebook.com/@arashi5official/</a><br>
+          Weibo：<a href="https://www.weibo.com/arashi5official" target="_blank" rel="noopener noreferrer" style="color:#6ab0f3; text-decoration:underline;">https://www.weibo.com/arashi5official</a>
+        </p>
+        <div class="movie-hashtags">
+          <span>#531はおウチで嵐</span>
+          <span>#嵐</span>
+          <span>#ARASHI</span>
+          <span>#WeareARASHI</span>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <div class="movie-note">
+    <p>いつまでも、5人とともに。</p>
+    <p>嵐大好きな人公式サイト</p>
+  </div>
+</main>
+
+<footer class="footer">
+  <h2>ARASHI <span>LOVERS</span></h2>
+  <p style="font-size:12px; letter-spacing:3px; color:#d4af37;">MUSIC · HISTORY · MEMORIES</p>
+
+  <div class="footer-nav">
+    <a href="index.html">HOME</a>
+    <a href="news">NEWS</a>
+    <a href="discography">DISCOGRAPHY</a>
+    <a href="biography">BIOGRAPHY</a>
+    <a href="movie">MOVIE</a>
+  </div>
+
+  <p class="copyright">© ARASHI LOVERS. ALL RIGHTS RESERVED.</p>
+  <small style="color:#7e8aa6;">当サイトはファンによる非公式サイトです。</small>
+</footer>
+
+<script>
+// 右クリック禁止（動画プレイヤー上も含む）
+document.addEventListener('contextmenu', function(e) {
+  e.preventDefault();
+});
+
+// コピー・切り取り禁止
+document.addEventListener('copy', function(e) {
+  e.preventDefault();
+});
+document.addEventListener('cut', function(e) {
+  e.preventDefault();
+});
+
+// テキスト選択禁止
+document.addEventListener('selectstart', function(e) {
+  if (!['INPUT', 'TEXTAREA'].includes(e.target.tagName)) {
+    e.preventDefault();
+  }
+});
+
+// 画像・動画のドラッグ禁止
+document.addEventListener('dragstart', function(e) {
+  if (['IMG', 'VIDEO'].includes(e.target.tagName)) {
+    e.preventDefault();
+  }
+});
+
+// ショートカットキー禁止（保存 Ctrl+S / ソース表示 Ctrl+U / 検証ツール F12 等）
+document.addEventListener('keydown', function(e) {
+  if (e.ctrlKey || e.metaKey) {
+    if (['c', 'x', 's', 'u', 'p'].includes(e.key.toLowerCase())) {
+      e.preventDefault();
+    }
+    if (e.shiftKey && ['i', 'j', 'c'].includes(e.key.toLowerCase())) {
+      e.preventDefault();
+    }
+  }
+  if (e.key === 'F12') {
+    e.preventDefault();
+  }
+});
+</script>
+
 </body>
 </html>
