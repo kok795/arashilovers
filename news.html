@@ -4,11 +4,137 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NEWS | 嵐大好きな人公式サイト</title>
-<meta name="description" content="ARASHI LOVERS - 嵐の音楽と記憶を辿るファンサイト">
+<meta name="description" content="ARASHI LOVERS - 嵐の最新ニュース・メモリアルアーカイブ">
 <link rel="icon" href="/favicon.ico">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="stylesheet" href="style.css">
+<style>
+  /* NEWS専用スタイル */
+  .news-heading {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+
+  .news-heading h1 {
+    font-family: Georgia, serif;
+    font-size: 46px;
+    font-weight: normal;
+    letter-spacing: 7px;
+    color: #ffffff;
+  }
+
+  .news-heading p {
+    color: #d4af37;
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-top: 8px;
+  }
+
+  /* 絞り込みタブ */
+  .news-filter {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+
+  .filter-btn {
+    background: transparent;
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    color: #cfd6e6;
+    padding: 8px 20px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+
+  .filter-btn:hover,
+  .filter-btn.active {
+    background: #d4af37;
+    color: #0b1324;
+    border-color: #d4af37;
+    font-weight: bold;
+  }
+
+  /* ニュース記事カード */
+  .news-card {
+    background: #13203b;
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    border-left: 4px solid #d4af37;
+    border-radius: 8px;
+    padding: 26px 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .news-card:hover {
+    transform: translateY(-2px);
+    border-color: #d4af37;
+  }
+
+  /* メンバーカラー用ボーダー（ソロ記事用） */
+  .news-card.satoshi { border-left-color: #1e62d0; }
+  .news-card.sho     { border-left-color: #d92b2b; }
+  .news-card.masaki  { border-left-color: #1ea34a; }
+  .news-card.kazu    { border-left-color: #f2c91d; }
+  .news-card.jun     { border-left-color: #8a3ffc; }
+
+  .news-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .news-date {
+    color: #d4af37;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    font-family: Georgia, serif;
+  }
+
+  .news-tag {
+    background: rgba(212, 175, 55, 0.15);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    color: #d4af37;
+    font-size: 10px;
+    letter-spacing: 2px;
+    padding: 2px 10px;
+    border-radius: 4px;
+  }
+
+  .news-card h3 {
+    font-size: 19px;
+    color: #ffffff;
+    margin-bottom: 12px;
+    line-height: 1.6;
+  }
+
+  .news-card p {
+    font-size: 14px;
+    color: #cfd6e6;
+    line-height: 1.9;
+  }
+
+  @media (max-width: 700px) {
+    .news-heading h1 {
+      font-size: 34px;
+    }
+    .news-card {
+      padding: 20px;
+    }
+    .news-card h3 {
+      font-size: 17px;
+    }
+  }
+</style>
 </head>
+
 <body>
 
 <header class="header">
@@ -23,22 +149,67 @@
 </header>
 
 <main class="page-container">
-  <section class="page-heading">
+  <section class="news-heading">
     <h1>NEWS</h1>
     <p>INFORMATION & ARCHIVE</p>
   </section>
 
-  <!-- ここに各ページのコンテンツを追加 -->
-  <article class="content-card">
-    <p style="color:#b18435; font-size:12px;">2026.05.31</p>
-    <h3>NEWS</h3>
-    <p>公式サイトをOPENしました。</p>
-  </article>
+  <!-- カテゴリー絞り込みボタン -->
+  <div class="news-filter">
+    <button class="filter-btn active" onclick="filterNews('all', this)">ALL</button>
+    <button class="filter-btn" onclick="filterNews('site', this)">SITE</button>
+    <button class="filter-btn" onclick="filterNews('group', this)">GROUP</button>
+    <button class="filter-btn" onclick="filterNews('solo', this)">SOLO</button>
+  </div>
+
+  <!-- ニュース一覧（新しいものを上に追加） -->
+  <div id="news-list">
+
+    <!-- 記事1（サイト公開） -->
+    <article class="news-card" data-category="site">
+      <div class="news-meta">
+        <span class="news-date">2026.12.24</span>
+        <span class="news-tag">SITE</span>
+      </div>
+      <h3>「嵐大好きな人公式サイト（ARASHI LOVERS）」公開のお知らせ</h3>
+      <p>
+        嵐の軌跡と音楽をいつまでも大切に振り返るためのファンサイトをオープンしました。<br>
+        HOME・NEWS・DISCOGRAPHY・BIOGRAPHY・MOVIEの各ページにて、5人の歴史や楽曲・映像アーカイブを随時更新していきます。
+      </p>
+    </article>
+
+    <!-- 記事2（グループ節目） -->
+    <article class="news-card" data-category="group">
+      <div class="news-meta">
+        <span class="news-date">2026.05.31</span>
+        <span class="news-tag">GROUP</span>
+      </div>
+      <h3>1999年のデビューから27年——5人が刻んだ輝きと感謝の記憶</h3>
+      <p>
+        2026年5月をもって一つの大きな節目を迎えた嵐。<br>
+        5大ドームツアーや国立競技場での伝説のステージ、そして数えきれないほどの名曲たちは、これからもファンの心の中で輝き続けます。
+      </p>
+    </article>
+
+    <!-- 記事3（ソロ活動のまとめ例） -->
+    <article class="news-card kazu" data-category="solo">
+      <div class="news-meta">
+        <span class="news-date">2026.06.01</span>
+        <span class="news-tag">SOLO</span>
+      </div>
+      <h3>メンバーそれぞれの新たなステージ・個人活動アーカイブ</h3>
+      <p>
+        大野智・櫻井翔・相葉雅紀・二宮和也・松本潤、5人それぞれの個性あふれる活動や出演作品、個人ファンクラブの最新トピックも当サイトで記録していきます。
+      </p>
+    </article>
+
+  </div>
 </main>
 
 <footer class="footer">
   <h2>ARASHI <span>LOVERS</span></h2>
-  <p>MUSIC · HISTORY · MEMORIES</p>
+  <p style="font-size:12px; letter-spacing:3px; color:#d4af37;">MUSIC · HISTORY · MEMORIES</p>
+
   <div class="footer-nav">
     <a href="index.html">HOME</a>
     <a href="news">NEWS</a>
@@ -46,27 +217,26 @@
     <a href="biography">BIOGRAPHY</a>
     <a href="movie">MOVIE</a>
   </div>
+
   <p class="copyright">© ARASHI LOVERS. ALL RIGHTS RESERVED.</p>
-  <small>当サイトはファンによる非公式サイトです。</small>
+  <small style="color:#7e8aa6;">当サイトはファンによる非公式サイトです。</small>
 </footer>
 
 <script>
-document.addEventListener('contextmenu', e => e.preventDefault());
-document.addEventListener('copy', e => e.preventDefault());
-document.addEventListener('cut', e => e.preventDefault());
-document.addEventListener('selectstart', e => {
-  if (!['INPUT', 'TEXTAREA'].includes(e.target.tagName)) e.preventDefault();
-});
-document.addEventListener('dragstart', e => {
-  if (['IMG', 'VIDEO'].includes(e.target.tagName)) e.preventDefault();
-});
-document.addEventListener('keydown', e => {
-  if ((e.ctrlKey || e.metaKey) && ['c', 'x', 's', 'u', 'p'].includes(e.key.toLowerCase())) {
-    e.preventDefault();
-  }
-});
-</script>
-<script>
+// カテゴリー絞り込み機能
+function filterNews(category, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  document.querySelectorAll('.news-card').forEach(card => {
+    if (category === 'all' || card.dataset.category === category) {
+      card.style.display = 'block';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+
 // 右クリック禁止
 document.addEventListener('contextmenu', function(e) {
   e.preventDefault();
@@ -94,7 +264,7 @@ document.addEventListener('dragstart', function(e) {
   }
 });
 
-// ショートカットキー禁止（コピー・切り取り・保存・ソース表示・印刷・検証ツール）
+// ショートカットキー禁止
 document.addEventListener('keydown', function(e) {
   if (e.ctrlKey || e.metaKey) {
     if (['c', 'x', 's', 'u', 'p'].includes(e.key.toLowerCase())) {
@@ -109,5 +279,6 @@ document.addEventListener('keydown', function(e) {
   }
 });
 </script>
+
 </body>
 </html>
