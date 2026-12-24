@@ -5,22 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MOVIE | 嵐大好きな人公式サイト</title>
   <meta name="description" content="ARASHI LOVERS - 嵐のライブ映像・ミュージックビデオアーカイブ">
-  <link rel="icon" type="image/png" sizes="32x32" href="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798009275/9da061aa9402d04ae3362753e6a30.jpg">
-  <link rel="icon" type="image/png" sizes="192x192" href="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798009275/9da061aa9402d04ae3362753e6a30.jpg">
-  <link rel="apple-touch-icon" sizes="180x180" href="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798009275/9da061aa9402d04ae3362753e6a30.jpg">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://cloudinary.com">
+  <link rel="icon" type="image/png" sizes="192x192" href="https://cloudinary.com">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://cloudinary.com">
   <link rel="stylesheet" href="style.css?v=3">
   <style>
-    /* ページ上部バナーのデザイン */
-    .page-banner {
-      background: linear-gradient(135deg, #0a1931 0%, #162b4d 60%, #0a1931 100%);
-      border-bottom: 2px solid #d4af37;
-      padding: 48px 20px;
-      text-align: center;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
-    }
-    .page-banner h1 { color: #d4af37; font-size: 2.2rem; letter-spacing: 0.15em; margin: 0 0 8px; }
-    .page-banner p { color: #e0e6ed; font-size: 0.95rem; letter-spacing: 0.1em; margin: 0; }
-
     /* セクション・グリッド・カード */
     .movie-section { max-width: 1200px; margin: 40px auto 60px; padding: 0 20px; }
     .movie-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 32px; }
@@ -125,11 +114,13 @@
     </nav>
   </header>
 
-  <div class="page-banner">
-    <h1>MOVIE</h1>
-    <p>ライブ映像・ミュージックビデオ・スペシャルアーカイブ</p>
-  </div>
-
+  <section class="page-banner">
+    <div class="banner-overlay"></div>
+    <div class="banner-content">
+      <h1>MOVIE</h1>
+      <p>ライブ映像・ミュージックビデオ・スペシャルアーカイブ</p>
+    </div>
+  </section>
   <main>
     <!-- ================= LIVE セクション ================= -->
     <section class="movie-section">
