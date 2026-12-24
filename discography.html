@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DISCOGRAPHY | 嵐大好きな人公式サイト</title>
+<meta name="description" content="ARASHI LOVERS - 嵐のシングル・アルバム・ライブ映像作品一覧">
+<link rel="icon" type="image/png" sizes="32x32" href="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798009275/9da061aa9402d04ae3362753e6a30.jpg">
+<link rel="icon" type="image/png" sizes="192x192" href="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798009275/9da061aa9402d04ae3362753e6a30.jpg">
+<link rel="apple-touch-icon" sizes="180x180" href="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798009275/9da061aa9402d04ae3362753e6a30.jpg">
+<link rel="stylesheet" href="style.css?v=4">
+<style>
+  .disco-heading { text-align: center; margin-bottom: 45px; }
+  .disco-heading h1 { font-family: Georgia, serif; font-size: 46px; font-weight: normal; letter-spacing: 7px; color: #ffffff; }
+  .disco-heading p { color: #d4af37; font-size: 13px; letter-spacing: 3px; margin-top: 8px; }
+  .disco-filter { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 40px; }
+  .filter-btn { background: transparent; border: 1px solid rgba(212, 175, 55, 0.45); color: #cfd6e6; padding: 8px 18px; font-size: 12px; letter-spacing: 2px; border-radius: 20px; cursor: pointer; transition: all 0.25s; }
+  .filter-btn:hover, .filter-btn.active { background: #d4af37; color: #0b1324; border-color: #d4af37; font-weight: bold; }
+  .disco-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
+  .disco-card { background: linear-gradient(180deg, #162544 0%, #101b33 100%); border: 1px solid rgba(212, 175, 55, 0.28); border-radius: 10px; overflow: hidden; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35); transition: transform 0.25s, border-color 0.25s; }
+  .disco-card:hover { transform: translateY(-4px); border-color: #d4af37; }
+  .disco-jacket { width: 100%; aspect-ratio: 1 / 1; background: radial-gradient(circle, #1e335c 0%, #0b1324 100%); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px; border-bottom: 1px solid rgba(212, 175, 55, 0.2); position: relative; overflow: hidden; }
+  .disco-jacket img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .disco-jacket-title { font-family: Georgia, serif; font-size: 18px; color: #f3d678; letter-spacing: 2px; line-height: 1.5; }
+  .disco-info { padding: 20px; }
+  .disco-type { display: inline-block; background: rgba(212, 175, 55, 0.15); border: 1px solid rgba(212, 175, 55, 0.45); color: #f3d678; font-size: 10px; letter-spacing: 2px; padding: 2px 10px; border-radius: 4px; margin-bottom: 8px; }
+  .disco-date { font-family: Georgia, serif; font-size: 12px; color: #9aa7c4; margin-left: 8px; }
+  .disco-info h3 { font-size: 16.5px; color: #ffffff; line-height: 1.5; margin-bottom: 8px; }
+  .disco-info p { font-size: 13px; color: #cfd6e6; line-height: 1.75; }
+  @media (max-width: 768px) { .disco-heading h1 { font-size: 34px; } }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <a href="index.html" class="logo">ARASHI <span>LOVERS</span></a>
+  <nav class="navigation">
+    <a href="index.html">HOME</a>
+    <a href="news">NEWS</a>
+    <a href="discography" class="active">DISCOGRAPHY</a>
+    <a href="biography">BIOGRAPHY</a>
+    <a href="movie">MOVIE</a>
+  </nav>
+</header>
+
+<main class="page-container">
+  <section class="disco-heading">
+    <h1>DISCOGRAPHY</h1>
+    <p>SINGLE · ALBUM · LIVE VIDEO ARCHIVE</p>
+  </section>
+
+  <div class="disco-filter">
+    <button class="filter-btn active" onclick="filterDisco('all', this)">ALL</button>
+    <button class="filter-btn" onclick="filterDisco('single', this)">SINGLE</button>
+    <button class="filter-btn" onclick="filterDisco('album', this)">ALBUM</button>
+    <button class="filter-btn" onclick="filterDisco('video', this)">LIVE VIDEO</button>
+  </div>
+
+  <div class="disco-grid">
+    <!-- 2026 LIVE Blu-ray & DVD -->
+    <article class="disco-card" data-category="video">
+      <div class="disco-jacket">
+        <span class="disco-jacket-title">ARASHI LIVE TOUR 2026<br>「We are ARASHI」</span>
+      </div>
+      <div class="disco-info">
+        <span class="disco-type">LIVE VIDEO</span><span class="disco-date">2026.11.03</span>
+        <h3>ARASHI LIVE TOUR 2026 「We are ARASHI」</h3>
+        <p>2026年5月31日・東京ドーム最終公演の模様を収録したライブBlu-ray＆DVD。</p>
+      </div>
+    </article>
+
+    <!-- 2026 SINGLE Five -->
+    <article class="disco-card" data-category="single">
+      <div class="disco-jacket">
+        <span class="disco-jacket-title">Five</span>
+      </div>
+      <div class="disco-info">
+        <span class="disco-type">SINGLE</span><span class="disco-date">2026.03.04</span>
+        <h3>Five</h3>
+        <p>5人の絆と感謝を込めたデジタル＆CDシングル。</p>
+      </div>
+    </article>
+
+    <!-- 2020 ALBUM This is 嵐 -->
+    <article class="disco-card" data-category="album">
+      <div class="disco-jacket">
+        <span class="disco-jacket-title">This is 嵐</span>
+      </div>
+      <div class="disco-info">
+        <span class="disco-type">ALBUM</span><span class="disco-date">2020.11.03</span>
+        <h3>This is 嵐</h3>
+        <p>『BRAVE』『Turning Up』『カイト』『Whenever You Call』などを収録した17thオリジナルアルバム。</p>
+      </div>
+    </article>
+
+    <!-- 2019 BEST ALBUM 5x20 -->
+    <article class="disco-card" data-category="album">
+      <div class="disco-jacket">
+        <span class="disco-jacket-title">5×20 All the BEST!!<br>1999-2019</span>
+      </div>
+      <div class="disco-info">
+        <span class="disco-type">ALBUM</span><span class="disco-date">2019.06.26</span>
+        <h3>5×20 All the BEST!! 1999-2019</h3>
+        <p>デビュー20周年記念ベストアルバム。デビュー曲から『君のうた』『5×20』まで全64曲収録。</p>
+      </div>
+    </article>
+
+    <!-- 2009 BEST ALBUM 5x10 -->
+    <article class="disco-card" data-category="album">
+      <div class="disco-jacket">
+        <span class="disco-jacket-title">All the BEST!<br>1999-2009</span>
+      </div>
+      <div class="disco-info">
+        <span class="disco-type">ALBUM</span><span class="disco-date">2009.08.19</span>
+        <h3>All the BEST! 1999-2009</h3>
+        <p>デビュー10周年記念ベストアルバム。『Love so sweet』『One Love』『Truth』など収録。</p>
+      </div>
+    </article>
+
+    <!-- 2007 SINGLE Love so sweet -->
+    <article class="disco-card" data-category="single">
+      <div class="disco-jacket">
+        <span class="disco-jacket-title">Love so sweet</span>
+      </div>
+      <div class="disco-info">
+        <span class="disco-type">SINGLE</span><span class="disco-date">2007.02.21</span>
+        <h3>Love so sweet</h3>
+        <p>ドラマ『花より男子2（リターンズ）』主題歌。世代を超えて愛される18thシングル。</p>
+      </div>
+    </article>
+
+    <!-- 2001 ALBUM ARASHI NO.1 -->
+    <article class="disco-card" data-category="album">
+      <div class="disco-jacket">
+        <span class="disco-jacket-title">ARASHI NO.1<br>-嵐は嵐を呼ぶ-</span>
+      </div>
+      <div class="disco-info">
+        <span class="disco-type">ALBUM</span><span class="disco-date">2001.01.24</span>
+        <h3>ARASHI NO.1 (ICHIGOU) -嵐は嵐を呼ぶ-</h3>
+        <p>『A・RA・SHI』『SUNRISE日本』『台風ジェネレーション』『感謝カンゲキ雨嵐』収録の1stアルバム。</p>
+      </div>
+    </article>
+
+    <!-- 1999 DEBUT SINGLE A・RA・SHI -->
+    <article class="disco-card" data-category="single">
+      <div class="disco-jacket">
+        <span class="disco-jacket-title">A・RA・SHI</span>
+      </div>
+      <div class="disco-info">
+        <span class="disco-type">SINGLE</span><span class="disco-date">1999.11.03</span>
+        <h3>A・RA・SHI</h3>
+        <p>1999年11月3日発売の記念すべきデビューシングル。C/W『明日に向かって』収録。</p>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="footer">
+  <h2>ARASHI <span>LOVERS</span></h2>
+  <p style="font-size:12px; letter-spacing:3px; color:#d4af37;">MUSIC · HISTORY · MEMORIES</p>
+  <div class="footer-nav">
+    <a href="index.html">HOME</a>
+    <a href="news">NEWS</a>
+    <a href="discography">DISCOGRAPHY</a>
+    <a href="biography">BIOGRAPHY</a>
+    <a href="movie">MOVIE</a>
+  </div>
+  <p class="copyright">© ARASHI LOVERS. ALL RIGHTS RESERVED.</p>
+  <small style="color:#7e8aa6;">当サイトはファンによる非公式サイトです。</small>
+</footer>
+
+<script>
+function filterDisco(category, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.disco-card').forEach(card => {
+    card.style.display = (category === 'all' || card.dataset.category === category) ? 'block' : 'none';
+  });
+}
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('copy', e => e.preventDefault());
+document.addEventListener('cut', e => e.preventDefault());
+document.addEventListener('selectstart', e => {
+  if (!['INPUT', 'TEXTAREA'].includes(e.target.tagName)) e.preventDefault();
+});
+document.addEventListener('dragstart', e => {
+  if (['IMG', 'VIDEO'].includes(e.target.tagName)) e.preventDefault();
+});
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey) {
+    if (['c', 'x', 's', 'u', 'p'].includes(e.key.toLowerCase())) e.preventDefault();
+    if (e.shiftKey && ['i', 'j', 'c'].includes(e.key.toLowerCase())) e.preventDefault();
+  }
+  if (e.key === 'F12') e.preventDefault();
+});
+</script>
+</body>
+</html>
