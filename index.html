@@ -26,9 +26,12 @@
   }
   .hero-bg {
     position: absolute;
-    inset: 0;
+    top: 64px;
+    left: 0;
+    right: 0;
+    bottom: 0;
     background-image: url('https://res.cloudinary.com/b1q6fpjt/image/upload/v1798009275/9da061aa9402d04ae3362753e6a30.jpg');
-    background-size: cover;
+    background-size: contain;
     background-position: center center;
     background-repeat: no-repeat;
     opacity: 0.35;
@@ -122,6 +125,9 @@
   }
 
   @media (max-width: 768px) {
+    .hero-bg {
+      top: 52px;
+    }
     .hero h1 {
       font-size: 36px;
       letter-spacing: 5px;
