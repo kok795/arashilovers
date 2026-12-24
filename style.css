@@ -459,3 +459,23 @@ img, video {
   min-width: 48px;
   text-align: right;
 }
+    /* ページ上部バナーのデザイン（style.cssより優先させる） */
+    .page-banner {
+      background: linear-gradient(135deg, #0a1931 0%, #162b4d 60%, #0a1931 100%) !important;
+      border-bottom: 2px solid #d4af37 !important;
+      padding: 48px 20px !important;
+      text-align: center !important;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4) !important;
+    }
+    .page-banner h1 {
+      color: #d4af37 !important;
+      font-size: 2.2rem !important;
+      letter-spacing: 0.15em !important;
+      margin: 0 0 8px !important;
+    }
+    .page-banner p {
+      color: #e0e6ed !important;
+      font-size: 0.95rem !important;
+      letter-spacing: 0.1em !important;
+      margin: 0 !important;
+    }
