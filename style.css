@@ -152,3 +152,18 @@ body {
     font-size: 32px;
   }
 }
+/* テキスト選択・スマホ長押しメニューの禁止 */
+body {
+  -webkit-user-select: none; /* Safari / iOS用 */
+  -moz-user-select: none;    /* Firefox用 */
+  -ms-user-select: none;     /* IE / Edge用 */
+  user-select: none;         /* 標準 */
+  -webkit-touch-callout: none; /* スマホでの長押し保存メニュー禁止 */
+}
+
+/* 画像・動画のドラッグ・長押し保存の禁止 */
+img, video {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  pointer-events: auto;
+}
