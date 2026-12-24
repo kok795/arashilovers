@@ -152,10 +152,6 @@
   <section class="movie-section">
     <h2 class="section-title">MUSIC VIDEO <span>ミュージックビデオ</span></h2>
     <div class="movie-grid">
-  <section class="movie-section">
-    <h2 class="section-title">MUSIC VIDEO <span>ミュージックビデオ</span></h2>
-    <div class="movie-grid">
-
       <!-- MV 1：夏疾風 -->
       <article class="movie-card">
         <div class="custom-video-player">
@@ -296,7 +292,7 @@
       <script>
 document.addEventListener('DOMContentLoaded', () => {
   const createSVG = (d, w = 22) => {
-    const s = document.createElementNS('http://w3.org', 'svg');
+    const s = document.createElementNS('http://w3.org');
     s.setAttribute('viewBox', '0 0 24 24');
     s.setAttribute('fill', '#ffffff');
     s.setAttribute('width', w);
@@ -364,7 +360,7 @@ document.addEventListener('DOMContentLoaded', () => {
       e.stopPropagation();
       const srcUrl = srcEl ? srcEl.getAttribute('src') : '';
       if (!srcUrl || srcUrl.includes('ここに')) {
-        alert('この動画のCloudinary URLがまだ設定されていません。');
+        alert('');
         return;
       }
       if (v.paused) {
