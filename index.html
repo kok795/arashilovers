@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HOME | 嵐大好きな人公式サイト</title>
 <meta name="description" content="ARASHI LOVERS - 嵐の音楽と歴史、記憶を辿るファンサイト">
-<link rel="icon" type="image/png" sizes="32x32" href="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798009275/9da061aa9402d04ae3362753e6a30.jpg">
-<link rel="icon" type="image/png" sizes="192x192" href="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798009275/9da061aa9402d04ae3362753e6a30.jpg">
-<link rel="apple-touch-icon" sizes="180x180" href="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798009275/9da061aa9402d04ae3362753e6a30.jpg">
+<!-- タブアイコン（CloudinaryのURLがある場合はhrefに貼り替えてください） -->
+<link rel="icon" href="/favicon.ico">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="style.css?v=3">
 <style>
   /* カバー全体表示（100vh） */
   .hero {
@@ -24,26 +25,19 @@
     border-bottom: 1px solid rgba(212, 175, 55, 0.35);
     overflow: hidden;
   }
+
+  /* カバー画像を入れる場合：url('')の中に嵐のCloudinary画像URLを貼る */
   .hero-bg {
     position: absolute;
     inset: 0;
-    background-image: url('https://res.cloudinary.com/b1q6fpjt/image/upload/v1798009275/9da061aa9402d04ae3362753e6a30.jpg');
+    background-image: url('');
     background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;
     opacity: 0.35;
     z-index: 0;
   }
-  .hero-bg {
-    position: absolute;
-    inset: 60px 0 0 0;
-    background-image: url('');
-    background-size: contain;
-    background-position: center center;
-    background-repeat: no-repeat;
-    opacity: 0.35;
-    z-index: 0;
-  }
+
   .hero-inner {
     position: relative;
     z-index: 1;
