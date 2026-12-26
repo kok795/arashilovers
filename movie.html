@@ -333,174 +333,157 @@ body.no-scroll{overflow:hidden!important}
   <footer class="footer">
     <p>&copy; ARASHI LOVERS. All rights reserved.</p>
   </footer>
-   <script>
-    (function () {
-      const PLAY_SVG = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
-      const PAUSE_SVG = '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>';
-      const VOL_ON_SVG = '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>';
-      const VOL_OFF_SVG = '<svg viewBox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3z"/></svg>';
-      const FS_SVG = '<svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>';
+　<script>
+(() => {
+  const players = document.querySelectorAll('.custom-player');
+  const playSvg = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+  const pauseSvg = '<svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
+  const volOnSvg = '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>';
+  const volOffSvg = '<svg viewBox="0 0 24 24"><path d="M16.5 12A4.5 4.5 0 0 0 14 7.97v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.796 8.796 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3z"/></svg>';
+  const fsSvg = '<svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>';
 
-      const fmtTime = (sec) => {
-        if (!Number.isFinite(sec) || sec < 0) return '-0:00';
-        const s = Math.floor(sec);
-        return `-${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-      };
+  const fmt = (sec) => {
+    if (!Number.isFinite(sec) || sec < 0) return '-0:00';
+    const s = Math.floor(sec);
+    const m = Math.floor(s / 60);
+    return `-${m}:${String(s % 60).padStart(2, '0')}`;
+  };
 
-      const isMobile = () => window.matchMedia('(max-width: 768px)').matches;
+  players.forEach((player) => {
+    const video = player.querySelector('video');
+    if (!video) return;
+    video.removeAttribute('controls');
 
-      document.querySelectorAll('.custom-video-player').forEach((wrap) => {
-        const video = wrap.querySelector('video');
-        if (!video) return;
+    const centerBtn = document.createElement('button');
+    centerBtn.type = 'button';
+    centerBtn.className = 'center-play-btn';
+    centerBtn.setAttribute('aria-label', '再生');
+    centerBtn.innerHTML = playSvg;
 
-        video.removeAttribute('controls');
-        wrap.classList.add('custom-player');
+    const bar = document.createElement('div');
+    bar.className = 'controls-bar';
+    bar.innerHTML = `
+      <button type="button" class="ctrl-btn play-btn" aria-label="再生・一時停止">${playSvg}</button>
+      <button type="button" class="ctrl-btn mute-btn" aria-label="ミュート">${volOnSvg}</button>
+      <div class="seek-wrapper" role="slider" aria-label="シークバー">
+        <div class="seek-bg"><div class="seek-progress"></div></div>
+        <div class="seek-thumb"></div>
+      </div>
+      <span class="time-remaining">-0:00</span>
+      <button type="button" class="ctrl-btn fs-btn" aria-label="全画面">${fsSvg}</button>
+    `;
 
-        const centerBtn = document.createElement('button');
-        centerBtn.type = 'button';
-        centerBtn.className = 'center-play-btn';
-        centerBtn.setAttribute('aria-label', '再生');
-        centerBtn.innerHTML = PLAY_SVG;
+    player.append(centerBtn, bar);
 
-        const bar = document.createElement('div');
-        bar.className = 'controls-bar';
-        bar.innerHTML = `
-          <button type="button" class="ctrl-btn play-btn" aria-label="再生/一時停止">${PLAY_SVG}</button>
-          <button type="button" class="ctrl-btn mute-btn" aria-label="ミュート">${VOL_ON_SVG}</button>
-          <div class="seek-wrapper">
-            <div class="seek-bg"><div class="seek-progress"></div></div>
-            <div class="seek-thumb"></div>
-          </div>
-          <span class="time-remaining">-0:00</span>
-          <button type="button" class="ctrl-btn fs-btn" aria-label="全画面">${FS_SVG}</button>
-        `;
+    const playBtn = bar.querySelector('.play-btn');
+    const muteBtn = bar.querySelector('.mute-btn');
+    const seekWrap = bar.querySelector('.seek-wrapper');
+    const progress = bar.querySelector('.seek-progress');
+    const thumb = bar.querySelector('.seek-thumb');
+    const timeEl = bar.querySelector('.time-remaining');
+    const fsBtn = bar.querySelector('.fs-btn');
 
-        wrap.append(centerBtn, bar);
+    let hideTimer = null;
+    let dragging = false;
 
-        const playBtn = bar.querySelector('.play-btn');
-        const muteBtn = bar.querySelector('.mute-btn');
-        const seekWrap = bar.querySelector('.seek-wrapper');
-        const progressEl = bar.querySelector('.seek-progress');
-        const thumbEl = bar.querySelector('.seek-thumb');
-        const timeEl = bar.querySelector('.time-remaining');
-        const fsBtn = bar.querySelector('.fs-btn');
+    const showControls = () => {
+      player.classList.remove('is-controls-hidden');
+      clearTimeout(hideTimer);
+      if (!video.paused) {
+        hideTimer = setTimeout(() => player.classList.add('is-controls-hidden'), 2500);
+      }
+    };
 
-        let hideTimer = null;
-        const scheduleHide = () => {
-          clearTimeout(hideTimer);
-          wrap.classList.remove('is-controls-hidden');
-          if (!video.paused) {
-            hideTimer = setTimeout(() => wrap.classList.add('is-controls-hidden'), 2500);
-          }
-        };
-
-        const enterLandscape = async () => {
-          if (!isMobile()) return;
-          wrap.classList.add('force-landscape');
-          document.body.classList.add('no-scroll');
-          try {
-            if (screen.orientation && screen.orientation.lock) {
-              await screen.orientation.lock('landscape');
-            }
-          } catch (_) {}
-        };
-
-        const exitLandscape = () => {
-          wrap.classList.remove('force-landscape');
-          document.body.classList.remove('no-scroll');
-          try {
-            if (screen.orientation && screen.orientation.unlock) {
-              screen.orientation.unlock();
-            }
-          } catch (_) {}
-        };
-
-        const togglePlay = () => {
-          if (video.paused) {
-            document.querySelectorAll('video').forEach((other) => {
-              if (other !== video && !other.paused) other.pause();
-            });
-            video.play().catch(() => {});
-            enterLandscape();
-          } else {
-            video.pause();
-          }
-        };
-
-        centerBtn.addEventListener('click', togglePlay);
-        playBtn.addEventListener('click', togglePlay);
-        video.addEventListener('click', () => {
-          togglePlay();
-          scheduleHide();
-        });
-
-        video.addEventListener('play', () => {
-          centerBtn.style.display = 'none';
-          playBtn.innerHTML = PAUSE_SVG;
-          scheduleHide();
-        });
-
-        video.addEventListener('pause', () => {
-          centerBtn.style.display = 'flex';
-          playBtn.innerHTML = PLAY_SVG;
-          clearTimeout(hideTimer);
-          wrap.classList.remove('is-controls-hidden');
-        });
-
-        video.addEventListener('ended', () => {
-          exitLandscape();
-        });
-
-        muteBtn.addEventListener('click', () => {
-          video.muted = !video.muted;
-          muteBtn.innerHTML = video.muted ? VOL_OFF_SVG : VOL_ON_SVG;
-        });
-
-        const updateSeek = () => {
-          if (!video.duration) return;
-          const pct = Math.max(0, Math.min(100, (video.currentTime / video.duration) * 100));
-          progressEl.style.width = `${pct}%`;
-          thumbEl.style.left = `${pct}%`;
-          timeEl.textContent = fmtTime(video.duration - video.currentTime);
-        };
-
-        video.addEventListener('timeupdate', updateSeek);
-        video.addEventListener('loadedmetadata', updateSeek);
-
-        let seeking = false;
-        const seekFromClientX = (clientX) => {
-          if (!video.duration) return;
-          const rect = seekWrap.getBoundingClientRect();
-          const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-          video.currentTime = ratio * video.duration;
-          updateSeek();
-        };
-
-        seekWrap.addEventListener('pointerdown', (e) => {
-          seeking = true;
-          seekWrap.setPointerCapture(e.pointerId);
-          seekFromClientX(e.clientX);
-        });
-        seekWrap.addEventListener('pointermove', (e) => {
-          if (seeking) seekFromClientX(e.clientX);
-        });
-        seekWrap.addEventListener('pointerup', () => { seeking = false; });
-
-        fsBtn.addEventListener('click', async () => {
-          if (document.fullscreenElement) {
-            await document.exitFullscreen().catch(() => {});
-            exitLandscape();
-            return;
-          }
-          if (wrap.requestFullscreen) {
-            await wrap.requestFullscreen().catch(() => {});
-          }
-          enterLandscape();
-        });
-
-        wrap.addEventListener('pointermove', scheduleHide);
+    const togglePlay = () => {
+      players.forEach((other) => {
+        if (other !== player) {
+          const ov = other.querySelector('video');
+          if (ov && !ov.paused) ov.pause();
+        }
       });
-    })();
-  </script>
+      if (video.paused) video.play().catch(() => {});
+      else video.pause();
+    };
+
+    const updateSeek = (clientX) => {
+      const rect = seekWrap.getBoundingClientRect();
+      if (!rect.width || !video.duration) return;
+      const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+      video.currentTime = ratio * video.duration;
+      progress.style.width = `${ratio * 100}%`;
+      thumb.style.left = `${ratio * 100}%`;
+    };
+
+    centerBtn.addEventListener('click', (e) => { e.stopPropagation(); togglePlay(); });
+    playBtn.addEventListener('click', (e) => { e.stopPropagation(); togglePlay(); });
+    video.addEventListener('click', () => { togglePlay(); showControls(); });
+
+    muteBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      video.muted = !video.muted;
+      muteBtn.innerHTML = video.muted ? volOffSvg : volOnSvg;
+    });
+
+    seekWrap.addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      dragging = true;
+      seekWrap.setPointerCapture(e.pointerId);
+      updateSeek(e.clientX);
+      showControls();
+    });
+    seekWrap.addEventListener('pointermove', (e) => { if (dragging) updateSeek(e.clientX); });
+    seekWrap.addEventListener('pointerup', () => { dragging = false; });
+
+    const exitLandscape = () => {
+      player.classList.remove('force-landscape');
+      document.body.classList.remove('no-scroll');
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      if (screen.orientation && screen.orientation.unlock) {
+        try { screen.orientation.unlock(); } catch (_) {}
+      }
+    };
+
+    fsBtn.addEventListener('click', async (e) => {
+      e.stopPropagation();
+      if (player.classList.contains('force-landscape') || document.fullscreenElement === player) {
+        exitLandscape();
+        return;
+      }
+      player.classList.add('force-landscape');
+      document.body.classList.add('no-scroll');
+      try {
+        if (player.requestFullscreen) await player.requestFullscreen();
+        if (screen.orientation && screen.orientation.lock) await screen.orientation.lock('landscape');
+      } catch (_) {}
+      showControls();
+    });
+
+    video.addEventListener('play', () => {
+      centerBtn.style.display = 'none';
+      playBtn.innerHTML = pauseSvg;
+      showControls();
+    });
+
+    video.addEventListener('pause', () => {
+      centerBtn.style.display = 'flex';
+      playBtn.innerHTML = playSvg;
+      player.classList.remove('is-controls-hidden');
+      clearTimeout(hideTimer);
+    });
+
+    video.addEventListener('timeupdate', () => {
+      if (!video.duration) return;
+      const ratio = video.currentTime / video.duration;
+      if (!dragging) {
+        progress.style.width = `${ratio * 100}%`;
+        thumb.style.left = `${ratio * 100}%`;
+      }
+      timeEl.textContent = fmt(video.duration - video.currentTime);
+    });
+
+    player.addEventListener('pointermove', showControls);
+  });
+})();
+</script>
 </body>
 </html>
