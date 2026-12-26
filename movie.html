@@ -46,21 +46,27 @@
   fill: #fff;
   display: block;
 }
-    .cvp-controls {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 44px;
-      padding: 0 12px;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0.6));
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      z-index: 4;
-      opacity: 1 !important;
-      pointer-events: auto !important;
-    }
+/* 下部操作バー（自動フェードアウト対応） */
+.cvp-controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 44px;
+  padding: 0 14px;
+  background: rgba(45, 45, 48, 0.85);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  z-index: 4;
+  opacity: 1;
+  transition: opacity 0.4s ease;
+  pointer-events: auto;
+}
+.custom-video-player.is-controls-hidden .cvp-controls {
+  opacity: 0;
+  pointer-events: none;
+}
     .cvp-btn {
       background: transparent;
       border: none;
@@ -501,7 +507,7 @@
   <footer class="footer">
     <p>&copy; ARASHI LOVERS. All rights reserved.</p>
   </footer>
-    <script>
+     <script>
     (() => {
       const icons = {
         play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
@@ -532,6 +538,15 @@
         bar.append(pBtn, mBtn, seek, time, fBtn);
         p.append(cBtn, bar);
 
+        let hideTimer;
+        const showControls = () => {
+          p.classList.remove('is-controls-hidden');
+          clearTimeout(hideTimer);
+          if (!v.paused) {
+            hideTimer = setTimeout(() => p.classList.add('is-controls-hidden'), 2500);
+          }
+        };
+
         const updateSeekFill = () => {
           const val = Number(seek.value);
           seek.style.background = `linear-gradient(to right, #fff ${val}%, rgba(255,255,255,0.35) ${val}%)`;
@@ -540,6 +555,7 @@
         const sync = () => {
           pBtn.innerHTML = v.paused ? icons.play : icons.pause;
           cBtn.style.display = v.paused ? 'flex' : 'none';
+          showControls();
         };
 
         const enterLandscapeFS = async () => {
@@ -579,7 +595,14 @@
         };
 
         cBtn.onclick = pBtn.onclick = toggle;
-        mBtn.onclick = () => { v.muted = !v.muted; mBtn.innerHTML = v.muted ? icons.volOff : icons.volOn; };
+        v.onclick = () => {
+          if (p.classList.contains('is-controls-hidden')) showControls();
+          else toggle();
+        };
+        p.addEventListener('mousemove', showControls);
+        p.addEventListener('touchstart', showControls, { passive: true });
+
+        mBtn.onclick = () => { v.muted = !v.muted; mBtn.innerHTML = v.muted ? icons.volOff : icons.volOn; showControls(); };
         v.onloadedmetadata = () => { if (v.duration) time.textContent = `-${fmt(v.duration)}`; };
         v.ontimeupdate = () => {
           if (!v.duration) return;
@@ -589,12 +612,14 @@
         };
         seek.oninput = () => {
           if (!v.duration) return;
+          showControls();
           updateSeekFill();
           v.currentTime = (seek.value / 100) * v.duration;
         };
         v.onplay = v.onpause = v.onended = sync;
 
         fBtn.onclick = async () => {
+          showControls();
           if (p.classList.contains('is-forced-landscape') || document.fullscreenElement) {
             await exitLandscapeFS();
           } else {
