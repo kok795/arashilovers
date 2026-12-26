@@ -7,33 +7,37 @@
   <meta name="description" content="ARASHI LOVERS - 嵐のライブ映像・ミュージックビデオアーカイブ">
   <link rel="icon" type="image/png" sizes="32x32" href="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798009275/9da061aa9402d04ae3362753e6a30.jpg">
   <link rel="stylesheet" href="style.css?v=5">
-  <style>
-.movie-section{max-width:800px!important;margin:40px auto!important;padding:0 16px!important}
-.movie-item{margin-bottom:48px!important}
-.movie-item-title{color:#000!important;font-size:1.25rem!important;font-weight:bold!important;text-align:center!important;margin-bottom:14px!important}
-.custom-player{position:relative!important;width:100%!important;aspect-ratio:16/9!important;background:#000!important;overflow:hidden!important;border-radius:6px!important;user-select:none!important}
-.custom-player video{width:100%!important;height:100%!important;display:block!important;object-fit:contain!important}
-.custom-player video::-webkit-media-controls{display:none!important}
-.center-play-btn{position:absolute!important;top:50%!important;left:50%!important;transform:translate(-50%,-50%)!important;width:68px!important;height:48px!important;background:rgba(0,0,0,.7)!important;border:none!important;border-radius:12px!important;display:flex!important;align-items:center!important;justify-content:center!important;cursor:pointer!important;z-index:20!important;padding:0!important}
-.center-play-btn svg{width:32px!important;height:32px!important;fill:#fff!important;display:block!important}
-
-/* コントロールバーの重複表示を強制防止 */
-.custom-player .controls-bar ~ .controls-bar{display:none!important}
-.controls-bar{position:absolute!important;top:auto!important;bottom:0!important;left:0!important;right:0!important;width:100%!important;height:48px!important;margin:0!important;padding:0 14px!important;box-sizing:border-box!important;background:rgba(0,0,0,.85)!important;display:flex!important;align-items:center!important;gap:10px!important;opacity:1!important;visibility:visible!important;transition:opacity .3s ease!important;z-index:999999!important}
-.controls-bar::before,.controls-bar::after{content:none!important;display:none!important}
-.custom-player.is-controls-hidden .controls-bar{opacity:0!important;pointer-events:none!important}
-
-.ctrl-btn{background:transparent!important;border:none!important;padding:4px!important;width:32px!important;height:32px!important;display:flex!important;align-items:center!important;justify-content:center!important;cursor:pointer!important;flex-shrink:0!important}
-.ctrl-btn svg{width:22px!important;height:22px!important;fill:#fff!important}
-.seek-wrapper{position:relative!important;flex:1!important;height:28px!important;display:flex!important;align-items:center!important;cursor:pointer!important;touch-action:none!important}
-.seek-bg{width:100%!important;height:4px!important;background:rgba(255,255,255,.4)!important;border-radius:2px!important;overflow:hidden!important}
-.seek-progress{width:0%;height:100%!important;background:#fff!important}
-.seek-thumb{position:absolute!important;left:0%;top:50%!important;transform:translate(-50%,-50%)!important;width:14px!important;height:14px!important;background:#fff!important;border-radius:50%!important;pointer-events:none!important}
-.time-remaining{color:#fff!important;font-size:13px!important;font-family:monospace!important;flex-shrink:0!important;white-space:nowrap!important}
-.custom-player.force-landscape{position:fixed!important;top:50%!important;left:50%!important;width:100vh!important;width:100dvh!important;height:100vw!important;height:100dvw!important;transform:translate(-50%,-50%) rotate(90deg)!important;transform-origin:center center!important;z-index:99999!important;background:#000!important;border-radius:0!important;aspect-ratio:auto!important}
-@media (orientation:landscape){.custom-player.force-landscape{top:0!important;left:0!important;width:100vw!important;width:100dvw!important;height:100vh!important;height:100dvh!important;transform:none!important}}
-body.no-scroll{overflow:hidden!important}
-</style>
+ <style>
+.tgu-movie-section { max-width: 800px !important; margin: 40px auto !important; padding: 0 16px !important; }
+.tgu-movie-item { margin-bottom: 48px !important; }
+.tgu-movie-title { color: #000 !important; font-size: 1.25rem !important; font-weight: 700 !important; text-align: center !important; margin-bottom: 14px !important; }
+.tgu-hashtags { text-align: center !important; margin-top: 10px !important; }
+.tgu-hashtag { color: #1d9bf0 !important; text-decoration: none !important; font-weight: 600 !important; margin: 0 6px !important; display: inline-block !important; }
+.tgu-hashtag:hover { text-decoration: underline !important; }
+.tgu-player { position: relative !important; width: 100% !important; aspect-ratio: 16 / 9 !important; background: #000 !important; overflow: hidden !important; border-radius: 6px !important; user-select: none !important; -webkit-user-select: none !important; }
+.tgu-player video { position: absolute !important; top: 0 !important; left: 0 !important; width: 100% !important; height: 100% !important; display: block !important; object-fit: contain !important; pointer-events: auto !important; }
+.tgu-center-btn { position: absolute !important; top: 50% !important; left: 50% !important; transform: translate(-50%, -50%) !important; width: 68px !important; height: 48px !important; background: rgba(0,0,0,.7) !important; border: none !important; border-radius: 12px !important; display: flex !important; align-items: center !important; justify-content: center !important; cursor: pointer !important; z-index: 20 !important; padding: 0 !important; }
+.tgu-center-btn svg { width: 32px !important; height: 32px !important; fill: #fff !important; display: block !important; }
+.tgu-controls-bar { position: absolute !important; bottom: 0 !important; left: 0 !important; right: 0 !important; width: 100% !important; height: 48px !important; padding: 0 14px !important; box-sizing: border-box !important; background: rgba(0,0,0,.82) !important; display: flex !important; align-items: center !important; gap: 10px !important; opacity: 1 !important; visibility: visible !important; transition: opacity .3s ease !important; z-index: 30 !important; }
+.tgu-player.is-controls-hidden .tgu-controls-bar { opacity: 0 !important; pointer-events: none !important; }
+.tgu-ctrl-btn { background: transparent !important; border: none !important; padding: 4px !important; width: 32px !important; height: 32px !important; display: flex !important; align-items: center !important; justify-content: center !important; cursor: pointer !important; flex-shrink: 0 !important; }
+.tgu-ctrl-btn svg { width: 22px !important; height: 22px !important; fill: #fff !important; }
+.tgu-seek-wrapper { position: relative !important; flex: 1 !important; height: 28px !important; display: flex !important; align-items: center !important; cursor: pointer !important; touch-action: none !important; }
+.tgu-seek-bg { width: 100% !important; height: 4px !important; background: rgba(255,255,255,.4) !important; border-radius: 2px !important; overflow: hidden !important; }
+.tgu-seek-progress { width: 0%; height: 100% !important; background: #fff !important; }
+.tgu-seek-thumb { position: absolute !important; left: 0%; top: 50% !important; transform: translate(-50%, -50%) !important; width: 14px !important; height: 14px !important; background: #fff !important; border-radius: 50% !important; pointer-events: none !important; }
+.tgu-time-remaining { color: #fff !important; font-size: 13px !important; font-family: monospace !important; flex-shrink: 0 !important; white-space: nowrap !important; }
+.tgu-player.force-landscape { position: fixed !important; top: 50% !important; left: 50% !important; width: min(100dvh, calc(100dvw * 16 / 9)) !important; height: min(100dvw, calc(100dvh * 9 / 16)) !important; aspect-ratio: 16 / 9 !important; transform: translate(-50%, -50%) rotate(90deg) !important; transform-origin: center center !important; z-index: 99999 !important; background: #000 !important; border-radius: 0 !important; box-shadow: 0 0 0 100vmax #000 !important; }
+@media (orientation:landscape) {
+  .tgu-player.force-landscape { width: min(100dvw, calc(100dvh * 16 / 9)) !important; height: min(100dvh, calc(100dvw * 9 / 16)) !important; transform: translate(-50%, -50%) !important; }
+}
+body.no-scroll { overflow: hidden !important; }
+.tgu-player video::-webkit-media-controls,
+.tgu-player video::-webkit-media-controls-enclosure,
+.tgu-player video::-webkit-media-controls-panel,
+.tgu-player video::-webkit-media-controls-play-button,
+.tgu-player video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none !important; opacity: 0 !important; pointer-events: none !important; }
+ </style>
 </head>
 <body>
   <header class="header">
