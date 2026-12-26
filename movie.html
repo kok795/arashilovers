@@ -7,22 +7,102 @@
   <meta name="description" content="ARASHI LOVERS - 嵐のライブ映像・ミュージックビデオアーカイブ">
   <link rel="icon" type="image/png" sizes="32x32" href="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798009275/9da061aa9402d04ae3362753e6a30.jpg">
   <link rel="stylesheet" href="style.css?v=5">
-  <style>
-        /* 下部操作バー（常に表示） */
+<style>
+    .custom-video-player {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .custom-video-player video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      -webkit-touch-callout: none;
+    }
+
+    .cvp-center-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 72px;
+      height: 48px;
+      border: none;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.72);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 3;
+      transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease;
+    }
+
+    .cvp-center-btn:hover {
+      background: rgba(0, 0, 0, 0.9);
+      transform: translate(-50%, -50%) scale(1.05);
+    }
+
+    .custom-video-player.is-playing .cvp-center-btn {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* 下部操作バー（常に表示） */
     .cvp-controls {
       position: absolute;
       left: 0;
       right: 0;
       bottom: 0;
       height: 44px;
-      padding: 0 14px;
+      padding: 0 12px;
       background: linear-gradient(to top, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0.6));
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 10px;
       z-index: 4;
       opacity: 1 !important;
       pointer-events: auto !important;
+    }
+
+    .cvp-btn {
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 14px;
+      line-height: 1;
+      padding: 4px 6px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .cvp-seek {
+      flex: 1;
+      min-width: 0;
+      accent-color: #ffd54f;
+      cursor: pointer;
+    }
+
+    .cvp-time {
+      color: #fff;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* ハッシュタグを青色に統一 */
+    .movie-hashtags span {
+      color: #3b82f6;
+      margin-right: 8px;
+      font-weight: 500;
     }
 
     /* スマホ強制横画面表示（16:9比率・下部バー維持） */
@@ -68,7 +148,7 @@
       aspect-ratio: 16 / 9 !important;
       object-fit: contain !important;
     }
-  </style>
+</style>
 </head>
 <body>
   <header class="header">
@@ -368,7 +448,6 @@
   <footer class="footer">
     <p>&copy; ARASHI LOVERS. All rights reserved.</p>
   </footer>
-
   <script>
     (function () {
       const players = document.querySelectorAll('.custom-video-player');
@@ -402,9 +481,19 @@
         } catch (_) {}
       }
 
+      function pauseOtherPlayers(currentVideo) {
+        players.forEach((p) => {
+          const v = p.querySelector('video');
+          if (v && v !== currentVideo && !v.paused) {
+            v.pause();
+          }
+        });
+      }
+
       players.forEach((player) => {
         const video = player.querySelector('video');
         if (!video) return;
+
         video.removeAttribute('controls');
 
         const centerBtn = document.createElement('button');
@@ -417,8 +506,8 @@
         controls.className = 'cvp-controls';
         controls.innerHTML = `
           <button type="button" class="cvp-btn cvp-play" aria-label="再生・一時停止">▶</button>
-          <button type="button" class="cvp-btn cvp-mute" aria-label="ミュート">🔊</button>
-          <input type="range" class="cvp-seek" min="0" max="1000" value="0" aria-label="シークバー">
+          <button type="button" class="cvp-btn cvp-mute" aria-label="消音・音声">🔊</button>
+          <input type="range" class="cvp-seek" min="0" max="1000" value="0" aria-label="再生位置">
           <span class="cvp-time">-00:00</span>
           <button type="button" class="cvp-btn cvp-fs" aria-label="全画面">⛶</button>
         `;
@@ -431,60 +520,36 @@
         const seek = controls.querySelector('.cvp-seek');
         const timeEl = controls.querySelector('.cvp-time');
         const fsBtn = controls.querySelector('.cvp-fs');
-        let hideTimer = null;
 
-        function bumpControls() {
-          player.classList.add('show-controls');
-          clearTimeout(hideTimer);
-          hideTimer = setTimeout(() => player.classList.remove('show-controls'), 2500);
-        }
-　　　　　    async function enterLandscape(wrap) {
-      if (window.innerWidth > 768) return;
-      // まず即座に強制横画面クラスを付与（iPhone/全ブラウザで確実に横向きにする）
-      wrap.classList.add('is-forced-landscape');
-      document.body.style.overflow = 'hidden';
+        let isSeeking = false;
 
-      // 対応ブラウザ（Android Chrome等）ならOSの横向きロックも併用
-      try {
-        if (wrap.requestFullscreen && !document.fullscreenElement) {
-          await wrap.requestFullscreen();
-          if (screen.orientation && screen.orientation.lock) {
-            await screen.orientation.lock('landscape').catch(() => {});
+        async function togglePlay(withLandscapeOnMobile = false) {
+          if (video.paused) {
+            pauseOtherPlayers(video);
+            if (withLandscapeOnMobile && window.innerWidth <= 768) {
+              enterLandscapeFullscreen(player);
+            }
+            try {
+              await video.play();
+            } catch (_) {}
+          } else {
+            video.pause();
           }
         }
-      } catch (e) {}
-    }
 
-    async function exitLandscape(wrap) {
-      wrap.classList.remove('is-forced-landscape');
-      document.body.style.overflow = '';
-      if (document.fullscreenElement) {
-        await document.exitFullscreen().catch(() => {});
-      }
-      if (screen.orientation && screen.orientation.unlock) {
-        try { screen.orientation.unlock(); } catch (e) {}
-      }
-    }
-
-    async function toggleFullscreen(wrap) {
-      const isFs =
-        document.fullscreenElement === wrap ||
-        wrap.classList.contains('is-forced-landscape');
-
-      if (isFs) {
-        await exitLandscape(wrap);
-      } else {
-        await enterLandscape(wrap);
-      }
-    }
         centerBtn.addEventListener('click', (e) => {
           e.stopPropagation();
-          togglePlay();
+          togglePlay(true);
         });
 
         playBtn.addEventListener('click', (e) => {
           e.stopPropagation();
-          togglePlay();
+          togglePlay(false);
+        });
+
+        video.addEventListener('click', (e) => {
+          e.stopPropagation();
+          togglePlay(false);
         });
 
         muteBtn.addEventListener('click', (e) => {
@@ -493,51 +558,58 @@
           muteBtn.textContent = video.muted ? '🔇' : '🔊';
         });
 
-        seek.addEventListener('input', () => {
-          if (Number.isFinite(video.duration) && video.duration > 0) {
-            video.currentTime = (Number(seek.value) / 1000) * video.duration;
-          }
-          bumpControls();
+        seek.addEventListener('pointerdown', () => {
+          isSeeking = true;
         });
+
+        seek.addEventListener('input', () => {
+          if (!Number.isFinite(video.duration) || video.duration <= 0) return;
+          video.currentTime = (Number(seek.value) / 1000) * video.duration;
+          timeEl.textContent = formatRemaining(video);
+        });
+
+        const endSeek = () => {
+          isSeeking = false;
+        };
+        seek.addEventListener('pointerup', endSeek);
+        seek.addEventListener('pointercancel', endSeek);
 
         fsBtn.addEventListener('click', (e) => {
           e.stopPropagation();
-          if (player.classList.contains('is-forced-landscape') || document.fullscreenElement) {
+          const isLandscape = player.classList.contains('is-forced-landscape');
+          const isFullscreen = document.fullscreenElement === player;
+          if (isLandscape || isFullscreen) {
             exitLandscape(player);
           } else {
             enterLandscapeFullscreen(player);
           }
         });
 
-        player.addEventListener('pointerdown', bumpControls);
+        video.addEventListener('loadedmetadata', () => {
+          timeEl.textContent = formatRemaining(video);
+        });
+
+        video.addEventListener('timeupdate', () => {
+          if (!isSeeking && Number.isFinite(video.duration) && video.duration > 0) {
+            seek.value = String(Math.round((video.currentTime / video.duration) * 1000));
+          }
+          timeEl.textContent = formatRemaining(video);
+        });
 
         video.addEventListener('play', () => {
           player.classList.add('is-playing');
-          playBtn.textContent = '❚❚';
-          bumpControls();
+          playBtn.textContent = '⏸';
         });
 
         video.addEventListener('pause', () => {
           player.classList.remove('is-playing');
           playBtn.textContent = '▶';
-          player.classList.add('show-controls');
         });
 
         video.addEventListener('ended', () => {
           player.classList.remove('is-playing');
           playBtn.textContent = '▶';
           exitLandscape(player);
-        });
-
-        video.addEventListener('timeupdate', () => {
-          if (Number.isFinite(video.duration) && video.duration > 0) {
-            seek.value = String(Math.round((video.currentTime / video.duration) * 1000));
-          }
-          timeEl.textContent = formatRemaining(video);
-        });
-
-        video.addEventListener('loadedmetadata', () => {
-          timeEl.textContent = formatRemaining(video);
         });
       });
 
