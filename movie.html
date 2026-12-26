@@ -81,43 +81,50 @@
       margin-right: 8px;
       font-weight: 500;
     }
-    /* スマホ強制横画面表示（16:9比率・下部バー維持） */
-    .custom-video-player.is-forced-landscape {
-      position: fixed !important;
-      top: 50% !important;
-      left: 50% !important;
-      width: 100vh !important;
-      height: 100vw !important;
-      max-width: none !important;
-      max-height: none !important;
-      transform: translate(-50%, -50%) rotate(90deg) !important;
-      z-index: 999999 !important;
-      background: #000 !important;
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-    }
-    /* 標準全画面時も16:9比率を維持 */
-    .custom-video-player:fullscreen,
-    .custom-video-player:-webkit-full-screen {
-      width: 100vw !important;
-      height: 100vh !important;
-      background: #000 !important;
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-    }
-    .custom-video-player.is-forced-landscape video,
-    .custom-video-player:fullscreen video,
-    .custom-video-player:-webkit-full-screen video {
-      width: auto !important;
-      height: auto !important;
-      max-width: 100% !important;
-      max-height: 100% !important;
-      aspect-ratio: 16 / 9 !important;
-      object-fit: contain !important;
-      background: #000 !important;
-    }
+  /* スマホ強制横画面・全画面表示（16:9比率・下部バー維持） */
+.custom-video-player.is-forced-landscape {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  width: 100vh !important;
+  width: 100dvh !important;
+  height: 100vw !important;
+  height: 100dvw !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: translate(-50%, -50%) rotate(90deg) !important;
+  z-index: 999999 !important;
+  background: #000 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* 標準全画面API動作時も横画面・16:9維持 */
+.custom-video-player:fullscreen,
+.custom-video-player:-webkit-full-screen {
+  width: 100vw !important;
+  height: 100vh !important;
+  background: #000 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* 全画面・横画面時の動画本体（16:9を維持して中央配置） */
+.custom-video-player.is-forced-landscape video,
+.custom-video-player:fullscreen video,
+.custom-video-player:-webkit-full-screen video {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  aspect-ratio: 16 / 9 !important;
+  object-fit: contain !important;
+  background: #000 !important;
+}
     /* 下部操作バー（見本画像デザイン） */
 .cvp-controls {
   position: absolute;
@@ -527,12 +534,35 @@
           cBtn.style.display = v.paused ? 'flex' : 'none';
         };
 
+        const enterLandscapeFS = async () => {
+          if (isPortrait()) {
+            p.classList.add('is-forced-landscape');
+            document.body.style.overflow = 'hidden';
+          }
+          if (p.requestFullscreen && !document.fullscreenElement) {
+            await p.requestFullscreen().catch(() => {});
+            if (screen.orientation && screen.orientation.lock) {
+              await screen.orientation.lock('landscape').catch(() => {});
+            }
+          }
+        };
+
+        const exitLandscapeFS = async () => {
+          p.classList.remove('is-forced-landscape');
+          document.body.style.overflow = '';
+          if (screen.orientation && screen.orientation.unlock) {
+            try { screen.orientation.unlock(); } catch (e) {}
+          }
+          if (document.fullscreenElement) {
+            await document.exitFullscreen().catch(() => {});
+          }
+        };
+
         const toggle = () => {
           document.querySelectorAll('.custom-video-player video').forEach(o => o !== v && !o.paused && o.pause());
           if (v.paused) {
             if (isPortrait() && !p.classList.contains('is-forced-landscape')) {
-              p.classList.add('is-forced-landscape');
-              document.body.style.overflow = 'hidden';
+              enterLandscapeFS();
             }
             v.play().catch(() => {});
           } else {
@@ -557,21 +587,11 @@
         v.onplay = v.onpause = v.onended = sync;
 
         fBtn.onclick = async () => {
-          if (p.classList.contains('is-forced-landscape')) {
-            p.classList.remove('is-forced-landscape');
-            document.body.style.overflow = '';
-            return;
+          if (p.classList.contains('is-forced-landscape') || document.fullscreenElement) {
+            await exitLandscapeFS();
+          } else {
+            await enterLandscapeFS();
           }
-          if (document.fullscreenElement) {
-            await document.exitFullscreen().catch(() => {});
-            return;
-          }
-          if (isPortrait()) {
-            p.classList.add('is-forced-landscape');
-            document.body.style.overflow = 'hidden';
-            return;
-          }
-          if (p.requestFullscreen) await p.requestFullscreen().catch(() => {});
         };
       });
     })();
