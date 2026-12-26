@@ -451,8 +451,7 @@
             console.error('全画面エラー:', err);
           }
         };
-
-        const tog = async e => {
+                const tog = async e => {
           e.preventDefault();
           e.stopPropagation();
           const srcUrl = srcEl ? srcEl.getAttribute('src') : v.currentSrc;
@@ -470,11 +469,12 @@
                 v.src = srcUrl;
                 v.load();
               }
-              await v.play();
-              // スマホ（画面幅768px以下）で再生開始したら自動で横向き全画面にする
+              // ① 先に横向き全画面を実行（ユーザー操作の直後に呼ぶのが重要）
               if (window.innerWidth <= 768 && !document.fullscreenElement && !document.webkitFullscreenElement) {
-                await enterLandscapeFullscreen();
+                enterLandscapeFullscreen();
               }
+              // ② その直後に動画を再生
+              await v.play();
             } catch (err) {
               alert('再生できませんでした: ' + err.message);
             }
@@ -482,11 +482,6 @@
             v.pause();
           }
         };
-
-        cBtn.addEventListener('click', tog);
-        ppBtn.addEventListener('click', tog);
-        v.addEventListener('click', tog);
-
         v.onplay = () => {
           p.classList.add('is-playing');
           ppBtn.innerHTML = iconHTML('M6 19h4V5H6v14zm8-14v14h4V5h-4z');
