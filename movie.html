@@ -8,53 +8,55 @@
   <link rel="icon" type="image/png" sizes="32x32" href="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798009275/9da061aa9402d04ae3362753e6a30.jpg">
   <link rel="stylesheet" href="style.css?v=5">
 <style>
-    .custom-video-player {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #000;
-      overflow: hidden;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-
-    .custom-video-player video {
+       .custom-video-player video {
       width: 100%;
       height: 100%;
       display: block;
-      object-fit: cover;
+      object-fit: contain;
+      background: #000;
       -webkit-touch-callout: none;
     }
 
-    .cvp-center-btn {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 72px;
-      height: 48px;
-      border: none;
-      border-radius: 12px;
-      background: rgba(0, 0, 0, 0.72);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      z-index: 3;
-      transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease;
+    /* スマホ強制横画面表示（16:9比率・下部バー維持） */
+    .custom-video-player.is-forced-landscape {
+      position: fixed !important;
+      top: 50% !important;
+      left: 50% !important;
+      width: 100vh !important;
+      height: 100vw !important;
+      max-width: none !important;
+      max-height: none !important;
+      transform: translate(-50%, -50%) rotate(90deg) !important;
+      z-index: 999999 !important;
+      background: #000 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
     }
 
-    .cvp-center-btn:hover {
-      background: rgba(0, 0, 0, 0.9);
-      transform: translate(-50%, -50%) scale(1.05);
+    /* 標準全画面時も16:9比率を維持 */
+    .custom-video-player:fullscreen,
+    .custom-video-player:-webkit-full-screen {
+      width: 100vw !important;
+      height: 100vh !important;
+      background: #000 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
     }
 
-    .custom-video-player.is-playing .cvp-center-btn {
-      opacity: 0;
-      pointer-events: none;
+    /* 横画面・全画面時の動画本体を厳密に16:9にする */
+    .custom-video-player.is-forced-landscape video,
+    .custom-video-player:fullscreen video,
+    .custom-video-player:-webkit-full-screen video {
+      width: auto !important;
+      height: auto !important;
+      max-width: 100% !important;
+      max-height: 100% !important;
+      aspect-ratio: 16 / 9 !important;
+      object-fit: contain !important;
+      background: #000 !important;
     }
-
     /* 下部操作バー（常に表示） */
     .cvp-controls {
       position: absolute;
