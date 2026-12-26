@@ -8,47 +8,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798009275/9da061aa9402d04ae3362753e6a30.jpg">
   <link rel="stylesheet" href="style.css?v=5">
   <style>
-      .custom-video-player {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #000;
-      overflow: hidden;
-      user-select: none;
-    }
-    .custom-video-player video {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: cover;
-      background: #000;
-    }
-    /* 2枚目画像：中央の角丸長方形再生ボタン */
-    .cvp-center-btn {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 112px;
-      height: 68px;
-      border-radius: 14px;
-      background: rgba(30, 30, 30, 0.65);
-      border: 2px solid rgba(255, 255, 255, 0.9);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      z-index: 3;
-      transition: transform 0.15s, background 0.15s;
-    }
-    .cvp-center-btn:hover {
-      background: rgba(0, 0, 0, 0.8);
-      transform: translate(-50%, -50%) scale(1.04);
-    }
-    .custom-video-player.is-playing .cvp-center-btn {
-      display: none;
-    }
-    /* 1枚目画像：下部のカスタム操作バー */
+        /* 下部操作バー（常に表示） */
     .cvp-controls {
       position: absolute;
       left: 0;
@@ -56,104 +16,58 @@
       bottom: 0;
       height: 44px;
       padding: 0 14px;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.55));
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0.6));
       display: flex;
       align-items: center;
       gap: 14px;
       z-index: 4;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s;
+      opacity: 1 !important;
+      pointer-events: auto !important;
     }
-    .custom-video-player.is-playing:hover .cvp-controls,
-    .custom-video-player.show-controls .cvp-controls {
-      opacity: 1;
-      pointer-events: auto;
-    }
-    .cvp-btn {
-      background: none;
-      border: none;
-      color: #fff;
-      padding: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    /* シークバー（白い丸つまみ） */
-    .cvp-seek {
-      flex: 1;
-      -webkit-appearance: none;
-      appearance: none;
-      height: 4px;
-      border-radius: 2px;
-      background: rgba(255, 255, 255, 0.35);
-      outline: none;
-      cursor: pointer;
-    }
-    .cvp-seek::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: #fff;
-      cursor: pointer;
-    }
-    .cvp-seek::-moz-range-thumb {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: #fff;
-      border: none;
-      cursor: pointer;
-    }
-    /* 残り時間（-14:33 表示） */
-    .cvp-time {
-      color: #fff;
-      font-size: 0.85rem;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 0.03em;
-      flex-shrink: 0;
-    }
-    /* 全画面・スマホ横画面強制（16:9維持） */
-    .custom-video-player:fullscreen,
-    .custom-video-player:-webkit-full-screen {
-      width: 100vw !important;
-      height: 100vh !important;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #000;
-    }
-    .custom-video-player:fullscreen video,
-    .custom-video-player:-webkit-full-screen video {
-      width: 100%;
-      height: 100%;
-      aspect-ratio: 16 / 9;
-      object-fit: contain;
-    }
+
+    /* スマホ強制横画面表示（16:9比率・下部バー維持） */
     .custom-video-player.is-forced-landscape {
       position: fixed !important;
       top: 50% !important;
       left: 50% !important;
       width: 100vh !important;
       height: 100vw !important;
+      max-width: none !important;
+      max-height: none !important;
       transform: translate(-50%, -50%) rotate(90deg) !important;
-      z-index: 99999 !important;
+      z-index: 999999 !important;
       background: #000 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
     }
+
     .custom-video-player.is-forced-landscape video {
       width: 100% !important;
       height: 100% !important;
+      aspect-ratio: 16 / 9 !important;
+      object-fit: contain !important;
+      background: #000 !important;
+    }
+
+    /* 標準全画面時も16:9比率を維持 */
+    .custom-video-player:fullscreen,
+    .custom-video-player:-webkit-full-screen {
+      width: 100vw !important;
+      height: 100vh !important;
+      background: #000 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+
+    .custom-video-player:fullscreen video,
+    .custom-video-player:-webkit-full-screen video {
+      width: 100% !important;
+      height: 100% !important;
+      aspect-ratio: 16 / 9 !important;
       object-fit: contain !important;
     }
-    .movie-hashtags span {
-  color: #1d9bf0 !important; /* 鮮やかなSNS風の青色 */
-  font-weight: 600;
-  font-size: 0.85rem;
-}
   </style>
 </head>
 <body>
