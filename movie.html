@@ -438,24 +438,45 @@
           clearTimeout(hideTimer);
           hideTimer = setTimeout(() => player.classList.remove('show-controls'), 2500);
         }
+　　　　　    async function enterLandscape(wrap) {
+      if (window.innerWidth > 768) return;
+      // まず即座に強制横画面クラスを付与（iPhone/全ブラウザで確実に横向きにする）
+      wrap.classList.add('is-forced-landscape');
+      document.body.style.overflow = 'hidden';
 
-        async function togglePlay() {
-          if (video.paused) {
-            players.forEach((other) => {
-              if (other !== player) {
-                const ov = other.querySelector('video');
-                if (ov && !ov.paused) ov.pause();
-                other.classList.remove('is-forced-landscape');
-              }
-            });
-            try {
-              await video.play();
-            } catch (_) {}
-          } else {
-            video.pause();
+      // 対応ブラウザ（Android Chrome等）ならOSの横向きロックも併用
+      try {
+        if (wrap.requestFullscreen && !document.fullscreenElement) {
+          await wrap.requestFullscreen();
+          if (screen.orientation && screen.orientation.lock) {
+            await screen.orientation.lock('landscape').catch(() => {});
           }
         }
+      } catch (e) {}
+    }
 
+    async function exitLandscape(wrap) {
+      wrap.classList.remove('is-forced-landscape');
+      document.body.style.overflow = '';
+      if (document.fullscreenElement) {
+        await document.exitFullscreen().catch(() => {});
+      }
+      if (screen.orientation && screen.orientation.unlock) {
+        try { screen.orientation.unlock(); } catch (e) {}
+      }
+    }
+
+    async function toggleFullscreen(wrap) {
+      const isFs =
+        document.fullscreenElement === wrap ||
+        wrap.classList.contains('is-forced-landscape');
+
+      if (isFs) {
+        await exitLandscape(wrap);
+      } else {
+        await enterLandscape(wrap);
+      }
+    }
         centerBtn.addEventListener('click', (e) => {
           e.stopPropagation();
           togglePlay();
