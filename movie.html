@@ -7,6 +7,23 @@
   <meta name="description" content="ARASHI LOVERS - 嵐のライブ映像・ミュージックビデオアーカイブ">
   <link rel="icon" type="image/png" sizes="32x32" href="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798009275/9da061aa9402d04ae3362753e6a30.jpg">
   <link rel="stylesheet" href="style.css?v=5">
+  .custom-video-player { position: relative; cursor: pointer; }
+.center-play-btn {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.65);
+  border: 2px solid #d4af37;
+  color: #fff;
+  font-size: 24px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+  padding-left: 4px;
+}
+.custom-video-player.is-playing .center-play-btn { display: none; }
   <style>
     .movie-section { margin-bottom: 64px; }
     .movie-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
@@ -315,30 +332,37 @@
       </div>
     </section>
   </main>
+<script>
+  async function enterLandscapeFullscreen(video) {
+    if (window.innerWidth > 768) return;
+    try {
+      if (video.requestFullscreen) {
+        await video.requestFullscreen();
+      } else if (video.webkitEnterFullscreen) {
+        video.webkitEnterFullscreen();
+      }
+      if (screen.orientation && screen.orientation.lock) {
+        await screen.orientation.lock('landscape').catch(() => {});
+      }
+    } catch (e) {}
+  }
 
-  <script>
-    async function enterLandscapeFullscreen(video) {
-      if (window.innerWidth > 768) return;
-      try {
-        if (video.requestFullscreen) {
-          await video.requestFullscreen();
-        } else if (video.webkitEnterFullscreen) {
-          video.webkitEnterFullscreen();
-        }
-        if (screen.orientation && screen.orientation.lock) {
-          await screen.orientation.lock('landscape').catch(() => {});
-        }
-      } catch (e) {}
-    }
-
-    document.querySelectorAll('.custom-video-player video').forEach((video) => {
-      video.addEventListener('play', () => {
-        document.querySelectorAll('.custom-video-player video').forEach((other) => {
-          if (other !== video && !other.paused) other.pause();
-        });
-        enterLandscapeFullscreen(video);
+  document.querySelectorAll('.custom-video-player video').forEach((video) => {
+    video.controls = true;
+const btn = document.createElement('button');
+btn.className = 'center-play-btn';
+btn.innerHTML = '▶';
+btn.onclick = () => { enterLandscapeFullscreen(video); video.play(); };
+video.parentElement.appendChild(btn);
+video.addEventListener('pause', () => video.parentElement.classList.remove('is-playing'));
+video.addEventListener('play', () => video.parentElement.classList.add('is-playing'));
+    video.addEventListener('play', () => {
+      document.querySelectorAll('.custom-video-player video').forEach((other) => {
+        if (other !== video && !other.paused) other.pause();
       });
+      enterLandscapeFullscreen(video);
     });
-  </script>
+  });
+</script>
 </body>
 </html>
