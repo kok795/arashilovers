@@ -7,36 +7,33 @@
   <meta name="description" content="ARASHI LOVERS - 嵐のライブ映像・ミュージックビデオアーカイブ">
   <link rel="icon" type="image/png" sizes="32x32" href="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798009275/9da061aa9402d04ae3362753e6a30.jpg">
   <link rel="stylesheet" href="style.css?v=5">
-  .custom-video-player { position: relative; cursor: pointer; }
-.center-play-btn {
-  position: absolute;
-  top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-  width: 64px; height: 64px;
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.65);
-  border: 2px solid #d4af37;
-  color: #fff;
-  font-size: 24px;
-  display: flex; align-items: center; justify-content: center;
-  cursor: pointer;
-  z-index: 2;
-  padding-left: 4px;
-}
-.custom-video-player.is-playing .center-play-btn { display: none; }
   <style>
-    .movie-section { margin-bottom: 64px; }
-    .movie-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
-    .movie-card { background: rgba(15, 25, 50, 0.85); border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); }
-    .custom-video-player video { width: 100%; aspect-ratio: 16 / 9; display: block; object-fit: cover; background: #000; }
-    .movie-info { padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; word-break: break-word; }
-    .movie-info .category { color: #d4af37; font-size: 0.78rem; font-weight: bold; letter-spacing: 0.12em; }
-    .movie-info h3 { font-size: 1.05rem; color: #fff; margin: 0; line-height: 1.4; }
-    .movie-info p { font-size: 0.88rem; line-height: 1.6; color: #cfd6e6; margin: 0; }
-    .movie-info a { color: #4da6ff; text-decoration: underline; }
-    .movie-hashtags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
-    .movie-hashtags span { color: #38bdf8; font-weight: 600; font-size: 0.85rem; }
-  </style>
+        .custom-video-player { position: relative; cursor: pointer; background: #000; }
+    .custom-video-player video:fullscreen,
+    .custom-video-player video:-webkit-full-screen {
+      width: 100vw;
+      height: 100vh;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      background: #000;
+    }
+    .center-play-btn {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.65);
+      border: 2px solid #d4af37;
+      color: #fff;
+      font-size: 24px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      z-index: 2;
+      padding-left: 4px;
+    }
+    .custom-video-player.is-playing .center-play-btn { display: none; }
+    </style>
 </head>
 <body>
   <header class="header">
@@ -332,37 +329,47 @@
       </div>
     </section>
   </main>
-<script>
-  async function enterLandscapeFullscreen(video) {
-    if (window.innerWidth > 768) return;
-    try {
-      if (video.requestFullscreen) {
-        await video.requestFullscreen();
-      } else if (video.webkitEnterFullscreen) {
-        video.webkitEnterFullscreen();
-      }
-      if (screen.orientation && screen.orientation.lock) {
-        await screen.orientation.lock('landscape').catch(() => {});
-      }
-    } catch (e) {}
-  }
+  <script>
+    async function enterLandscapeFullscreen(video) {
+      if (window.innerWidth > 768) return;
+      try {
+        if (video.requestFullscreen) {
+          await video.requestFullscreen();
+        } else if (video.webkitEnterFullscreen) {
+          video.webkitEnterFullscreen();
+        }
+        if (screen.orientation && screen.orientation.lock) {
+          await screen.orientation.lock('landscape').catch(() => {});
+        }
+      } catch (e) {}
+    }
 
-  document.querySelectorAll('.custom-video-player video').forEach((video) => {
-    video.controls = true;
-const btn = document.createElement('button');
-btn.className = 'center-play-btn';
-btn.innerHTML = '▶';
-btn.onclick = () => { enterLandscapeFullscreen(video); video.play(); };
-video.parentElement.appendChild(btn);
-video.addEventListener('pause', () => video.parentElement.classList.remove('is-playing'));
-video.addEventListener('play', () => video.parentElement.classList.add('is-playing'));
-    video.addEventListener('play', () => {
-      document.querySelectorAll('.custom-video-player video').forEach((other) => {
-        if (other !== video && !other.paused) other.pause();
+    document.querySelectorAll('.custom-video-player video').forEach((video) => {
+      video.controls = true;
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'center-play-btn';
+      btn.setAttribute('aria-label', '再生');
+      btn.innerHTML = '▶';
+      btn.onclick = () => {
+        enterLandscapeFullscreen(video);
+        video.play();
+      };
+      video.parentElement.appendChild(btn);
+
+      video.addEventListener('play', () => {
+        document.querySelectorAll('.custom-video-player video').forEach((other) => {
+          if (other !== video && !other.paused) other.pause();
+        });
+        video.parentElement.classList.add('is-playing');
+        enterLandscapeFullscreen(video);
       });
-      enterLandscapeFullscreen(video);
+
+      video.addEventListener('pause', () => {
+        video.parentElement.classList.remove('is-playing');
+      });
     });
-  });
-</script>
+  </script>
 </body>
 </html>
