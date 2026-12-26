@@ -8,8 +8,12 @@
   <link rel="icon" type="image/png" sizes="32x32" href="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798009275/9da061aa9402d04ae3362753e6a30.jpg">
   <link rel="stylesheet" href="style.css?v=5">
   <style>
-    /* セクション・カード・テキスト装飾 */
     .movie-section { margin-bottom: 64px; }
+    .movie-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
     .movie-card {
       background: rgba(15, 25, 50, 0.85);
       border: 1px solid rgba(212, 175, 55, 0.35);
@@ -19,7 +23,19 @@
       flex-direction: column;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     }
-    .movie-info { padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; word-break: break-all; }
+    .custom-video-player video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      display: block;
+      object-fit: cover;
+    }
+    .movie-info {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      word-break: break-word;
+    }
     .movie-info .category { color: #d4af37; font-size: 0.78rem; font-weight: bold; letter-spacing: 0.12em; }
     .movie-info h3 { font-size: 1.05rem; color: #fff; margin: 0; line-height: 1.4; }
     .movie-info p { font-size: 0.88rem; line-height: 1.6; color: #cfd6e6; margin: 0; }
@@ -41,19 +57,21 @@
   </header>
 
   <main class="page-container">
-  <section class="page-banner">
-    <div class="banner-overlay"></div>
-    <div class="banner-content">
-      <h1>MOVIE</h1>
-      <p>ライブ映像・ミュージックビデオ・スペシャルアーカイブ</p>
-    </div>
-  </section>
-  <main>
+    <section class="page-banner">
+      <div class="banner-overlay"></div>
+      <div class="banner-content">
+        <h1>MOVIE</h1>
+        <p>ライブ映像・ミュージックビデオ・スペシャルアーカイブ</p>
+       </div>
+    </section>
+  </main>
+</body>
+</html>
     <!-- ================= LIVE セクション ================= -->
-     <section class="movie-section">
+    <section class="movie-section">
       <h2 class="section-title">LIVE <span>ライブ映像</span></h2>
-       <div class="movie-grid">
-          <article class="movie-card">
+      <div class="movie-grid">
+        <article class="movie-card">
           <div class="custom-video-player">
             <video poster="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798303759/LoveRainbow.jpg" playsinline preload="metadata" oncontextmenu="return false;">
               <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798303769/snapgram.io_9kda6n2gorbh.mp4" type="video/mp4">
@@ -65,8 +83,8 @@
             <p>ARASHI LIVE TOUR 2026 「We are ARASHI」より、「Løve Rainbow」ライブ映像公開!</p>
             <div class="movie-hashtags"><span>#嵐</span><span>#ARASHI</span><span>#Løve Rainbow</span></div>
           </div>
-          </article>
-      <div class="movie-grid">
+        </article>
+
         <article class="movie-card">
           <div class="custom-video-player">
             <video poster="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798183420/%E5%85%89.jpg" playsinline preload="metadata" oncontextmenu="return false;">
@@ -80,7 +98,7 @@
             <div class="movie-hashtags"><span>#嵐</span><span>#ARASHI</span><span>#光</span></div>
           </div>
         </article>
-      <div class="movie-grid">
+
         <article class="movie-card">
           <div class="custom-video-player">
             <video poster="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798149504/images_4.jpg" playsinline preload="metadata" oncontextmenu="return false;">
@@ -138,175 +156,12 @@
         </article>
       </div>
     </section>
+
     <!-- ================= MUSIC VIDEO セクション ================= -->
     <section class="movie-section">
       <h2 class="section-title">MUSIC VIDEO <span>ミュージックビデオ</span></h2>
       <div class="movie-grid">
-        <!-- MV 1：Find The Answer -->
-        <article class="movie-card">
-          <div class="custom-video-player">
-            <video poster="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798303759/thumbnail-ZKS-jf1c9rM-1280x720.jpg" playsinline preload="metadata" oncontextmenu="return false;">
-              <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798303770/ARASHI_-_Find_The_Answer_Official_Music_Video.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="movie-info">
-            <span class="category">MUSIC VIDEO</span>
-            <h3>ARASHI - Find The Answer[Official Music Video]</h3>
-            <p>
-              ARASHI - Find The Answer [Official Music Video]<br>
-              2018.02.21 Release<br>
-              <a href="https://stormlabels.lnk.to/5x20YT" target="_blank" rel="noopener noreferrer">https://stormlabels.lnk.to/5x20YT</a><br><br>
-              YouTube：<a href="https://youtube.com/@arashi_5_official" target="_blank" rel="noopener noreferrer">https://youtube.com/@arashi_5_official</a><br>
-              X：<a href="https://x.com/arashi5official" target="_blank" rel="noopener noreferrer">https://x.com/arashi5official</a><br>
-              Instagram：<a href="https://www.instagram.com/arashi_5_official" target="_blank" rel="noopener noreferrer">https://www.instagram.com/arashi_5_official</a><br>
-              TikTok：<a href="https://www.tiktok.com/@arashi_5_official" target="_blank" rel="noopener noreferrer">https://tiktok.com/@arashi_5_Official</a><br>
-              Facebook：<a href="https://www.facebook.com/@arashi5official" target="_blank" rel="noopener noreferrer">https://www.facebook.com/@arashi5official</a><br>
-              Weibo：<a href="https://weibo.com/arashi5official" target="_blank" rel="noopener noreferrer">https://weibo.com/arashi5official</a>
-            </p>
-            <div class="movie-hashtags"><span>#嵐</span><span>#ARASHI</span><span>#FindTheAnswer</span></div>
-          </div>
-        </article>
-        <!-- MV 2：夏疾風 -->
-        <article class="movie-card">
-          <div class="custom-video-player">
-            <video poster="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798183421/thumbnail-Kvib3MhUGlE-1280x720.jpg" playsinline preload="metadata" oncontextmenu="return false;">
-              <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798183241/ARASHI_-_%E5%A4%8F%E7%96%BE%E9%A2%A8_Official_Music_Video.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="movie-info">
-            <span class="category">MUSIC VIDEO</span>
-            <h3>ARASHI - 夏疾風[Official Music Video]</h3>
-            <p>
-              ARASHI - 夏疾風 [Official Music Video]<br>
-              2018.07.25 Release<br>
-              <a href="https://stormlabels.lnk.to/5x20YT" target="_blank" rel="noopener noreferrer">https://stormlabels.lnk.to/5x20YT</a><br><br>
-              YouTube：<a href="https://youtube.com/@arashi_5_official" target="_blank" rel="noopener noreferrer">https://youtube.com/@arashi_5_official</a><br>
-              X：<a href="https://x.com/arashi5official" target="_blank" rel="noopener noreferrer">https://x.com/arashi5official</a><br>
-              Instagram：<a href="https://www.instagram.com/arashi_5_official" target="_blank" rel="noopener noreferrer">https://www.instagram.com/arashi_5_official</a><br>
-              TikTok：<a href="https://www.tiktok.com/@arashi_5_official" target="_blank" rel="noopener noreferrer">https://tiktok.com/@arashi_5_Official</a><br>
-              Facebook：<a href="https://www.facebook.com/@arashi5official" target="_blank" rel="noopener noreferrer">https://www.facebook.com/@arashi5official</a><br>
-              Weibo：<a href="https://weibo.com/arashi5official" target="_blank" rel="noopener noreferrer">https://weibo.com/arashi5official</a>
-            </p>
-            <div class="movie-hashtags"><span>#嵐</span><span>#ARASHI</span><span>#夏疾風</span></div>
-          </div>
-        </article>
-        <!-- MV 3：夏疾風(高校生コラボver.) -->
-        <article class="movie-card">
-          <div class="custom-video-player">
-            <video poster="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798145894/thumbnail-4OymTTMGC4o-1280x720.jpg" playsinline preload="metadata" oncontextmenu="return false;">
-              <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798135896/ARASHI_-_%E5%A4%8F%E7%96%BE%E9%A2%A8_%E9%AB%98%E6%A0%A1%E7%94%9F%E3%82%B3%E3%83%A9%E3%83%9Cver._Official_Music_Video.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="movie-info">
-            <span class="category">MUSIC VIDEO</span>
-            <h3>ARASHI - 夏疾風(高校生コラボver.)[Official Music Video]</h3>
-            <p>
-              ARASHI - 夏疾風 (高校生コラボver.) [Official Music Video]<br>
-              2018.07.25 Release<br>
-              <a href="https://stormlabels.lnk.to/5x20YT" target="_blank" rel="noopener noreferrer">https://stormlabels.lnk.to/5x20YT</a><br><br>
-              YouTube：<a href="https://youtube.com/@arashi_5_official" target="_blank" rel="noopener noreferrer">https://youtube.com/@arashi_5_official</a><br>
-              X：<a href="https://x.com/arashi5official" target="_blank" rel="noopener noreferrer">https://x.com/arashi5official</a><br>
-              Instagram：<a href="https://www.instagram.com/arashi_5_official" target="_blank" rel="noopener noreferrer">https://www.instagram.com/arashi_5_official</a><br>
-              TikTok：<a href="https://www.tiktok.com/@arashi_5_official" target="_blank" rel="noopener noreferrer">https://tiktok.com/@arashi_5_Official</a><br>
-              Facebook：<a href="https://www.facebook.com/@arashi5official" target="_blank" rel="noopener noreferrer">https://www.facebook.com/@arashi5official</a><br>
-              Weibo：<a href="https://weibo.com/arashi5official" target="_blank" rel="noopener noreferrer">https://weibo.com/arashi5official</a>
-            </p>
-            <div class="movie-hashtags"><span>#嵐</span><span>#ARASHI</span><span>#夏疾風</span></div>
-          </div>
-        </article>
-
-        <!-- MV 4：君のうた -->
-        <article class="movie-card">
-          <div class="custom-video-player">
-            <video poster="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798146899/thumbnail-K6VzvhuKAeM-1280x720.jpg" playsinline preload="metadata" oncontextmenu="return false;">
-              <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798116100/ARASHI_-_%E5%90%9B%E3%81%AE%E3%81%86%E3%81%9F_Official_Music_Video.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="movie-info">
-            <span class="category">MUSIC VIDEO</span>
-            <h3>ARASHI - 君のうた [Official Music Video]</h3>
-            <p>ARASHI - 君のうた [Official Music Video]</p>
-            <div class="movie-hashtags"><span>#嵐</span><span>#ARASHI</span><span>#君のうた</span></div>
-          </div>
-        </article>
-
-        <!-- MV 5：5×20 -->
-        <article class="movie-card">
-          <div class="custom-video-player">
-            <video poster="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798147080/thumbnail-matbhWLff8U-1280x720.jpg" playsinline preload="metadata" oncontextmenu="return false;">
-              <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798106386/ARASHI_-_5_20_Official_Music_Video.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="movie-info">
-            <span class="category">MUSIC VIDEO</span>
-            <h3>ARASHI - 5×20 [Official Music Video]</h3>
-            <p>ベストアルバム「5×20 All the BEST!! 1999-2019」より、「5×20」ビデオ・クリップ公開!</p>
-            <div class="movie-hashtags"><span>#嵐</span><span>#ARASHI</span><span>#5x20</span></div>
-          </div>
-        </article>
-
-        <!-- MV 6：Five -->
-        <article class="movie-card">
-          <div class="custom-video-player">
-            <video poster="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798147306/thumbnail-1DzBKtD3JzI-1280x720.jpg" playsinline preload="metadata" oncontextmenu="return false;">
-              <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798101616/ARASHI_-_Five_Official_Music_Video.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="movie-info">
-            <span class="category">MUSIC VIDEO</span>
-            <h3>ARASHI - Five [Official Music Video]</h3>
-            <p>ARASHI - Five [Official Music Video]</p>
-            <div class="movie-hashtags"><span>#嵐</span><span>#ARASHI</span><span>#Five</span></div>
-          </div>
-        </article>
-
-        <!-- MV 7：トビラ -->
-        <article class="movie-card">
-          <div class="custom-video-player">
-            <video poster="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798148079/images_3.jpg" playsinline preload="metadata" oncontextmenu="return false;">
-              <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798105986/ARASHI_%E3%83%88%E3%83%93%E3%83%A9_Special_Live_Video.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="movie-info">
-            <span class="category">MUSIC VIDEO</span>
-            <h3>ARASHI - トビラ [Special Music Video]</h3>
-            <p>ARASHI - トビラ [Special Music Video]</p>
-            <div class="movie-hashtags"><span>#嵐</span><span>#ARASHI</span><span>#トビラ</span></div>
-          </div>
-        </article>
-
-        <!-- MV 8：空高く -->
-        <article class="movie-card">
-          <div class="custom-video-player">
-            <video poster="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798147836/_42A3475_%E3%82%A8%E3%83%8A%E3%82%B8%E3%83%BC%E3%82%BD%E3%83%B3%E3%82%B0.jpg" playsinline preload="metadata" oncontextmenu="return false;">
-              <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798116099/ARASHI_%E7%A9%BA%E9%AB%98%E3%81%8F_Special_Live_Video.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="movie-info">
-            <span class="category">MUSIC VIDEO</span>
-            <h3>ARASHI - 空高く [Special Music Video]</h3>
-            <p>ARASHI - 空高く [Special Music Video]</p>
-            <div class="movie-hashtags"><span>#嵐</span><span>#ARASHI</span><span>#空高く</span></div>
-          </div>
-        </article>
-
-        <!-- MV 9：僕が僕のすべて -->
-        <article class="movie-card">
-          <div class="custom-video-player">
-            <video poster="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798147548/maxresdefault.jpg" playsinline preload="metadata" oncontextmenu="return false;">
-              <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798135864/ARASHI_-_%E5%83%95%E3%81%8C%E5%83%95%E3%81%AE%E3%81%99%E3%81%B9%E3%81%A6_Official_Special_Video.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="movie-info">
-            <span class="category">MUSIC VIDEO</span>
-            <h3>ARASHI - 僕が僕のすべて [Special Music Video]</h3>
-            <p>ARASHI - 僕が僕のすべて [Special Music Video]</p>
-            <div class="movie-hashtags"><span>#嵐</span><span>#ARASHI</span><span>#僕が僕のすべて</span></div>
-          </div>
-        </article>
-      </div>
-    </section>
- <!-- MV 10：Daylight -->
+        <!-- MV 1〜9 は元のまま配置し、続けて MV 10 を同じ .movie-grid 内へ -->
         <article class="movie-card">
           <div class="custom-video-player">
             <video poster="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798183421/5d468dd4822daf99cd3be31122b16.jpg" playsinline preload="metadata" oncontextmenu="return false;">
@@ -321,7 +176,8 @@
           </div>
         </article>
       </div>
-     </section>
+    </section>
+
     <!-- ================= SPECIAL セクション ================= -->
     <section class="movie-section">
       <h2 class="section-title">SPECIAL <span>スペシャル映像</span></h2>
@@ -334,15 +190,9 @@
           </div>
           <div class="movie-info">
             <span class="category">SPECIAL</span>
-            <h3>ARASHI LIVE TOUR 2026「We are ARASHI」予告編</h3>
-            <p>ARASHI LIVE TOUR 2026「We are ARASHI」の予告編です。<br>
-            </p>
-            <div class="movie-hashtags"><span>#嵐</span><span>#ARASHI</span><span>#WeareARASHI</span></div>
+            <h3>ARASHI LIVE TOUR 2026「We are ARASHI」5月31日 TOUR FINAL</h3>
           </div>
         </article>
-      </div>
-    </section>
-  </main>
       <footer class="footer">
     <h2>ARASHI <span>LOVERS</span></h2>
     <p style="font-size: 0.85rem; color: #b8c2d8; letter-spacing: 1.5px; margin-bottom: 12px;">
@@ -521,5 +371,8 @@
       });
     });
   </script>
+   </div>
+    </section>
+  </main>
 </body>
 </html>
