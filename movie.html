@@ -7,29 +7,177 @@
   <meta name="description" content="ARASHI LOVERS - 嵐のライブ映像・ミュージックビデオアーカイブ">
   <link rel="icon" type="image/png" sizes="32x32" href="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798009275/9da061aa9402d04ae3362753e6a30.jpg">
   <link rel="stylesheet" href="style.css?v=5">
-<style>
-.arashi-hashtags, .movie-hashtags { margin-top: 10px !important; }
-.arashi-hashtag, .arashi-hashtags span, .movie-hashtags span { color: #1d9bf0 !important; text-decoration: none !important; font-weight: 600 !important; font-size: 0.92rem !important; margin-right: 8px !important; display: inline-block !important; }
-div.arashi-player { position: relative !important; width: 100% !important; aspect-ratio: 16 / 9 !important; background: #000 !important; overflow: hidden !important; border-radius: 0 !important; user-select: none !important; -webkit-user-select: none !important; -webkit-touch-callout: none !important; }
-div.arashi-player video { position: absolute !important; top: 0 !important; left: 0 !important; width: 100% !important; height: 100% !important; display: block !important; object-fit: contain !important; pointer-events: auto !important; z-index: 1 !important; }
-div.arashi-player button.arashi-center-btn { position: absolute !important; top: 50% !important; left: 50% !important; transform: translate(-50%, -50%) !important; width: 68px !important; height: 48px !important; background: rgba(0,0,0,.65) !important; border: none !important; border-radius: 12px !important; display: flex !important; align-items: center !important; justify-content: center !important; cursor: pointer !important; z-index: 20 !important; padding: 0 !important; }
-div.arashi-player button.arashi-center-btn svg { width: 32px !important; height: 32px !important; fill: #fff !important; display: block !important; }
-div.arashi-player div.arashi-controls-bar { position: absolute !important; bottom: 0 !important; left: 0 !important; right: 0 !important; width: 100% !important; height: 48px !important; padding: 0 16px !important; box-sizing: border-box !important; background: rgba(45,45,45,.78) !important; backdrop-filter: blur(4px) !important; -webkit-backdrop-filter: blur(4px) !important; display: flex !important; align-items: center !important; gap: 14px !important; z-index: 30 !important; }
-div.arashi-player.is-playing button.arashi-center-btn, div.arashi-player.is-playing div.arashi-controls-bar { display: none !important; opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
-.arashi-blackout { position: fixed !important; inset: 0 !important; background: #000 !important; z-index: 2147483647 !important; display: none !important; }
-body.is-blackout .arashi-blackout { display: block !important; }
-body.is-blackout video { opacity: 0 !important; visibility: hidden !important; }
-.arashi-ctrl-btn { background: transparent !important; border: none !important; padding: 4px !important; width: 32px !important; height: 32px !important; display: flex !important; align-items: center !important; justify-content: center !important; cursor: pointer !important; flex-shrink: 0 !important; }
-.arashi-ctrl-btn svg { width: 22px !important; height: 22px !important; fill: #fff !important; }
-.arashi-seek-wrapper { position: relative !important; flex: 1 !important; height: 28px !important; display: flex !important; align-items: center !important; cursor: pointer !important; touch-action: none !important; margin: 0 4px !important; }
-.arashi-seek-bg { width: 100% !important; height: 4px !important; background: rgba(255,255,255,.32) !important; border-radius: 2px !important; overflow: hidden !important; }
-.arashi-seek-progress { width: 0%; height: 100% !important; background: #fff !important; }
-.arashi-seek-thumb { position: absolute !important; left: 0%; top: 50% !important; transform: translate(-50%, -50%) !important; width: 15px !important; height: 15px !important; background: #fff !important; border-radius: 50% !important; box-shadow: 0 1px 3px rgba(0,0,0,.4) !important; pointer-events: none !important; }
-.arashi-time-remaining { color: #fff !important; font-size: 14px !important; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important; font-variant-numeric: tabular-nums !important; flex-shrink: 0 !important; white-space: nowrap !important; }
-div.arashi-player.force-landscape { position: fixed !important; top: 50% !important; left: 50% !important; width: min(100dvh, calc(100dvw * 16 / 9)) !important; height: min(100dvw, calc(100dvh * 9 / 16)) !important; aspect-ratio: 16 / 9 !important; transform: translate(-50%, -50%) rotate(90deg) !important; transform-origin: center center !important; z-index: 99999 !important; background: #000 !important; border-radius: 0 !important; box-shadow: 0 0 0 100vmax #000 !important; }
-@media (orientation:landscape) { div.arashi-player.force-landscape { width: min(100dvw, calc(100dvh * 16 / 9)) !important; height: min(100dvh, calc(100dvw * 9 / 16)) !important; transform: translate(-50%, -50%) !important; } }
-body.no-scroll { overflow: hidden !important; }
-.arashi-player video::-webkit-media-controls, .arashi-player video::-webkit-media-controls-enclosure, .arashi-player video::-webkit-media-controls-panel, .arashi-player video::-webkit-media-controls-play-button, .arashi-player video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none !important; opacity: 0 !important; pointer-events: none !important; }
+ <style>
+    .arashi-hashtags, .movie-hashtags { margin-top: 10px !important; }
+    .arashi-hashtag, .arashi-hashtags span, .movie-hashtags span {
+      color: #1d9bf0 !important;
+      text-decoration: none !important;
+      font-weight: 600 !important;
+      font-size: 0.92rem !important;
+      margin-right: 8px !important;
+      display: inline-block !important;
+    }
+    div.arashi-player {
+      position: relative !important;
+      width: 100% !important;
+      aspect-ratio: 16 / 9 !important;
+      background: #000 !important;
+      overflow: hidden !important;
+      border-radius: 0 !important;
+      user-select: none !important;
+      -webkit-user-select: none !important;
+      -webkit-touch-callout: none !important;
+    }
+    div.arashi-player video {
+      position: absolute !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      display: block !important;
+      object-fit: contain !important;
+      pointer-events: auto !important;
+      z-index: 1 !important;
+    }
+    div.arashi-player button.arashi-center-btn {
+      position: absolute !important;
+      top: 50% !important;
+      left: 50% !important;
+      transform: translate(-50%, -50%) !important;
+      width: 68px !important;
+      height: 48px !important;
+      background: rgba(0,0,0,.65) !important;
+      border: none !important;
+      border-radius: 12px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      cursor: pointer !important;
+      z-index: 20 !important;
+      padding: 0 !important;
+    }
+    div.arashi-player button.arashi-center-btn svg {
+      width: 32px !important;
+      height: 32px !important;
+      fill: #fff !important;
+      display: block !important;
+    }
+    div.arashi-player div.arashi-controls-bar {
+      position: absolute !important;
+      bottom: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      width: 100% !important;
+      height: 48px !important;
+      padding: 0 16px !important;
+      box-sizing: border-box !important;
+      background: rgba(45,45,45,.78) !important;
+      backdrop-filter: blur(4px) !important;
+      -webkit-backdrop-filter: blur(4px) !important;
+      display: flex !important;
+      align-items: center !important;
+      gap: 14px !important;
+      z-index: 30 !important;
+    }
+    div.arashi-player.is-playing button.arashi-center-btn,
+    div.arashi-player.is-playing div.arashi-controls-bar {
+      display: none !important;
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+    .arashi-blackout {
+      position: fixed !important;
+      inset: 0 !important;
+      background: #000 !important;
+      z-index: 2147483647 !important;
+      display: none !important;
+    }
+    body.is-blackout .arashi-blackout { display: block !important; }
+    body.is-blackout video { opacity: 0 !important; visibility: hidden !important; }
+    .arashi-ctrl-btn {
+      background: transparent !important;
+      border: none !important;
+      padding: 4px !important;
+      width: 32px !important;
+      height: 32px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      cursor: pointer !important;
+      flex-shrink: 0 !important;
+    }
+    .arashi-ctrl-btn svg { width: 22px !important; height: 22px !important; fill: #fff !important; }
+    .arashi-seek-wrapper {
+      position: relative !important;
+      flex: 1 !important;
+      height: 28px !important;
+      display: flex !important;
+      align-items: center !important;
+      cursor: pointer !important;
+      touch-action: none !important;
+      margin: 0 4px !important;
+    }
+    .arashi-seek-bg {
+      width: 100% !important;
+      height: 4px !important;
+      background: rgba(255,255,255,.32) !important;
+      border-radius: 2px !important;
+      overflow: hidden !important;
+    }
+    .arashi-seek-progress { width: 0%; height: 100% !important; background: #fff !important; }
+    .arashi-seek-thumb {
+      position: absolute !important;
+      left: 0%;
+      top: 50% !important;
+      transform: translate(-50%, -50%) !important;
+      width: 15px !important;
+      height: 15px !important;
+      background: #fff !important;
+      border-radius: 50% !important;
+      box-shadow: 0 1px 3px rgba(0,0,0,.4) !important;
+      pointer-events: none !important;
+    }
+    .arashi-time-remaining {
+      color: #fff !important;
+      font-size: 14px !important;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+      font-variant-numeric: tabular-nums !important;
+      flex-shrink: 0 !important;
+      white-space: nowrap !important;
+    }
+    div.arashi-player.force-landscape {
+      position: fixed !important;
+      top: 50% !important;
+      left: 50% !important;
+      width: min(100dvh, calc(100dvw * 16 / 9)) !important;
+      height: min(100dvw, calc(100dvh * 9 / 16)) !important;
+      aspect-ratio: 16 / 9 !important;
+      transform: translate(-50%, -50%) rotate(90deg) !important;
+      transform-origin: center center !important;
+      z-index: 99999 !important;
+      background: #000 !important;
+      border-radius: 0 !important;
+      box-shadow: 0 0 0 100vmax #000 !important;
+    }
+    @media (orientation:landscape) {
+      div.arashi-player.force-landscape {
+        width: min(100dvw, calc(100dvh * 16 / 9)) !important;
+        height: min(100dvh, calc(100dvw * 9 / 16)) !important;
+        transform: translate(-50%, -50%) !important;
+      }
+    }
+    body.no-scroll { overflow: hidden !important; }
+    .arashi-player video::-webkit-media-controls,
+    .arashi-player video::-webkit-media-controls-enclosure,
+    .arashi-player video::-webkit-media-controls-panel,
+    .arashi-player video::-webkit-media-controls-play-button,
+    .arashi-player video::-webkit-media-controls-start-playback-button {
+      display: none !important;
+      -webkit-appearance: none !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
 </style>
 </head>
 <body>
@@ -306,6 +454,9 @@ body.no-scroll { overflow: hidden !important; }
             <div class="movie-hashtags"><span>#嵐</span><span>#ARASHI</span><span>#Daylight</span></div>
           </div>
         </article>
+      </div>
+    </section>
+</main>
     <!-- ================= SPECIAL セクション ================= -->
     <section class="movie-section">
       <h2 class="section-title">SPECIAL <span>スペシャル映像</span></h2>
@@ -330,158 +481,139 @@ body.no-scroll { overflow: hidden !important; }
   <footer class="footer">
     <p>&copy; ARASHI LOVERS. All rights reserved.</p>
   </footer>
-  <script>
-document.addEventListener('DOMContentLoaded', () => {
-  const svgPlay = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
-  const svgPause = '<svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
-  const svgVolOn = '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>';
-  const svgVolOff = '<svg viewBox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>';
-  const svgFsEnter = '<svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>';
-  const svgFsExit = '<svg viewBox="0 0 24 24"><path d="M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z"/></svg>';
+      <script>
+    (function () {
+      const ICONS = {
+        play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
+        pause: '<svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>',
+        volOn: '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0014 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>',
+        volOff: '<svg viewBox="0 0 24 24"><path d="M16.5 12A4.5 4.5 0 0014 7.97v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.796 8.796 0 0021 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 003.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>',
+        fs: '<svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>'
+      };
 
-  const fmtTime = (sec) => {
-    if (!isFinite(sec) || sec < 0) return '-0:00';
-    const m = Math.floor(sec / 60);
-    const s = Math.floor(sec % 60);
-    return `-${m}:${s < 10 ? '0' : ''}${s}`;
-  };
+      const formatTime = (sec) => {
+        if (!Number.isFinite(sec) || sec < 0) return '0:00';
+        const s = Math.floor(sec);
+        return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+      };
 
-  const players = document.querySelectorAll('.arashi-player');
+      const setBlackout = (on) => document.body.classList.toggle('is-blackout', on);
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          document.querySelectorAll('div.arashi-player video').forEach((v) => v.pause());
+          setBlackout(true);
+        } else {
+          setBlackout(false);
+        }
+      });
+      window.addEventListener('blur', () => setBlackout(true));
+      window.addEventListener('focus', () => setBlackout(false));
 
-  players.forEach((player) => {
-    const video = player.querySelector('video');
-    if (!video) return;
-    video.removeAttribute('controls');
+      document.querySelectorAll('.custom-video-player, .arashi-player').forEach((wrap) => {
+        wrap.classList.remove('custom-video-player');
+        wrap.classList.add('arashi-player');
 
-    const centerBtn = document.createElement('button');
-    centerBtn.type = 'button';
-    centerBtn.className = 'arashi-center-btn';
-    centerBtn.innerHTML = svgPlay;
+        const video = wrap.querySelector('video');
+        if (!video) return;
+        video.removeAttribute('controls');
 
-    const bar = document.createElement('div');
-    bar.className = 'arashi-controls-bar';
+        const centerBtn = document.createElement('button');
+        centerBtn.type = 'button';
+        centerBtn.className = 'arashi-center-btn';
+        centerBtn.setAttribute('aria-label', '再生');
+        centerBtn.innerHTML = ICONS.play;
 
-    const playBtn = document.createElement('button');
-    playBtn.type = 'button';
-    playBtn.className = 'arashi-ctrl-btn';
-    playBtn.innerHTML = svgPlay;
+        const bar = document.createElement('div');
+        bar.className = 'arashi-controls-bar';
+        bar.innerHTML = `
+          <button type="button" class="arashi-ctrl-btn arashi-play-btn" aria-label="再生・一時停止">${ICONS.play}</button>
+          <div class="arashi-seek-wrapper">
+            <div class="arashi-seek-bg"><div class="arashi-seek-progress"></div></div>
+            <div class="arashi-seek-thumb"></div>
+          </div>
+          <span class="arashi-time-remaining">-0:00</span>
+          <button type="button" class="arashi-ctrl-btn arashi-mute-btn" aria-label="ミュート">${ICONS.volOn}</button>
+          <button type="button" class="arashi-ctrl-btn arashi-fs-btn" aria-label="全画面">${ICONS.fs}</button>
+        `;
 
-    const muteBtn = document.createElement('button');
-    muteBtn.type = 'button';
-    muteBtn.className = 'arashi-ctrl-btn';
-    muteBtn.innerHTML = svgVolOn;
+        wrap.append(centerBtn, bar);
 
-    const seekWrap = document.createElement('div');
-    seekWrap.className = 'arashi-seek-wrapper';
-    seekWrap.innerHTML = '<div class="arashi-seek-bg"><div class="arashi-seek-progress"></div></div><div class="arashi-seek-thumb"></div>';
-    const seekProg = seekWrap.querySelector('.arashi-seek-progress');
-    const seekThumb = seekWrap.querySelector('.arashi-seek-thumb');
+        const playBtn = bar.querySelector('.arashi-play-btn');
+        const muteBtn = bar.querySelector('.arashi-mute-btn');
+        const fsBtn = bar.querySelector('.arashi-fs-btn');
+        const seekWrap = bar.querySelector('.arashi-seek-wrapper');
+        const seekProg = bar.querySelector('.arashi-seek-progress');
+        const seekThumb = bar.querySelector('.arashi-seek-thumb');
+        const timeRem = bar.querySelector('.arashi-time-remaining');
 
-    const timeEl = document.createElement('span');
-    timeEl.className = 'arashi-time-remaining';
-    timeEl.textContent = '-0:00';
+        const togglePlay = () => {
+          if (video.paused) {
+            document.querySelectorAll('div.arashi-player video').forEach((v) => { if (v !== video) v.pause(); });
+            video.play().catch(() => {});
+          } else {
+            video.pause();
+          }
+        };
 
-    const fsBtn = document.createElement('button');
-    fsBtn.type = 'button';
-    fsBtn.className = 'arashi-ctrl-btn';
-    fsBtn.innerHTML = svgFsEnter;
+        centerBtn.addEventListener('click', (e) => { e.stopPropagation(); togglePlay(); });
+        playBtn.addEventListener('click', (e) => { e.stopPropagation(); togglePlay(); });
+        video.addEventListener('click', () => { if (!video.paused) togglePlay(); });
 
-    bar.append(playBtn, muteBtn, seekWrap, timeEl, fsBtn);
-    player.append(centerBtn, bar);
-
-    const togglePlay = (e) => {
-      if (e) e.stopPropagation();
-      if (video.paused) {
-        players.forEach((p) => {
-          const v = p.querySelector('video');
-          if (v && v !== video && !v.paused) v.pause();
+        video.addEventListener('play', () => {
+          wrap.classList.add('is-playing');
+          playBtn.innerHTML = ICONS.pause;
         });
-        video.play();
-      } else {
-        video.pause();
-      }
-    };
+        video.addEventListener('pause', () => {
+          wrap.classList.remove('is-playing');
+          playBtn.innerHTML = ICONS.play;
+        });
 
-    centerBtn.addEventListener('click', togglePlay);
-    playBtn.addEventListener('click', togglePlay);
-    video.addEventListener('click', togglePlay);
+        const updateSeek = () => {
+          if (!video.duration) return;
+          const pct = (video.currentTime / video.duration) * 100;
+          seekProg.style.width = `${pct}%`;
+          seekThumb.style.left = `${pct}%`;
+          timeRem.textContent = `-${formatTime(Math.max(0, video.duration - video.currentTime))}`;
+        };
+        video.addEventListener('timeupdate', updateSeek);
+        video.addEventListener('loadedmetadata', updateSeek);
 
-    video.addEventListener('play', () => {
-      player.classList.add('is-playing');
-      playBtn.innerHTML = svgPause;
-    });
+        const seekTo = (clientX) => {
+          if (!video.duration) return;
+          const rect = seekWrap.getBoundingClientRect();
+          const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+          video.currentTime = ratio * video.duration;
+          updateSeek();
+        };
 
-    video.addEventListener('pause', () => {
-      player.classList.remove('is-playing');
-      playBtn.innerHTML = svgPlay;
-    });
+        let seeking = false;
+        seekWrap.addEventListener('pointerdown', (e) => {
+          e.stopPropagation();
+          seeking = true;
+          seekWrap.setPointerCapture(e.pointerId);
+          seekTo(e.clientX);
+        });
+        seekWrap.addEventListener('pointermove', (e) => { if (seeking) seekTo(e.clientX); });
+        seekWrap.addEventListener('pointerup', () => { seeking = false; });
 
-    video.addEventListener('ended', () => {
-      player.classList.remove('is-playing');
-      playBtn.innerHTML = svgPlay;
-    });
+        muteBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          video.muted = !video.muted;
+          muteBtn.innerHTML = video.muted ? ICONS.volOff : ICONS.volOn;
+        });
 
-    muteBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      video.muted = !video.muted;
-      muteBtn.innerHTML = video.muted ? svgVolOff : svgVolOn;
-    });
-
-    const updateSeekUI = () => {
-      const dur = video.duration || 0;
-      const cur = video.currentTime || 0;
-      const pct = dur ? (cur / dur) * 100 : 0;
-      seekProg.style.width = `${pct}%`;
-      seekThumb.style.left = `${pct}%`;
-      timeEl.textContent = fmtTime(dur - cur);
-    };
-
-    video.addEventListener('loadedmetadata', updateSeekUI);
-    video.addEventListener('timeupdate', updateSeekUI);
-
-    let dragging = false;
-    const scrub = (clientX) => {
-      const rect = seekWrap.getBoundingClientRect();
-      const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-      if (video.duration) video.currentTime = ratio * video.duration;
-      updateSeekUI();
-    };
-
-    seekWrap.addEventListener('pointerdown', (e) => {
-      e.stopPropagation();
-      dragging = true;
-      seekWrap.setPointerCapture(e.pointerId);
-      scrub(e.clientX);
-    });
-    seekWrap.addEventListener('pointermove', (e) => {
-      if (dragging) scrub(e.clientX);
-    });
-    seekWrap.addEventListener('pointerup', (e) => {
-      if (dragging) {
-        dragging = false;
-        seekWrap.releasePointerCapture(e.pointerId);
-      }
-    });
-
-    fsBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const isFs = player.classList.toggle('force-landscape');
-      document.body.classList.toggle('no-scroll', isFs);
-      fsBtn.innerHTML = isFs ? svgFsExit : svgFsEnter;
-    });
-  });
-
-  // バックグラウンド・画面録画対策の黒画面遮断
-  const setBlackout = (active) => {
-    document.body.classList.toggle('is-blackout', active);
-    if (active) {
-      document.querySelectorAll('video').forEach((v) => { if (!v.paused) v.pause(); });
-    }
-  };
-  document.addEventListener('visibilitychange', () => setBlackout(document.hidden));
-  window.addEventListener('blur', () => setBlackout(true));
-  window.addEventListener('focus', () => setBlackout(false));
-});
-</script>
+        fsBtn.addEventListener('click', async (e) => {
+          e.stopPropagation();
+          const isForced = wrap.classList.toggle('force-landscape');
+          document.body.classList.toggle('no-scroll', isForced);
+          if (isForced && screen.orientation?.lock) {
+            try { await screen.orientation.lock('landscape'); } catch (_) {}
+          } else if (!isForced && screen.orientation?.unlock) {
+            try { screen.orientation.unlock(); } catch (_) {}
+          }
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
