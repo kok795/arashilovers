@@ -8,46 +8,51 @@
   <link rel="icon" type="image/png" sizes="32x32" href="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798009275/9da061aa9402d04ae3362753e6a30.jpg">
   <link rel="stylesheet" href="style.css?v=5">
 <style>
-.arashi-movie-section { max-width: 800px !important; margin: 40px auto !important; padding: 0 16px !important; }
-.arashi-movie-item { margin-bottom: 48px !important; }
-.arashi-movie-title { color: #000 !important; font-size: 1.25rem !important; font-weight: 700 !important; text-align: center !important; margin-bottom: 14px !important; }
-.arashi-hashtags { text-align: center !important; margin-top: 12px !important; }
-.arashi-hashtag { color: #1d9bf0 !important; text-decoration: none !important; font-weight: 600 !important; font-size: 0.95rem !important; margin: 0 6px !important; display: inline-block !important; }
-.arashi-hashtag:hover { text-decoration: underline !important; }
-div.arashi-player { position: relative !important; width: 100% !important; aspect-ratio: 16 / 9 !important; background: #000 !important; overflow: hidden !important; border-radius: 0 !important; user-select: none !important; -webkit-user-select: none !important; }
-div.arashi-player video { position: absolute !important; top: 0 !important; left: 0 !important; width: 100% !important; height: 100% !important; display: block !important; object-fit: contain !important; pointer-events: auto !important; }
-div.arashi-player button.arashi-center-btn { position: absolute !important; top: 50% !important; left: 50% !important; transform: translate(-50%, -50%) !important; width: 68px !important; height: 48px !important; background: rgba(0,0,0,.65) !important; border: none !important; border-radius: 12px !important; display: flex !important; align-items: center !important; justify-content: center !important; cursor: pointer !important; z-index: 20 !important; padding: 0 !important; }
-div.arashi-player button.arashi-center-btn svg { width: 32px !important; height: 32px !important; fill: #fff !important; display: block !important; }
-div.arashi-player div.arashi-controls-bar { position: absolute !important; bottom: 0 !important; left: 0 !important; right: 0 !important; width: 100% !important; height: 48px !important; padding: 0 16px !important; box-sizing: border-box !important; background: rgba(45,45,45,.78) !important; backdrop-filter: blur(4px) !important; -webkit-backdrop-filter: blur(4px) !important; display: flex !important; align-items: center !important; gap: 14px !important; z-index: 30 !important; }
+.tgu-movie-section { max-width: 800px !important; margin: 40px auto !important; padding: 0 16px !important; }
+.tgu-movie-item { margin-bottom: 48px !important; }
+.tgu-movie-title { color: #000 !important; font-size: 1.25rem !important; font-weight: 700 !important; text-align: center !important; margin-bottom: 14px !important; }
+.tgu-hashtags { text-align: center !important; margin-top: 12px !important; }
+.tgu-hashtag { color: #1d9bf0 !important; text-decoration: none !important; font-weight: 600 !important; font-size: 0.95rem !important; margin: 0 6px !important; display: inline-block !important; }
+.tgu-hashtag:hover { text-decoration: underline !important; }
+div.tgu-player { position: relative !important; width: 100% !important; aspect-ratio: 16 / 9 !important; background: #000 !important; overflow: hidden !important; border-radius: 0 !important; user-select: none !important; -webkit-user-select: none !important; -webkit-touch-callout: none !important; }
+div.tgu-player video { position: absolute !important; top: 0 !important; left: 0 !important; width: 100% !important; height: 100% !important; display: block !important; object-fit: contain !important; pointer-events: auto !important; }
+div.tgu-player button.tgu-center-btn { position: absolute !important; top: 50% !important; left: 50% !important; transform: translate(-50%, -50%) !important; width: 68px !important; height: 48px !important; background: rgba(0,0,0,.65) !important; border: none !important; border-radius: 12px !important; display: flex !important; align-items: center !important; justify-content: center !important; cursor: pointer !important; z-index: 20 !important; padding: 0 !important; }
+div.tgu-player button.tgu-center-btn svg { width: 32px !important; height: 32px !important; fill: #fff !important; display: block !important; }
+div.tgu-player div.tgu-controls-bar { position: absolute !important; bottom: 0 !important; left: 0 !important; right: 0 !important; width: 100% !important; height: 48px !important; padding: 0 16px !important; box-sizing: border-box !important; background: rgba(45,45,45,.78) !important; backdrop-filter: blur(4px) !important; -webkit-backdrop-filter: blur(4px) !important; display: flex !important; align-items: center !important; gap: 14px !important; z-index: 30 !important; }
 
-/* 再生中は中央再生ボタン・下部バーともに確実に非表示 */
-div.arashi-player.is-playing button.arashi-center-btn,
-div.arashi-player.is-playing div.arashi-controls-bar,
-div.arashi-player.is-playing .arashi-center-btn,
-div.arashi-player.is-playing .arashi-controls-bar {
+/* 再生中は中央ボタン・下部バーを非表示 */
+div.tgu-player.is-playing button.tgu-center-btn,
+div.tgu-player.is-playing div.tgu-controls-bar,
+div.tgu-player.is-playing .tgu-center-btn,
+div.tgu-player.is-playing .tgu-controls-bar {
   display: none !important;
   opacity: 0 !important;
   visibility: hidden !important;
   pointer-events: none !important;
 }
 
-.arashi-ctrl-btn { background: transparent !important; border: none !important; padding: 4px !important; width: 32px !important; height: 32px !important; display: flex !important; align-items: center !important; justify-content: center !important; cursor: pointer !important; flex-shrink: 0 !important; }
-.arashi-ctrl-btn svg { width: 22px !important; height: 22px !important; fill: #fff !important; }
-.arashi-seek-wrapper { position: relative !important; flex: 1 !important; height: 28px !important; display: flex !important; align-items: center !important; cursor: pointer !important; touch-action: none !important; margin: 0 4px !important; }
-.arashi-seek-bg { width: 100% !important; height: 4px !important; background: rgba(255,255,255,.32) !important; border-radius: 2px !important; overflow: hidden !important; }
-.arashi-seek-progress { width: 0%; height: 100% !important; background: #fff !important; }
-.arashi-seek-thumb { position: absolute !important; left: 0%; top: 50% !important; transform: translate(-50%, -50%) !important; width: 15px !important; height: 15px !important; background: #fff !important; border-radius: 50% !important; box-shadow: 0 1px 3px rgba(0,0,0,.4) !important; pointer-events: none !important; }
-.arashi-time-remaining { color: #fff !important; font-size: 14px !important; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important; font-variant-numeric: tabular-nums !important; flex-shrink: 0 !important; white-space: nowrap !important; }
-div.arashi-player.force-landscape { position: fixed !important; top: 50% !important; left: 50% !important; width: min(100dvh, calc(100dvw * 16 / 9)) !important; height: min(100dvw, calc(100dvh * 9 / 16)) !important; aspect-ratio: 16 / 9 !important; transform: translate(-50%, -50%) rotate(90deg) !important; transform-origin: center center !important; z-index: 99999 !important; background: #000 !important; border-radius: 0 !important; box-shadow: 0 0 0 100vmax #000 !important; }
+/* 録画・バックグラウンド検知時の黒画面遮断 */
+.tgu-blackout { position: fixed !important; inset: 0 !important; background: #000 !important; z-index: 2147483647 !important; display: none !important; }
+body.is-blackout .tgu-blackout { display: block !important; }
+body.is-blackout video { opacity: 0 !important; visibility: hidden !important; }
+
+.tgu-ctrl-btn { background: transparent !important; border: none !important; padding: 4px !important; width: 32px !important; height: 32px !important; display: flex !important; align-items: center !important; justify-content: center !important; cursor: pointer !important; flex-shrink: 0 !important; }
+.tgu-ctrl-btn svg { width: 22px !important; height: 22px !important; fill: #fff !important; }
+.tgu-seek-wrapper { position: relative !important; flex: 1 !important; height: 28px !important; display: flex !important; align-items: center !important; cursor: pointer !important; touch-action: none !important; margin: 0 4px !important; }
+.tgu-seek-bg { width: 100% !important; height: 4px !important; background: rgba(255,255,255,.32) !important; border-radius: 2px !important; overflow: hidden !important; }
+.tgu-seek-progress { width: 0%; height: 100% !important; background: #fff !important; }
+.tgu-seek-thumb { position: absolute !important; left: 0%; top: 50% !important; transform: translate(-50%, -50%) !important; width: 15px !important; height: 15px !important; background: #fff !important; border-radius: 50% !important; box-shadow: 0 1px 3px rgba(0,0,0,.4) !important; pointer-events: none !important; }
+.tgu-time-remaining { color: #fff !important; font-size: 14px !important; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important; font-variant-numeric: tabular-nums !important; flex-shrink: 0 !important; white-space: nowrap !important; }
+div.tgu-player.force-landscape { position: fixed !important; top: 50% !important; left: 50% !important; width: min(100dvh, calc(100dvw * 16 / 9)) !important; height: min(100dvw, calc(100dvh * 9 / 16)) !important; aspect-ratio: 16 / 9 !important; transform: translate(-50%, -50%) rotate(90deg) !important; transform-origin: center center !important; z-index: 99999 !important; background: #000 !important; border-radius: 0 !important; box-shadow: 0 0 0 100vmax #000 !important; }
 @media (orientation:landscape) {
-  div.arashi-player.force-landscape { width: min(100dvw, calc(100dvh * 16 / 9)) !important; height: min(100dvh, calc(100dvw * 9 / 16)) !important; transform: translate(-50%, -50%) !important; }
+  div.tgu-player.force-landscape { width: min(100dvw, calc(100dvh * 16 / 9)) !important; height: min(100dvh, calc(100dvw * 9 / 16)) !important; transform: translate(-50%, -50%) !important; }
 }
 body.no-scroll { overflow: hidden !important; }
-.arashi-player video::-webkit-media-controls,
-.arashi-player video::-webkit-media-controls-enclosure,
-.arashi-player video::-webkit-media-controls-panel,
-.arashi-player video::-webkit-media-controls-play-button,
-.arashi-player video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none !important; opacity: 0 !important; pointer-events: none !important; }
+.tgu-player video::-webkit-media-controls,
+.tgu-player video::-webkit-media-controls-enclosure,
+.tgu-player video::-webkit-media-controls-panel,
+.tgu-player video::-webkit-media-controls-play-button,
+.tgu-player video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none !important; opacity: 0 !important; pointer-events: none !important; }
   </style>
 </head>
 <body>
@@ -356,20 +361,38 @@ body.no-scroll { overflow: hidden !important; }
   };
   const isMP = () => window.innerHeight > window.innerWidth;
 
-  document.querySelectorAll('[data-arashi-player]').forEach(p => {
+  const setBlackout = on => {
+    if (on) {
+      document.body.classList.add('is-blackout');
+      document.querySelectorAll('video').forEach(v => { if (!v.paused) v.pause(); });
+    } else {
+      document.body.classList.remove('is-blackout');
+    }
+  };
+  document.addEventListener('visibilitychange', () => setBlackout(document.hidden));
+  window.addEventListener('blur', () => setBlackout(true));
+  window.addEventListener('focus', () => setBlackout(false));
+  window.addEventListener('keyup', e => {
+    if (e.key === 'PrintScreen') {
+      setBlackout(true);
+      setTimeout(() => setBlackout(false), 1500);
+    }
+  });
+
+  document.querySelectorAll('[data-tgu-player]').forEach(p => {
     const v = p.querySelector('video');
-    const cb = p.querySelector('.arashi-center-btn');
-    const bar = p.querySelector('.arashi-controls-bar');
+    const cb = p.querySelector('.tgu-center-btn');
+    const bar = p.querySelector('.tgu-controls-bar');
     const pp = p.querySelector('.btn-play-pause');
     const ip = pp.querySelector('.icon-play');
     const ipa = pp.querySelector('.icon-pause');
     const mb = p.querySelector('.btn-mute');
     const iv = mb.querySelector('.icon-vol');
     const im = mb.querySelector('.icon-mute');
-    const sw = p.querySelector('.arashi-seek-wrapper');
-    const sp = p.querySelector('.arashi-seek-progress');
-    const st = p.querySelector('.arashi-seek-thumb');
-    const tr = p.querySelector('.arashi-time-remaining');
+    const sw = p.querySelector('.tgu-seek-wrapper');
+    const sp = p.querySelector('.tgu-seek-progress');
+    const st = p.querySelector('.tgu-seek-thumb');
+    const tr = p.querySelector('.tgu-time-remaining');
     const fb = p.querySelector('.btn-fullscreen');
     const fe = fb.querySelector('.icon-fs-enter');
     const fx = fb.querySelector('.icon-fs-exit');
@@ -438,15 +461,21 @@ body.no-scroll { overflow: hidden !important; }
     };
 
     const tp = () => {
-      document.querySelectorAll('[data-arashi-player] video').forEach(o => {
+      document.querySelectorAll('[data-tgu-player] video').forEach(o => {
         if (o !== v && !o.paused) o.pause();
       });
       if (v.paused) {
-        hideUI();
-        if (!p.classList.contains('force-landscape')) el();
         const playPromise = v.play();
-        if (playPromise && playPromise.catch) {
-          playPromise.catch(() => { showUI(); });
+        if (playPromise !== undefined) {
+          playPromise.then(() => {
+            hideUI();
+            if (!p.classList.contains('force-landscape')) el();
+          }).catch(() => {
+            showUI();
+          });
+        } else {
+          hideUI();
+          if (!p.classList.contains('force-landscape')) el();
         }
       } else {
         v.pause();
