@@ -530,14 +530,31 @@ body.no-scroll {
       return `${m}:${String(r).padStart(2, '0')}`;
     };
 
+    const landscapeQuery = window.matchMedia('(orientation: landscape)');
     const isLandscape = () =>
-      window.matchMedia('(orientation: landscape)').matches || window.innerWidth > window.innerHeight;
+      landscapeQuery.matches || window.innerWidth > window.innerHeight;
 
     const playerWraps = [];
     let activeWrap = null;
     let lastInteractedWrap = null;
     let placeholder = null;
     let manualFullscreen = false;
+
+    const getMostVisibleWrap = () => {
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      let best = playerWraps[0] || null;
+      let bestScore = -1;
+
+      playerWraps.forEach((w) => {
+        const rect = w.getBoundingClientRect();
+        const visibleHeight = Math.max(0, Math.min(rect.bottom, vh) - Math.max(rect.top, 0));
+        if (visibleHeight > bestScore) {
+          bestScore = visibleHeight;
+          best = w;
+        }
+      });
+      return best;
+    };
 
     const enterFullscreen = (wrap, isManual = false) => {
       if (!wrap) return;
@@ -588,7 +605,7 @@ body.no-scroll {
       });
 
       if (isLandscape()) {
-        const target = playingWrap || activeWrap || lastInteractedWrap;
+        const target = playingWrap || activeWrap || lastInteractedWrap || getMostVisibleWrap();
         if (target) enterFullscreen(target, manualFullscreen);
       } else {
         manualFullscreen = false;
@@ -750,19 +767,22 @@ body.no-scroll {
       playerWraps.push(wrap);
     });
 
+    if (landscapeQuery.addEventListener) {
+      landscapeQuery.addEventListener('change', syncOrientationFullscreen);
+    }
+    window.addEventListener('resize', syncOrientationFullscreen);
+    window.addEventListener('orientationchange', () => {
+      setTimeout(syncOrientationFullscreen, 200);
+    });
+
     document.addEventListener('fullscreenchange', () => {
       if (!document.fullscreenElement && !isLandscape()) {
         exitFullscreen(true);
       }
     });
 
-    window.addEventListener('resize', syncOrientationFullscreen);
-    window.addEventListener('orientationchange', () => {
-      setTimeout(syncOrientationFullscreen, 150);
-    });
-
-    if (screen.orientation && screen.orientation.addEventListener) {
-      screen.orientation.addEventListener('change', syncOrientationFullscreen);
-    }
+    syncOrientationFullscreen();
   })();
 </script>
+</body>
+</html>
