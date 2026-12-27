@@ -339,174 +339,177 @@ body.no-scroll { overflow: hidden !important; }
   </footer>
   <script>
 (() => {
-  const fmt = s => {
-    if (!Number.isFinite(s) || s < 0) s = 0;
-    return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  const PLAY_SVG = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+  const PAUSE_SVG = '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>';
+  const VOL_ON_SVG = '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>';
+  const VOL_OFF_SVG = '<svg viewBox="0 0 24 24"><path d="M16.5 12A4.5 4.5 0 0 0 14 7.97v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.796 8.796 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3z"/></svg>';
+  const FS_SVG = '<svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>';
+
+  const fmtTime = (sec) => {
+    if (!Number.isFinite(sec) || sec < 0) return '-0:00';
+    const s = Math.floor(sec);
+    const m = Math.floor(s / 60);
+    return `-${m}:${String(s % 60).padStart(2, '0')}`;
   };
-  const isMP = () => window.innerHeight > window.innerWidth;
 
-  document.querySelectorAll('[data-tgu-player]').forEach(p => {
-    const v = p.querySelector('video');
-    const cb = p.querySelector('.tgu-center-btn');
-    const pp = p.querySelector('.btn-play-pause');
-    const ip = pp.querySelector('.icon-play');
-    const ipa = pp.querySelector('.icon-pause');
-    const mb = p.querySelector('.btn-mute');
-    const iv = mb.querySelector('.icon-vol');
-    const im = mb.querySelector('.icon-mute');
-    const sw = p.querySelector('.tgu-seek-wrapper');
-    const sp = p.querySelector('.tgu-seek-progress');
-    const st = p.querySelector('.tgu-seek-thumb');
-    const tr = p.querySelector('.tgu-time-remaining');
-    const fb = p.querySelector('.btn-fullscreen');
-    const fe = fb.querySelector('.icon-fs-enter');
-    const fx = fb.querySelector('.icon-fs-exit');
+  let activeLandscapePlayer = null;
 
-    let sk = false;
+  const exitForceLandscape = async (player) => {
+    player.classList.remove('force-landscape');
+    document.body.classList.remove('no-scroll');
+    if (activeLandscapePlayer === player) activeLandscapePlayer = null;
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+    } catch (_) {}
+    try {
+      if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock();
+    } catch (_) {}
+  };
 
-    const hc = () => p.classList.add('is-controls-hidden');
-    const sc = () => p.classList.remove('is-controls-hidden');
-
-    const up = () => {
-      if (v.paused) {
-        cb.style.display = 'flex';
-        ip.style.display = 'block';
-        ipa.style.display = 'none';
-        sc();
-      } else {
-        cb.style.display = 'none';
-        ip.style.display = 'none';
-        ipa.style.display = 'block';
-        hc();
-      }
-    };
-
-    const uf = f => {
-      fe.style.display = f ? 'none' : 'block';
-      fx.style.display = f ? 'block' : 'none';
-    };
-
-    const el = () => {
-      p.classList.add('force-landscape');
-      document.body.classList.add('no-scroll');
-      uf(true);
-      if (!v.paused) hc();
-      const reqFs = p.requestFullscreen || p.webkitRequestFullscreen;
-      if (reqFs && !document.fullscreenElement && !document.webkitFullscreenElement) {
-        try {
-          const pr = reqFs.call(p);
-          if (pr && pr.catch) pr.catch(() => {});
-        } catch (e) {}
-      }
+  const enterForceLandscape = async (player) => {
+    if (activeLandscapePlayer && activeLandscapePlayer !== player) {
+      await exitForceLandscape(activeLandscapePlayer);
+    }
+    activeLandscapePlayer = player;
+    player.classList.add('force-landscape');
+    document.body.classList.add('no-scroll');
+    try {
+      if (player.requestFullscreen) await player.requestFullscreen();
+    } catch (_) {}
+    try {
       if (screen.orientation && screen.orientation.lock) {
-        try { screen.orientation.lock('landscape').catch(() => {}); } catch (e) {}
+        await screen.orientation.lock('landscape');
       }
+    } catch (_) {}
+  };
+
+  document.querySelectorAll('.custom-video-player').forEach((wrap) => {
+    const video = wrap.querySelector('video');
+    if (!video) return;
+
+    video.removeAttribute('controls');
+    wrap.classList.add('tgu-player', 'is-controls-hidden');
+
+    const centerBtn = document.createElement('button');
+    centerBtn.type = 'button';
+    centerBtn.className = 'tgu-center-btn';
+    centerBtn.setAttribute('aria-label', '再生');
+    centerBtn.innerHTML = PLAY_SVG;
+
+    const bar = document.createElement('div');
+    bar.className = 'tgu-controls-bar';
+
+    const playBtn = document.createElement('button');
+    playBtn.type = 'button';
+    playBtn.className = 'tgu-ctrl-btn';
+    playBtn.setAttribute('aria-label', '再生・一時停止');
+    playBtn.innerHTML = PLAY_SVG;
+
+    const muteBtn = document.createElement('button');
+    muteBtn.type = 'button';
+    muteBtn.className = 'tgu-ctrl-btn';
+    muteBtn.setAttribute('aria-label', 'ミュート切替');
+    muteBtn.innerHTML = VOL_ON_SVG;
+
+    const seekWrap = document.createElement('div');
+    seekWrap.className = 'tgu-seek-wrapper';
+    seekWrap.innerHTML = '<div class="tgu-seek-bg"><div class="tgu-seek-progress"></div></div><div class="tgu-seek-thumb"></div>';
+
+    const timeEl = document.createElement('span');
+    timeEl.className = 'tgu-time-remaining';
+    timeEl.textContent = '-0:00';
+
+    const fsBtn = document.createElement('button');
+    fsBtn.type = 'button';
+    fsBtn.className = 'tgu-ctrl-btn';
+    fsBtn.setAttribute('aria-label', '全画面');
+    fsBtn.innerHTML = FS_SVG;
+
+    bar.append(playBtn, muteBtn, seekWrap, timeEl, fsBtn);
+    wrap.append(centerBtn, bar);
+
+    const progressEl = seekWrap.querySelector('.tgu-seek-progress');
+    const thumbEl = seekWrap.querySelector('.tgu-seek-thumb');
+
+    const syncUI = () => {
+      const paused = video.paused;
+      playBtn.innerHTML = paused ? PLAY_SVG : PAUSE_SVG;
+      centerBtn.innerHTML = paused ? PLAY_SVG : PAUSE_SVG;
+      centerBtn.style.display = paused ? 'flex' : 'none';
+      wrap.classList.toggle('is-controls-hidden', !paused);
+      muteBtn.innerHTML = video.muted ? VOL_OFF_SVG : VOL_ON_SVG;
+
+      const dur = video.duration || 0;
+      const pct = dur > 0 ? Math.min(100, Math.max(0, (video.currentTime / dur) * 100)) : 0;
+      progressEl.style.width = `${pct}%`;
+      thumbEl.style.left = `${pct}%`;
+      timeEl.textContent = fmtTime(dur - video.currentTime);
     };
 
-    const xl = () => {
-      p.classList.remove('force-landscape');
-      document.body.classList.remove('no-scroll');
-      uf(false);
-      if (screen.orientation && screen.orientation.unlock) {
-        try { screen.orientation.unlock(); } catch (e) {}
-      }
-      const exitFs = document.exitFullscreen || document.webkitExitFullscreen;
-      if (exitFs && (document.fullscreenElement || document.webkitFullscreenElement)) {
-        try {
-          const pr = exitFs.call(document);
-          if (pr && pr.catch) pr.catch(() => {});
-        } catch (e) {}
-      }
-    };
-
-    const tp = () => {
-      document.querySelectorAll('[data-tgu-player] video').forEach(o => {
-        if (o !== v && !o.paused) o.pause();
-      });
-      if (v.paused) {
-        hc();
-        const playPromise = v.play();
-        if (playPromise && playPromise.catch) playPromise.catch(() => {});
-        if (!p.classList.contains('force-landscape')) el();
+    const togglePlay = () => {
+      if (video.paused) {
+        document.querySelectorAll('.custom-video-player video').forEach((v) => {
+          if (v !== video && !v.paused) v.pause();
+        });
+        video.play().catch(() => {});
       } else {
-        v.pause();
+        video.pause();
       }
     };
 
-    cb.onclick = e => { e.stopPropagation(); tp(); };
-    pp.onclick = e => { e.stopPropagation(); tp(); };
-    v.onclick = e => { e.stopPropagation(); tp(); };
+    centerBtn.addEventListener('click', (e) => { e.stopPropagation(); togglePlay(); });
+    playBtn.addEventListener('click', (e) => { e.stopPropagation(); togglePlay(); });
+    video.addEventListener('click', () => {
+      if (video.paused) togglePlay();
+      else wrap.classList.toggle('is-controls-hidden');
+    });
 
-    mb.onclick = e => {
+    muteBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      v.muted = !v.muted;
-      iv.style.display = v.muted ? 'none' : 'block';
-      im.style.display = v.muted ? 'block' : 'none';
+      video.muted = !video.muted;
+      syncUI();
+    });
+
+    const seekFromClientX = (clientX) => {
+      const rect = seekWrap.getBoundingClientRect();
+      if (!rect.width || !video.duration) return;
+      const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+      video.currentTime = ratio * video.duration;
+      syncUI();
     };
 
-    const ut = () => {
-      if (!v.duration) return;
-      const pct = Math.min(100, Math.max(0, (v.currentTime / v.duration) * 100));
-      sp.style.width = `${pct}%`;
-      st.style.left = `${pct}%`;
-      tr.textContent = `-${fmt(v.duration - v.currentTime)}`;
-    };
-
-    v.onloadedmetadata = () => {
-      if (v.duration) tr.textContent = `-${fmt(v.duration)}`;
-    };
-    v.ontimeupdate = ut;
-
-    const spc = (x, y) => {
-      if (!v.duration) return;
-      const r = sw.getBoundingClientRect();
-      const ratio = Math.min(1, Math.max(0,
-        p.classList.contains('force-landscape') && isMP()
-          ? (y - r.top) / r.height
-          : (x - r.left) / r.width
-      ));
-      v.currentTime = ratio * v.duration;
-      ut();
-    };
-
-    sw.onpointerdown = e => {
+    let seeking = false;
+    seekWrap.addEventListener('pointerdown', (e) => {
       e.stopPropagation();
-      sk = true;
-      sw.setPointerCapture(e.pointerId);
-      spc(e.clientX, e.clientY);
-    };
-    sw.onpointermove = e => { if (sk) spc(e.clientX, e.clientY); };
-    sw.onpointerup = e => {
-      if (sk) {
-        sk = false;
-        sw.releasePointerCapture(e.pointerId);
-      }
-    };
+      seeking = true;
+      seekWrap.setPointerCapture(e.pointerId);
+      seekFromClientX(e.clientX);
+    });
+    seekWrap.addEventListener('pointermove', (e) => {
+      if (seeking) seekFromClientX(e.clientX);
+    });
+    seekWrap.addEventListener('pointerup', () => { seeking = false; });
+    seekWrap.addEventListener('pointercancel', () => { seeking = false; });
 
-    fb.onclick = e => {
+    fsBtn.addEventListener('click', async (e) => {
       e.stopPropagation();
-      if (p.classList.contains('force-landscape') || document.fullscreenElement || document.webkitFullscreenElement) {
-        xl();
+      if (wrap.classList.contains('force-landscape') || document.fullscreenElement) {
+        await exitForceLandscape(wrap);
       } else {
-        el();
+        await enterForceLandscape(wrap);
       }
-    };
+    });
 
-    const onFsChange = () => {
-      if (!document.fullscreenElement && !document.webkitFullscreenElement && p.classList.contains('force-landscape')) {
-        if (isMP()) {
-          p.classList.remove('force-landscape');
-          document.body.classList.remove('no-scroll');
-          uf(false);
-        }
-      }
-    };
-    document.addEventListener('fullscreenchange', onFsChange);
-    document.addEventListener('webkitfullscreenchange', onFsChange);
+    ['loadedmetadata', 'timeupdate', 'play', 'pause', 'ended', 'volumechange'].forEach((ev) => {
+      video.addEventListener(ev, syncUI);
+    });
+    syncUI();
+  });
 
-    v.onplay = up;
-    v.onpause = up;
-    v.onended = up;
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement && activeLandscapePlayer) {
+      exitForceLandscape(activeLandscapePlayer);
+    }
   });
 })();
 </script>
