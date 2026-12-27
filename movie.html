@@ -450,91 +450,164 @@
 <footer class="footer">
   <p>&copy; ARASHI LOVERS</p>
 </footer>
-
 <script>
 (() => {
-const players = document.querySelectorAll('.arashi-player');
-let activePlayer = null;
-const fmt = (sec) => {
-if (!Number.isFinite(sec) || sec < 0) return '-00:00';
-const s = Math.floor(sec), m = Math.floor(s / 60), r = s % 60;
-return `-${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
-};
-const setBlackout = (on) => {
-document.body.classList.toggle('is-blackout', on);
-players.forEach((p) => p.classList.toggle('is-blackout', on));
-};
-document.addEventListener('visibilitychange', () => {
-if (document.hidden) { if (activePlayer) activePlayer.video.pause(); setBlackout(true); }
-else setBlackout(false);
-});
-window.addEventListener('blur', () => { if (activePlayer) activePlayer.video.pause(); setBlackout(true); });
-window.addEventListener('focus', () => setBlackout(false));
-players.forEach((player) => {
-const video = player.querySelector('video');
-if (!video) return;
-video.controls = false;
-video.addEventListener('contextmenu', (e) => e.preventDefault());
-const placeholder = document.createElement('div');
-placeholder.style.display = 'none';
-player.parentNode.insertBefore(placeholder, player.nextSibling);
-const shield = document.createElement('div');
-shield.className = 'blackout-shield';
-player.appendChild(shield);
-const centerBtn = document.createElement('button');
-centerBtn.type = 'button';
-centerBtn.className = 'center-play-btn';
-centerBtn.setAttribute('aria-label', '再生');
-centerBtn.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>';
-player.appendChild(centerBtn);
-const bar = document.createElement('div');
-bar.className = 'control-bar';
-bar.innerHTML = '<button type="button" class="ctrl-btn play-btn" aria-label="再生/一時停止"><svg class="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg><svg class="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="#fff" style="display:none"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button><button type="button" class="ctrl-btn mute-btn" aria-label="ミュート"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button><div class="seek-wrap"><input type="range" class="seek-bar" min="0" max="1000" value="0" step="1"></div><span class="time-remaining">-00:00</span><button type="button" class="ctrl-btn fs-btn" aria-label="全画面"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg></button>';
-player.appendChild(bar);
-const playBtn = bar.querySelector('.play-btn'), iconPlay = bar.querySelector('.icon-play'), iconPause = bar.querySelector('.icon-pause');
-const muteBtn = bar.querySelector('.mute-btn'), seekBar = bar.querySelector('.seek-bar'), timeEl = bar.querySelector('.time-remaining'), fsBtn = bar.querySelector('.fs-btn');
-const syncPlayState = () => {
-const playing = !video.paused && !video.ended;
-player.classList.toggle('is-playing', playing);
-iconPlay.style.display = playing ? 'none' : 'block';
-iconPause.style.display = playing ? 'block' : 'none';
-};
-const togglePlay = () => {
-players.forEach((p) => { if (p !== player) { const v = p.querySelector('video'); if (v && !v.paused) v.pause(); } });
-activePlayer = { player, video };
-if (video.paused) video.play().catch(() => {});
-else video.pause();
-};
-centerBtn.addEventListener('click', (e) => { e.stopPropagation(); togglePlay(); });
-playBtn.addEventListener('click', (e) => { e.stopPropagation(); togglePlay(); });
-video.addEventListener('click', () => { if (video.paused) togglePlay(); else video.pause(); });
-muteBtn.addEventListener('click', (e) => { e.stopPropagation(); video.muted = !video.muted; muteBtn.style.opacity = video.muted ? '0.5' : '1'; });
-video.addEventListener('play', syncPlayState);
-video.addEventListener('pause', syncPlayState);
-video.addEventListener('ended', syncPlayState);
-video.addEventListener('timeupdate', () => {
-if (!video.duration) return;
-seekBar.value = String(Math.floor((video.currentTime / video.duration) * 1000));
-timeEl.textContent = fmt(video.duration - video.currentTime);
-});
-video.addEventListener('loadedmetadata', () => { timeEl.textContent = fmt(video.duration); });
-seekBar.addEventListener('input', () => { if (video.duration) video.currentTime = (Number(seekBar.value) / 1000) * video.duration; });
-const enterLandscapeFs = () => {
-if (player.parentNode !== document.body) document.body.appendChild(player);
-player.classList.add('is-landscape-fs');
-if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {});
-};
-const exitLandscapeFs = () => {
-player.classList.remove('is-landscape-fs');
-if (placeholder.parentNode) placeholder.parentNode.insertBefore(player, placeholder);
-if (screen.orientation && screen.orientation.unlock) { try { screen.orientation.unlock(); } catch (_) {} }
-};
-fsBtn.addEventListener('click', (e) => {
-e.stopPropagation();
-if (player.classList.contains('is-landscape-fs')) exitLandscapeFs();
-else enterLandscapeFs();
-});
-});
+  const players = [];
+  const blackoutEl = document.querySelector('.arashi-blackout');
+
+  const formatRemaining = (sec) => {
+    if (!Number.isFinite(sec) || sec < 0) return '-00:00';
+    const s = Math.floor(sec);
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `-${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+  };
+
+  const setBlackout = (active) => {
+    document.body.classList.toggle('is-blackout', active);
+    players.forEach((p) => p.wrap.classList.toggle('is-blackout', active));
+    if (blackoutEl) blackoutEl.style.display = active ? 'block' : 'none';
+  };
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      players.forEach((p) => p.video.pause());
+      setBlackout(true);
+    } else {
+      setBlackout(false);
+    }
+  });
+
+  window.addEventListener('blur', () => setBlackout(true));
+  window.addEventListener('focus', () => setBlackout(false));
+
+  document.querySelectorAll('.custom-video-player, .arashi-player').forEach((wrap) => {
+    const video = wrap.querySelector('video');
+    if (!video) return;
+
+    wrap.classList.add('arashi-player');
+    video.controls = false;
+    video.setAttribute('controlsList', 'nodownload noplaybackrate');
+    video.disablePictureInPicture = true;
+
+    const shield = document.createElement('div');
+    shield.className = 'blackout-shield';
+    wrap.appendChild(shield);
+
+    const centerBtn = document.createElement('button');
+    centerBtn.type = 'button';
+    centerBtn.className = 'center-play-btn';
+    centerBtn.setAttribute('aria-label', '再生');
+    centerBtn.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>';
+    wrap.appendChild(centerBtn);
+
+    const bar = document.createElement('div');
+    bar.className = 'control-bar';
+    bar.innerHTML = `
+      <button type="button" class="ctrl-btn play-btn" aria-label="再生/一時停止">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+      <button type="button" class="ctrl-btn mute-btn" aria-label="消音">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+      </button>
+      <div class="seek-wrap">
+        <input type="range" class="seek-bar" min="0" max="1000" value="0" step="1" aria-label="シーク">
+      </div>
+      <span class="time-remaining">-00:00</span>
+      <button type="button" class="ctrl-btn fs-btn" aria-label="全画面">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+      </button>
+    `;
+    wrap.appendChild(bar);
+
+    const playBtn = bar.querySelector('.play-btn');
+    const muteBtn = bar.querySelector('.mute-btn');
+    const seekBar = bar.querySelector('.seek-bar');
+    const timeEl = bar.querySelector('.time-remaining');
+    const fsBtn = bar.querySelector('.fs-btn');
+
+    const syncPlayState = () => {
+      const playing = !video.paused && !video.ended;
+      wrap.classList.toggle('is-playing', playing);
+      const icon = playing
+        ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>'
+        : '<svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>';
+      playBtn.innerHTML = icon;
+    };
+
+    const togglePlay = () => {
+      if (video.paused) {
+        players.forEach((p) => {
+          if (p.video !== video) p.video.pause();
+        });
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    };
+
+    centerBtn.addEventListener('click', (e) => { e.stopPropagation(); togglePlay(); });
+    playBtn.addEventListener('click', (e) => { e.stopPropagation(); togglePlay(); });
+    video.addEventListener('click', () => {
+      if (!video.paused) {
+        video.pause();
+      } else {
+        wrap.classList.toggle('is-playing');
+      }
+    });
+
+    muteBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      video.muted = !video.muted;
+      muteBtn.style.opacity = video.muted ? '0.5' : '1';
+    });
+
+    let seeking = false;
+    video.addEventListener('timeupdate', () => {
+      if (!seeking && video.duration) {
+        seekBar.value = String(Math.round((video.currentTime / video.duration) * 1000));
+      }
+      timeEl.textContent = formatRemaining((video.duration || 0) - video.currentTime);
+    });
+    seekBar.addEventListener('pointerdown', () => { seeking = true; });
+    seekBar.addEventListener('input', () => {
+      if (video.duration) {
+        video.currentTime = (Number(seekBar.value) / 1000) * video.duration;
+      }
+    });
+    const endSeek = () => { seeking = false; };
+    seekBar.addEventListener('pointerup', endSeek);
+    seekBar.addEventListener('change', endSeek);
+
+    const toggleLandscapeFs = async () => {
+      const isFs = wrap.classList.contains('is-landscape-fs') || Boolean(document.fullscreenElement);
+      if (isFs) {
+        wrap.classList.remove('is-landscape-fs');
+        if (document.fullscreenElement && document.exitFullscreen) {
+          await document.exitFullscreen().catch(() => {});
+        }
+        return;
+      }
+      if (wrap.requestFullscreen) {
+        try {
+          await wrap.requestFullscreen();
+          if (screen.orientation && screen.orientation.lock) {
+            await screen.orientation.lock('landscape').catch(() => {});
+          }
+          return;
+        } catch (_) {}
+      }
+      wrap.classList.add('is-landscape-fs');
+    };
+    fsBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleLandscapeFs(); });
+
+    video.addEventListener('play', syncPlayState);
+    video.addEventListener('pause', syncPlayState);
+    video.addEventListener('ended', syncPlayState);
+    syncPlayState();
+
+    players.push({ wrap, video });
+  });
 })();
 </script>
 </body>
