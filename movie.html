@@ -8,219 +8,56 @@
   <link rel="icon" type="image/png" sizes="32x32" href="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798009275/9da061aa9402d04ae3362753e6a30.jpg">
   <link rel="stylesheet" href="style.css?v=5">
   <style>
-  /* 1. ハッシュタグ青文字化 */
-  html body .arashi-hashtags,
-  html body .movie-hashtags {
-    margin-top: 10px !important;
-  }
-  html body .arashi-hashtag,
-  html body .arashi-hashtags span,
-  html body .movie-hashtags span,
-  html body .movie-info .movie-hashtags span {
-    color: #1d9bf0 !important;
-    text-decoration: none !important;
-    font-weight: 600 !important;
-    font-size: 0.92rem !important;
-    margin-right: 8px !important;
-    display: inline-block !important;
-  }
+    /* 画像と同じバナー構成（タイトル上中央 ＋ 16:9動画 ＋ 青ハッシュタグ） */
+html body .movie-card {
+  display: flex !important;
+  flex-direction: column !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  margin-bottom: 44px !important;
+}
 
-  /* 2. 録画・コントロールセンター・別アプリ切替時の黒画面遮断 */
-  .arashi-blackout {
-    position: fixed !important;
-    inset: 0 !important;
-    width: 100vw !important;
-    height: 100dvh !important;
-    background: #000 !important;
-    z-index: 2147483647 !important;
-    display: none !important;
-  }
-  html body.is-blackout .arashi-blackout {
-    display: block !important;
-  }
-  html body.is-blackout video {
-    opacity: 0 !important;
-    visibility: hidden !important;
-  }
+/* タイトルを動画の上に移動して中央揃え */
+html body .movie-card .movie-info {
+  display: contents !important;
+}
+html body .movie-card .movie-info .category,
+html body .movie-card .movie-info p {
+  display: none !important;
+}
+html body .movie-card .movie-info h3 {
+  order: 1 !important;
+  text-align: center !important;
+  color: #111 !important;
+  font-size: 1.35rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.02em !important;
+  margin: 0 0 16px !important;
+}
 
-  /* 3. カスタムプレイヤー本体 */
-  html body div.arashi-player {
-    position: relative !important;
-    width: 100% !important;
-    height: auto !important;
-    aspect-ratio: 16 / 9 !important;
-    background: #000 !important;
-    overflow: hidden !important;
-    border-radius: 0 !important;
-    user-select: none !important;
-    -webkit-user-select: none !important;
-    -webkit-touch-callout: none !important;
-  }
+/* 16:9動画フレームを2番目に配置 */
+html body .movie-card .arashi-player,
+html body .movie-card .custom-video-player {
+  order: 2 !important;
+  width: 100% !important;
+  aspect-ratio: 16 / 9 !important;
+  border-radius: 0 !important;
+}
 
-  html body div.arashi-player video {
-    position: absolute !important;
-    top: 0 !important;
-    left: 0 !important;
-    width: 100% !important;
-    height: 100% !important;
-    max-width: none !important;
-    max-height: none !important;
-    display: block !important;
-    object-fit: contain !important;
-    pointer-events: auto !important;
-    z-index: 1 !important;
-  }
-
-  /* 中央の白い再生ボタン */
-  html body div.arashi-player button.arashi-center-btn {
-    position: absolute !important;
-    top: 50% !important;
-    left: 50% !important;
-    transform: translate(-50%, -50%) !important;
-    width: 68px !important;
-    height: 48px !important;
-    background: rgba(0,0,0,.65) !important;
-    border: none !important;
-    border-radius: 12px !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    cursor: pointer !important;
-    z-index: 20 !important;
-    padding: 0 !important;
-  }
-  html body div.arashi-player button.arashi-center-btn svg {
-    width: 32px !important;
-    height: 32px !important;
-    fill: #fff !important;
-    display: block !important;
-  }
-
-  /* 下部コントロールバー */
-  html body div.arashi-player div.arashi-controls-bar {
-    position: absolute !important;
-    bottom: 0 !important;
-    left: 0 !important;
-    right: 0 !important;
-    width: 100% !important;
-    height: 48px !important;
-    padding: 0 16px !important;
-    box-sizing: border-box !important;
-    background: rgba(45,45,45,.78) !important;
-    backdrop-filter: blur(4px) !important;
-    -webkit-backdrop-filter: blur(4px) !important;
-    display: flex !important;
-    align-items: center !important;
-    gap: 14px !important;
-    z-index: 30 !important;
-  }
-
-  /* 4. 再生すると同時に中央ボタンとバーを完全に消す */
-  html body div.arashi-player.is-playing button.arashi-center-btn,
-  html body div.arashi-player.is-playing div.arashi-controls-bar {
-    display: none !important;
-    opacity: 0 !important;
-    visibility: hidden !important;
-    pointer-events: none !important;
-  }
-
-  .arashi-ctrl-btn {
-    background: transparent !important;
-    border: none !important;
-    padding: 4px !important;
-    width: 32px !important;
-    height: 32px !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    cursor: pointer !important;
-    flex-shrink: 0 !important;
-  }
-  .arashi-ctrl-btn svg {
-    width: 22px !important;
-    height: 22px !important;
-    fill: #fff !important;
-  }
-
-  .arashi-seek-wrapper {
-    position: relative !important;
-    flex: 1 !important;
-    height: 28px !important;
-    display: flex !important;
-    align-items: center !important;
-    cursor: pointer !important;
-    touch-action: none !important;
-    margin: 0 4px !important;
-  }
-  .arashi-seek-bg {
-    width: 100% !important;
-    height: 4px !important;
-    background: rgba(255,255,255,.32) !important;
-    border-radius: 2px !important;
-    overflow: hidden !important;
-  }
-  .arashi-seek-progress {
-    width: 0%;
-    height: 100% !important;
-    background: #fff !important;
-  }
-  .arashi-seek-thumb {
-    position: absolute !important;
-    left: 0%;
-    top: 50% !important;
-    transform: translate(-50%, -50%) !important;
-    width: 15px !important;
-    height: 15px !important;
-    background: #fff !important;
-    border-radius: 50% !important;
-    box-shadow: 0 1px 3px rgba(0,0,0,.4) !important;
-    pointer-events: none !important;
-  }
-  .arashi-time-remaining {
-    color: #fff !important;
-    font-size: 14px !important;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-    font-variant-numeric: tabular-nums !important;
-    flex-shrink: 0 !important;
-    white-space: nowrap !important;
-  }
-
-  /* 5. 横画面・全画面表示 */
-  html body div.arashi-player.is-fullscreen {
-    position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    right: 0 !important;
-    bottom: 0 !important;
-    width: 100vw !important;
-    height: 100dvh !important;
-    max-width: 100vw !important;
-    max-height: 100dvh !important;
-    aspect-ratio: auto !important;
-    transform: none !important;
-    z-index: 2147483640 !important;
-    background: #000 !important;
-    border-radius: 0 !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-
-  html body.no-scroll {
-    overflow: hidden !important;
-    height: 100dvh !important;
-  }
-
-  /* 標準ビデオUIの完全非表示 */
-  .arashi-player video::-webkit-media-controls,
-  .arashi-player video::-webkit-media-controls-enclosure,
-  .arashi-player video::-webkit-media-controls-panel,
-  .arashi-player video::-webkit-media-controls-play-button,
-  .arashi-player video::-webkit-media-controls-start-playback-button {
-    display: none !important;
-    -webkit-appearance: none !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
-  }
+/* 青ハッシュタグを動画の下に配置 */
+html body .movie-card .movie-hashtags {
+  order: 3 !important;
+  text-align: center !important;
+  margin-top: 12px !important;
+}
+html body .movie-card .movie-hashtags span {
+  color: #1d9bf0 !important;
+  font-weight: 600 !important;
+  font-size: 0.92rem !important;
+  margin: 0 6px !important;
+  display: inline-block !important;
+}
 </style>
 </head>
 <body>
@@ -525,11 +362,12 @@
     <p>&copy; ARASHI LOVERS. All rights reserved.</p>
   </footer>
     <div class="arashi-blackout" aria-hidden="true"></div>
-  <script>
+      <script>
     (function () {
       const wraps = [], videos = [];
       let timer = null, active = null, last = null, holder = null, manual = false;
 
+      // 1. 録画・バックグラウンド時の黒画面遮断
       const blackoutOn = (ms = 0) => {
         document.body.classList.add('is-blackout');
         videos.forEach((v) => { if (!v.paused) v.pause(); });
@@ -549,6 +387,7 @@
         if (e.key === 'PrintScreen' || (e.metaKey && e.shiftKey)) blackoutOn(1500);
       });
 
+      // 2. 横画面（landscape）自動全画面表示
       const isLandscape = () => {
         if (typeof window.orientation === 'number') return Math.abs(window.orientation) === 90;
         if (screen.orientation && screen.orientation.type) return screen.orientation.type.startsWith('landscape');
@@ -595,11 +434,17 @@
         } else { manual = false; exitFS(true); }
       };
 
+      // 3. カスタムプレイヤー生成＆制御（画像デザインのバー配列）
       const fmt = (sec) => {
-        if (!Number.isFinite(sec) || sec < 0) return '0:00';
+        if (!Number.isFinite(sec) || sec < 0) return '-0:00';
         const s = Math.floor(sec);
-        return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+        return `-${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
       };
+
+      const icoPlay = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+      const icoPause = '<svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
+      const icoMute = '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>';
+      const icoFs = '<svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>';
 
       document.querySelectorAll('.custom-video-player, .arashi-player').forEach((w) => {
         const v = w.querySelector('video');
@@ -609,12 +454,11 @@
         v.removeAttribute('controls');
 
         const cBtn = document.createElement('button');
-        cBtn.type = 'button'; cBtn.className = 'arashi-center-btn';
-        cBtn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+        cBtn.type = 'button'; cBtn.className = 'arashi-center-btn'; cBtn.innerHTML = icoPlay;
 
         const bar = document.createElement('div');
         bar.className = 'arashi-controls-bar';
-        bar.innerHTML = '<button type="button" class="arashi-ctrl-btn" data-a="p"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button><div class="arashi-seek-wrapper"><div class="arashi-seek-bg"><div class="arashi-seek-progress"></div></div><div class="arashi-seek-thumb"></div></div><span class="arashi-time-remaining">0:00</span><button type="button" class="arashi-ctrl-btn" data-a="m"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button><button type="button" class="arashi-ctrl-btn" data-a="f"><svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg></button>';
+        bar.innerHTML = `<button type="button" class="arashi-ctrl-btn" data-a="p">${icoPlay}</button><button type="button" class="arashi-ctrl-btn" data-a="m">${icoMute}</button><div class="arashi-seek-wrapper"><div class="arashi-seek-bg"><div class="arashi-seek-progress"></div></div><div class="arashi-seek-thumb"></div></div><span class="arashi-time-remaining">-0:00</span><button type="button" class="arashi-ctrl-btn" data-a="f">${icoFs}</button>`;
         w.append(cBtn, bar);
 
         const pBtn = bar.querySelector('[data-a="p"]'), mBtn = bar.querySelector('[data-a="m"]'), fBtn = bar.querySelector('[data-a="f"]');
@@ -623,7 +467,7 @@
         const syncPlay = () => {
           const on = !v.paused && !v.ended;
           w.classList.toggle('is-playing', on);
-          pBtn.innerHTML = on ? '<svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+          pBtn.innerHTML = on ? icoPause : icoPlay;
         };
         const syncSeek = () => {
           const d = v.duration || 0, c = v.currentTime || 0, pct = d > 0 ? Math.min(100, Math.max(0, (c / d) * 100)) : 0;
