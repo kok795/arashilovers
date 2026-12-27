@@ -7,189 +7,49 @@
   <meta name="description" content="ARASHI LOVERS - 嵐のライブ映像・ミュージックビデオアーカイブ">
   <link rel="icon" type="image/png" sizes="32x32" href="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798009275/9da061aa9402d04ae3362753e6a30.jpg">
   <link rel="stylesheet" href="style.css?v=5">
- <style>
-    html body .movie-card {
-      display: flex !important;
-      flex-direction: column !important;
-      background: transparent !important;
-      box-shadow: none !important;
-      border: none !important;
-      margin-bottom: 44px !important;
-    }
-    html body .movie-card .movie-info {
-      display: contents !important;
-    }
-    html body .movie-card .movie-info .category,
-    html body .movie-card .movie-info p {
-      display: none !important;
-    }
-    html body .movie-card .movie-info h3 {
-      order: 1 !important;
-      text-align: center !important;
-      color: #111 !important;
-      font-size: 1.35rem !important;
-      font-weight: 500 !important;
-      letter-spacing: 0.02em !important;
-      margin: 0 0 16px !important;
-    }
-    html body .arashi-player {
-      order: 2 !important;
-      position: relative !important;
-      width: 100% !important;
-      aspect-ratio: 16 / 9 !important;
-      background: #000 !important;
-      overflow: hidden !important;
-      user-select: none !important;
-      -webkit-user-select: none !important;
-      -webkit-touch-callout: none !important;
-    }
-    html body .arashi-player video {
-      position: absolute !important;
-      inset: 0 !important;
-      width: 100% !important;
-      height: 100% !important;
-      object-fit: contain !important;
-      display: block !important;
-      z-index: 1 !important;
-    }
-    html body .arashi-player.is-fullscreen {
-      position: fixed !important;
-      inset: 0 !important;
-      width: 100vw !important;
-      height: 100dvh !important;
-      aspect-ratio: auto !important;
-      background: #000 !important;
-      z-index: 2147483640 !important;
-      margin: 0 !important;
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-    }
-    html body .arashi-player.is-fullscreen video {
-      position: relative !important;
-      width: min(100vw, calc(100dvh * 16 / 9)) !important;
-      height: min(100dvh, calc(100vw * 9 / 16)) !important;
-      aspect-ratio: 16 / 9 !important;
-      object-fit: contain !important;
-    }
-    .arashi-center-play {
-      position: absolute;
-      inset: 0;
-      margin: auto;
-      width: 76px;
-      height: 52px;
-      border: 0;
-      border-radius: 12px;
-      background: rgba(0, 0, 0, 0.72);
-      color: #fff;
-      font-size: 22px;
-      cursor: pointer;
-      z-index: 3;
-      display: grid;
-      place-items: center;
-    }
-    .arashi-player.is-playing .arashi-center-play {
-      display: none;
-    }
-    .arashi-controls {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 44px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 0 16px;
-      background: rgba(45, 45, 45, 0.72);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      color: #fff;
-      z-index: 4;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
-    }
-    .arashi-player.show-controls .arashi-controls {
-      opacity: 1;
-      pointer-events: auto;
-    }
-    .arashi-btn {
-      background: transparent;
-      border: 0;
-      color: #fff;
-      cursor: pointer;
-      padding: 4px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .arashi-btn svg {
-      width: 20px;
-      height: 20px;
-      fill: #fff;
-      display: block;
-    }
-    .arashi-seek {
-      -webkit-appearance: none;
-      appearance: none;
-      flex: 1;
-      height: 4px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.35);
-      outline: none;
-      cursor: pointer;
-    }
-    .arashi-seek::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: #fff;
-      cursor: pointer;
-    }
-    .arashi-seek::-moz-range-thumb {
-      width: 14px;
-      height: 14px;
-      border: 0;
-      border-radius: 50%;
-      background: #fff;
-      cursor: pointer;
-    }
-    .arashi-time {
-      font-size: 13px;
-      font-weight: 500;
-      letter-spacing: 0.03em;
-      color: #fff;
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
-      flex-shrink: 0;
-    }
-    html body .movie-card .movie-hashtags {
-      order: 3 !important;
-      text-align: center !important;
-      margin-top: 12px !important;
-    }
-    html body .movie-card .movie-hashtags span {
-      color: #1d9bf0 !important;
-      font-weight: 600 !important;
-      font-size: 0.92rem !important;
-      margin: 0 6px !important;
-      display: inline-block !important;
-    }
-    .arashi-blackout {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: #000;
-      z-index: 2147483647;
-    }
-    body.is-blackout .arashi-blackout {
-      display: block;
-    }
-  </style>
+  <style>
+  /* 1. バナー構成（タイトル上中央 ＋ 16:9動画 ＋ 説明文 ＋ 青ハッシュタグ） */
+  html body .movie-card { display: flex !important; flex-direction: column !important; background: transparent !important; box-shadow: none !important; border: none !important; margin-bottom: 48px !important; }
+  html body .movie-card .movie-info { display: contents !important; }
+  html body .movie-card .movie-info .category { display: none !important; }
+  html body .movie-card .movie-info h3 { display: block !important; order: 1 !important; text-align: center !important; color: #111 !important; font-size: 1.3rem !important; font-weight: 600 !important; line-height: 1.45 !important; margin: 0 0 14px !important; }
+  html body .movie-card .arashi-player, html body .movie-card .custom-video-player { order: 2 !important; }
+  html body .movie-card .movie-info p { display: block !important; order: 3 !important; text-align: center !important; color: #333 !important; font-size: 0.92rem !important; line-height: 1.6 !important; margin: 12px 0 6px !important; }
+  html body .movie-card .movie-hashtags, html body .arashi-hashtags { display: block !important; order: 4 !important; text-align: center !important; margin-top: 6px !important; }
+  html body .movie-card .movie-hashtags span, html body .arashi-hashtags span { color: #1d9bf0 !important; font-weight: 600 !important; font-size: 0.92rem !important; margin: 0 6px !important; display: inline-block !important; }
+
+  /* 2. プレイヤー本体（確実に16:9を維持） */
+  html body div.arashi-player { position: relative !important; width: 100% !important; height: 0 !important; padding-top: 56.25% !important; aspect-ratio: 16 / 9 !important; background: #000 !important; overflow: hidden !important; border-radius: 0 !important; user-select: none !important; -webkit-user-select: none !important; -webkit-touch-callout: none !important; display: block !important; }
+  html body div.arashi-player video { position: absolute !important; top: 0 !important; left: 0 !important; width: 100% !important; height: 100% !important; max-width: none !important; max-height: none !important; object-fit: contain !important; display: block !important; z-index: 1 !important; }
+
+  /* 中央再生ボタン＆下部コントロールバー */
+  html body div.arashi-player button.arashi-center-btn { position: absolute !important; top: 50% !important; left: 50% !important; transform: translate(-50%, -50%) !important; width: 68px !important; height: 48px !important; background: rgba(0,0,0,.6) !important; border: none !important; border-radius: 12px !important; display: flex !important; align-items: center !important; justify-content: center !important; cursor: pointer !important; z-index: 20 !important; padding: 0 !important; }
+  html body div.arashi-player button.arashi-center-btn svg { width: 30px !important; height: 30px !important; fill: #fff !important; }
+  html body div.arashi-player div.arashi-controls-bar { position: absolute !important; left: 0 !important; right: 0 !important; bottom: 0 !important; height: 50px !important; padding: 0 16px !important; box-sizing: border-box !important; background: rgba(55,55,55,.72) !important; backdrop-filter: blur(4px) !important; -webkit-backdrop-filter: blur(4px) !important; display: flex !important; align-items: center !important; gap: 14px !important; z-index: 30 !important; }
+
+  /* 再生と同時に中央ボタンとバーを即非表示 */
+  html body div.arashi-player.is-playing button.arashi-center-btn,
+  html body div.arashi-player.is-playing div.arashi-controls-bar { display: none !important; opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+
+  .arashi-ctrl-btn { background: transparent !important; border: none !important; padding: 4px !important; width: 32px !important; height: 32px !important; display: flex !important; align-items: center !important; justify-content: center !important; cursor: pointer !important; flex-shrink: 0 !important; }
+  .arashi-ctrl-btn svg { width: 22px !important; height: 22px !important; fill: #fff !important; }
+  .arashi-seek-wrapper { position: relative !important; flex: 1 !important; height: 28px !important; display: flex !important; align-items: center !important; cursor: pointer !important; touch-action: none !important; margin: 0 4px !important; }
+  .arashi-seek-bg { width: 100% !important; height: 5px !important; background: rgba(255,255,255,.35) !important; border-radius: 3px !important; overflow: hidden !important; }
+  .arashi-seek-progress { width: 0%; height: 100% !important; background: #fff !important; }
+  .arashi-seek-thumb { position: absolute !important; left: 0%; top: 50% !important; transform: translate(-50%, -50%) !important; width: 15px !important; height: 15px !important; background: #fff !important; border-radius: 50% !important; pointer-events: none !important; }
+  .arashi-time-remaining { color: #fff !important; font-size: 14px !important; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important; font-variant-numeric: tabular-nums !important; white-space: nowrap !important; flex-shrink: 0 !important; }
+
+  /* 3. 横画面・全画面表示（黒背景の中で16:9を維持） */
+  html body div.arashi-player.is-fullscreen { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100dvh !important; padding-top: 0 !important; max-width: 100vw !important; max-height: 100dvh !important; aspect-ratio: auto !important; background: #000 !important; z-index: 2147483640 !important; margin: 0 !important; display: flex !important; align-items: center !important; justify-content: center !important; }
+  html body div.arashi-player.is-fullscreen video { position: relative !important; width: min(100vw, calc(100dvh * 16 / 9)) !important; height: min(100dvh, calc(100vw * 9 / 16)) !important; aspect-ratio: 16 / 9 !important; object-fit: contain !important; }
+  html body.no-scroll { overflow: hidden !important; height: 100dvh !important; }
+
+  /* 4. 録画・バックグラウンド黒画面遮断 */
+  .arashi-blackout { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100dvh !important; background: #000 !important; z-index: 2147483647 !important; display: none !important; }
+  html body.is-blackout .arashi-blackout { display: block !important; }
+  html body.is-blackout video { opacity: 0 !important; visibility: hidden !important; }
+  .arashi-player video::-webkit-media-controls { display: none !important; }
+</style>
 </head>
 <body>
   <header class="header">
@@ -493,116 +353,166 @@
     <p>&copy; ARASHI LOVERS. All rights reserved.</p>
   </footer>
     <div class="arashi-blackout" aria-hidden="true"></div>
-    <script>
-(() => {
-  const ICONS = {
-    play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
-    pause: '<svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>',
-    mute: '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>',
-    muted: '<svg viewBox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>',
-    fs: '<svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>'
-  };
+  <script>
+    (function () {
+      const wraps = [], videos = [];
+      let timer = null, active = null, last = null, holder = null, manual = false;
 
-  const fmt = (s) => (!Number.isFinite(s) || s < 0) ? '0:00' : `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
-  let active = null;
-  const players = [];
+      const blackoutOn = (ms = 0) => {
+        document.body.classList.add('is-blackout');
+        videos.forEach((v) => { if (!v.paused) v.pause(); });
+        clearTimeout(timer);
+        if (ms > 0) timer = setTimeout(() => {
+          if (!document.hidden && document.hasFocus()) document.body.classList.remove('is-blackout');
+        }, ms);
+      };
+      const blackoutOff = () => { clearTimeout(timer); document.body.classList.remove('is-blackout'); };
 
-  const setBlackout = (on) => {
-    document.body.classList.toggle('is-blackout', on);
-    if (on && active) active.video.pause();
-  };
-  document.addEventListener('visibilitychange', () => setBlackout(document.hidden));
-  window.addEventListener('blur', () => setBlackout(true));
-  window.addEventListener('focus', () => setBlackout(false));
+      document.addEventListener('visibilitychange', () => document.hidden ? blackoutOn(0) : blackoutOff());
+      window.addEventListener('blur', () => blackoutOn(0));
+      window.addEventListener('pagehide', () => blackoutOn(0));
+      window.addEventListener('focus', blackoutOff);
+      window.addEventListener('pageshow', blackoutOff);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'PrintScreen' || (e.metaKey && e.shiftKey)) blackoutOn(1500);
+      });
 
-  document.querySelectorAll('.custom-video-player, .arashi-player').forEach((wrap) => {
-    const video = wrap.querySelector('video');
-    if (!video) return;
-    video.removeAttribute('controls');
+      const mqLandscape = window.matchMedia('(orientation: landscape)');
+      const isLandscape = () => {
+        if (typeof window.orientation === 'number') return Math.abs(window.orientation) === 90;
+        if (screen.orientation && screen.orientation.type) return screen.orientation.type.startsWith('landscape');
+        return mqLandscape.matches || window.innerWidth > window.innerHeight;
+      };
 
-    const ph = document.createElement('div');
-    ph.style.display = 'none';
-    wrap.parentNode.insertBefore(ph, wrap);
-    wrap.classList.remove('custom-video-player');
-    wrap.classList.add('arashi-player', 'show-controls');
+      const getVisible = () => {
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        let best = wraps[0] || null, max = -1;
+        wraps.forEach((w) => {
+          const r = w.getBoundingClientRect();
+          const s = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0));
+          if (s > max) { max = s; best = w; }
+        });
+        return best;
+      };
 
-    const centerBtn = Object.assign(document.createElement('button'), { type: 'button', className: 'arashi-center-play', innerHTML: '▶' });
-    const controls = Object.assign(document.createElement('div'), { className: 'arashi-controls' });
-    const playBtn = Object.assign(document.createElement('button'), { type: 'button', className: 'arashi-btn', innerHTML: ICONS.play });
-    const seek = Object.assign(document.createElement('input'), { type: 'range', className: 'arashi-seek', min: '0', max: '1000', value: '0' });
-    const time = Object.assign(document.createElement('span'), { className: 'arashi-time', textContent: '0:00' });
-    const muteBtn = Object.assign(document.createElement('button'), { type: 'button', className: 'arashi-btn', innerHTML: ICONS.mute });
-    const fsBtn = Object.assign(document.createElement('button'), { type: 'button', className: 'arashi-btn', innerHTML: ICONS.fs });
+      const enterFS = (w, isMan = false) => {
+        if (!w) return;
+        if (active === w && w.classList.contains('is-fullscreen')) { manual = isMan; return; }
+        if (active && active !== w) exitFS(true);
+        holder = document.createComment('arashi-holder');
+        w.parentNode.insertBefore(holder, w);
+        document.body.appendChild(w);
+        w.classList.add('is-fullscreen');
+        document.body.classList.add('no-scroll');
+        active = w; manual = isMan;
+      };
 
-    controls.append(playBtn, seek, time, muteBtn, fsBtn);
-    wrap.append(centerBtn, controls);
+      const exitFS = (force = false) => {
+        if (!active || (!force && manual && isLandscape())) return;
+        active.classList.remove('is-fullscreen');
+        document.body.classList.remove('no-scroll');
+        if (holder && holder.parentNode) { holder.parentNode.insertBefore(active, holder); holder.remove(); }
+        holder = null; active = null; manual = false;
+        if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      };
 
-    const toBody = () => {
-      if (wrap.parentElement !== document.body) document.body.appendChild(wrap);
-      wrap.classList.add('is-fullscreen');
-    };
-    const toCard = () => {
-      wrap.classList.remove('is-fullscreen');
-      if (ph.parentNode && wrap.parentElement === document.body) ph.parentNode.insertBefore(wrap, ph);
-    };
-    const entry = { wrap, video, toBody, toCard };
-    players.push(entry);
+      const syncFS = () => {
+        const playing = wraps.find((w) => { const v = w.querySelector('video'); return v && !v.paused && !v.ended; });
+        if (isLandscape()) {
+          const target = playing || active || last || getVisible();
+          if (target) enterFS(target, manual);
+        } else { manual = false; exitFS(true); }
+      };
 
-    const togglePlay = () => {
-      if (video.paused) {
-        players.forEach((p) => { if (p.video !== video) p.video.pause(); });
-        active = entry;
-        video.play().catch(() => {});
-      } else {
-        video.pause();
-      }
-    };
+      const fmt = (sec) => {
+        if (!Number.isFinite(sec) || sec < 0) return '-0:00';
+        const s = Math.floor(sec);
+        return `-${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+      };
 
-    centerBtn.addEventListener('click', (e) => { e.stopPropagation(); togglePlay(); });
-    playBtn.addEventListener('click', (e) => { e.stopPropagation(); togglePlay(); });
-    controls.addEventListener('click', (e) => e.stopPropagation());
-    wrap.addEventListener('click', () => { if (!video.paused) wrap.classList.toggle('show-controls'); });
+      const icoPlay = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+      const icoPause = '<svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
+      const icoMute = '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>';
+      const icoFs = '<svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>';
 
-    video.addEventListener('play', () => {
-      wrap.classList.add('is-playing');
-      wrap.classList.remove('show-controls');
-      playBtn.innerHTML = ICONS.pause;
-      syncOrientation();
-    });
-    video.addEventListener('pause', () => {
-      wrap.classList.remove('is-playing');
-      wrap.classList.add('show-controls');
-      playBtn.innerHTML = ICONS.play;
-    });
-    video.addEventListener('ended', toCard);
-    video.addEventListener('timeupdate', () => {
-      if (!video.duration) return;
-      seek.value = String(Math.round((video.currentTime / video.duration) * 1000));
-      time.textContent = fmt(Math.max(0, video.duration - video.currentTime));
-    });
+      document.querySelectorAll('video').forEach((v) => {
+        let w = v.closest('.arashi-player, .custom-video-player') || v.parentElement;
+        if (!w || w === document.body) {
+          w = document.createElement('div');
+          v.parentNode.insertBefore(w, v);
+          w.appendChild(v);
+        }
+        w.className = 'arashi-player';
+        v.removeAttribute('controls');
+        w.querySelectorAll('button, .arashi-controls-bar').forEach((el) => el.remove());
 
-    seek.addEventListener('input', () => {
-      if (video.duration) video.currentTime = (Number(seek.value) / 1000) * video.duration;
-    });
-    muteBtn.addEventListener('click', () => {
-      video.muted = !video.muted;
-      muteBtn.innerHTML = video.muted ? ICONS.muted : ICONS.mute;
-    });
-    fsBtn.addEventListener('click', () => {
-      if (wrap.classList.contains('is-fullscreen')) toCard();
-      else { active = entry; toBody(); }
-    });
-  });
+        const cBtn = document.createElement('button');
+        cBtn.type = 'button'; cBtn.className = 'arashi-center-btn'; cBtn.innerHTML = icoPlay;
 
-  const isLandscape = () => window.matchMedia('(orientation: landscape)').matches;
-  const syncOrientation = () => {
-    if (!active) return;
-    if (isLandscape() && !active.video.paused) active.toBody();
-    else if (!isLandscape()) active.toCard();
-  };
-  window.addEventListener('resize', syncOrientation);
-  window.addEventListener('orientationchange', syncOrientation);
-})();
-</script>
+        const bar = document.createElement('div');
+        bar.className = 'arashi-controls-bar';
+        bar.innerHTML = `<button type="button" class="arashi-ctrl-btn" data-a="p">${icoPlay}</button><button type="button" class="arashi-ctrl-btn" data-a="m">${icoMute}</button><div class="arashi-seek-wrapper"><div class="arashi-seek-bg"><div class="arashi-seek-progress"></div></div><div class="arashi-seek-thumb"></div></div><span class="arashi-time-remaining">-0:00</span><button type="button" class="arashi-ctrl-btn" data-a="f">${icoFs}</button>`;
+        w.append(cBtn, bar);
+
+        const pBtn = bar.querySelector('[data-a="p"]'), mBtn = bar.querySelector('[data-a="m"]'), fBtn = bar.querySelector('[data-a="f"]');
+        const sWrap = bar.querySelector('.arashi-seek-wrapper'), prog = bar.querySelector('.arashi-seek-progress'), thumb = bar.querySelector('.arashi-seek-thumb'), time = bar.querySelector('.arashi-time-remaining');
+
+        const syncPlay = () => {
+          const on = !v.paused && !v.ended;
+          w.classList.toggle('is-playing', on);
+          pBtn.innerHTML = on ? icoPause : icoPlay;
+        };
+        const syncSeek = () => {
+          const d = v.duration || 0, c = v.currentTime || 0, pct = d > 0 ? Math.min(100, Math.max(0, (c / d) * 100)) : 0;
+          prog.style.width = `${pct}%`; thumb.style.left = `${pct}%`; time.textContent = fmt(Math.max(0, d - c));
+        };
+        const toggle = () => {
+          last = w;
+          if (v.paused) {
+            videos.forEach((ov) => { if (ov !== v && !ov.paused) ov.pause(); });
+            w.classList.add('is-playing');
+            v.play().catch(() => w.classList.remove('is-playing'));
+            if (isLandscape()) enterFS(w, false);
+          } else { v.pause(); w.classList.remove('is-playing'); }
+        };
+
+        cBtn.addEventListener('click', (e) => { e.stopPropagation(); toggle(); });
+        pBtn.addEventListener('click', (e) => { e.stopPropagation(); toggle(); });
+        v.addEventListener('click', () => { last = w; if (!v.paused) { v.pause(); w.classList.remove('is-playing'); } else toggle(); });
+        mBtn.addEventListener('click', (e) => { e.stopPropagation(); v.muted = !v.muted; mBtn.style.opacity = v.muted ? '0.5' : '1'; });
+
+        const seek = (x) => {
+          const r = sWrap.getBoundingClientRect();
+          if (!r.width || !Number.isFinite(v.duration)) return;
+          v.currentTime = Math.min(1, Math.max(0, (x - r.left) / r.width)) * v.duration; syncSeek();
+        };
+        let drag = false;
+        sWrap.addEventListener('pointerdown', (e) => { e.stopPropagation(); drag = true; sWrap.setPointerCapture(e.pointerId); seek(e.clientX); });
+        sWrap.addEventListener('pointermove', (e) => { if (drag) seek(e.clientX); });
+        sWrap.addEventListener('pointerup', () => { drag = false; });
+
+        fBtn.addEventListener('click', async (e) => {
+          e.stopPropagation(); last = w;
+          if (w.classList.contains('is-fullscreen')) exitFS(true);
+          else {
+            enterFS(w, true);
+            try { if (w.requestFullscreen) { await w.requestFullscreen(); if (screen.orientation?.lock) await screen.orientation.lock('landscape').catch(() => {}); } } catch (_) {}
+          }
+        });
+
+        ['play', 'playing', 'pause', 'ended'].forEach((ev) => v.addEventListener(ev, syncPlay));
+        v.addEventListener('loadedmetadata', syncSeek);
+        v.addEventListener('timeupdate', syncSeek);
+        wraps.push(w); videos.push(v);
+      });
+
+      mqLandscape.addEventListener?.('change', syncFS);
+      window.addEventListener('resize', syncFS);
+      window.addEventListener('orientationchange', () => { syncFS(); setTimeout(syncFS, 250); });
+      screen.orientation?.addEventListener?.('change', syncFS);
+      document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && !isLandscape()) exitFS(true); });
+      syncFS();
+    })();
+  </script>
 </body>
 </html>
