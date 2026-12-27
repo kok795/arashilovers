@@ -408,11 +408,15 @@
       document.addEventListener('keydown', (e) => {
         if (e.key === 'PrintScreen' || (e.metaKey && e.shiftKey)) blackoutOn(1500);
       });
+            let holder = null;
 
       const enterFS = (w) => {
         if (!w || active === w) return;
         lockSync = true;
         if (active && active !== w) exitFS();
+        holder = document.createComment('arashi-holder');
+        w.parentNode.insertBefore(holder, w);
+        document.body.appendChild(w);
         w.classList.add('is-fullscreen');
         document.body.classList.add('no-scroll');
         active = w;
@@ -424,11 +428,15 @@
         lockSync = true;
         active.classList.remove('is-fullscreen');
         document.body.classList.remove('no-scroll');
+        if (holder && holder.parentNode) {
+          holder.parentNode.insertBefore(active, holder);
+          holder.remove();
+        }
+        holder = null;
         active = null;
         if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
         setTimeout(() => { lockSync = false; }, 400);
       };
-
       const fmt = (sec) => {
         if (!Number.isFinite(sec) || sec < 0) return '-0:00';
         const s = Math.floor(sec);
