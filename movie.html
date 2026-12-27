@@ -32,7 +32,7 @@
       letter-spacing: 0.02em !important;
       margin: 0 0 16px !important;
     }
-    html body div.arashi-player {
+    html body .arashi-player {
       order: 2 !important;
       position: relative !important;
       width: 100% !important;
@@ -43,7 +43,7 @@
       -webkit-user-select: none !important;
       -webkit-touch-callout: none !important;
     }
-    html body div.arashi-player video {
+    html body .arashi-player video {
       position: absolute !important;
       inset: 0 !important;
       width: 100% !important;
@@ -52,7 +52,7 @@
       display: block !important;
       z-index: 1 !important;
     }
-    html body div.arashi-player.is-fullscreen {
+    html body .arashi-player.is-fullscreen {
       position: fixed !important;
       inset: 0 !important;
       width: 100vw !important;
@@ -65,7 +65,7 @@
       align-items: center !important;
       justify-content: center !important;
     }
-    html body div.arashi-player.is-fullscreen video {
+    html body .arashi-player.is-fullscreen video {
       position: relative !important;
       width: min(100vw, calc(100dvh * 16 / 9)) !important;
       height: min(100dvh, calc(100vw * 9 / 16)) !important;
@@ -88,71 +88,9 @@
       display: grid;
       place-items: center;
     }
-    .arashi-controls {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      background: rgba(0, 0, 0, 0.72);
-      color: #fff;
-      z-index: 4;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
-    }
-    .arashi-player.show-controls .arashi-controls {
-      opacity: 1;
-      pointer-events: auto;
-    }
     .arashi-player.is-playing .arashi-center-play {
       display: none;
     }
-    .arashi-btn {
-      background: transparent;
-      border: 0;
-      color: #fff;
-      font-size: 15px;
-      cursor: pointer;
-      padding: 2px 4px;
-      line-height: 1;
-    }
-    .arashi-seek {
-      flex: 1;
-      cursor: pointer;
-      accent-color: #1d9bf0;
-    }
-    .arashi-time {
-      font-size: 12px;
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
-    }
-    html body .movie-card .movie-hashtags {
-      order: 3 !important;
-      text-align: center !important;
-      margin-top: 12px !important;
-    }
-    html body .movie-card .movie-hashtags span {
-      color: #1d9bf0 !important;
-      font-weight: 600 !important;
-      font-size: 0.92rem !important;
-      margin: 0 6px !important;
-      display: inline-block !important;
-    }
-    .arashi-blackout {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: #000;
-      z-index: 2147483647;
-    }
-    body.is-blackout .arashi-blackout {
-      display: block;
-    }
-       /* 半透明の横長コントロールバー */
     .arashi-controls {
       position: absolute;
       left: 0;
@@ -193,7 +131,6 @@
       fill: #fff;
       display: block;
     }
-    /* 白い丸つまみ＆進行バー */
     .arashi-seek {
       -webkit-appearance: none;
       appearance: none;
@@ -230,7 +167,29 @@
       font-variant-numeric: tabular-nums;
       flex-shrink: 0;
     }
-</style>
+    html body .movie-card .movie-hashtags {
+      order: 3 !important;
+      text-align: center !important;
+      margin-top: 12px !important;
+    }
+    html body .movie-card .movie-hashtags span {
+      color: #1d9bf0 !important;
+      font-weight: 600 !important;
+      font-size: 0.92rem !important;
+      margin: 0 6px !important;
+      display: inline-block !important;
+    }
+    .arashi-blackout {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #000;
+      z-index: 2147483647;
+    }
+    body.is-blackout .arashi-blackout {
+      display: block;
+    }
+  </style>
 </head>
 <body>
   <header class="header">
@@ -535,128 +494,115 @@
   </footer>
     <div class="arashi-blackout" aria-hidden="true"></div>
     <script>
-            const ICONS = {
-        play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
-        pause: '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>',
-        volOn: '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>',
-        volOff: '<svg viewBox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>',
-        fsEnter: '<svg viewBox="0 0 24 24"><path d="M5 5h5v2H7v3H5V5zm9 0h5v5h-2V7h-3V5zM7 14v3h3v2H5v-5h2zm10 3v-3h2v5h-5v-2h3z"/></svg>',
-        fsExit: '<svg viewBox="0 0 24 24"><path d="M8 8H5V6h5v5H8V8zm8 0v3h-2V6h5v2h-3zm-8 8v-3h2v5H5v-2h3zm8-3h2v5h-5v-2h3v-3z"/></svg>'
-      };
+(() => {
+  const ICONS = {
+    play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
+    pause: '<svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>',
+    mute: '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>',
+    muted: '<svg viewBox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>',
+    fs: '<svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>'
+  };
 
-      document.querySelectorAll('.arashi-player').forEach((wrap) => {
-        const video = wrap.querySelector('video');
-        if (!video) return;
-        video.controls = false;
-        wraps.push(wrap);
-        videos.push(video);
+  const fmt = (s) => (!Number.isFinite(s) || s < 0) ? '0:00' : `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  let active = null;
+  const players = [];
 
-        const centerBtn = document.createElement('button');
-        centerBtn.type = 'button';
-        centerBtn.className = 'arashi-center-play';
-        centerBtn.innerHTML = ICONS.play;
-        wrap.appendChild(centerBtn);
+  const setBlackout = (on) => {
+    document.body.classList.toggle('is-blackout', on);
+    if (on && active) active.video.pause();
+  };
+  document.addEventListener('visibilitychange', () => setBlackout(document.hidden));
+  window.addEventListener('blur', () => setBlackout(true));
+  window.addEventListener('focus', () => setBlackout(false));
 
-        const bar = document.createElement('div');
-        bar.className = 'arashi-controls';
-        bar.innerHTML =
-          '<button type="button" class="arashi-btn play-btn" aria-label="再生/一時停止">' + ICONS.play + '</button>' +
-          '<button type="button" class="arashi-btn mute-btn" aria-label="ミュート">' + ICONS.volOn + '</button>' +
-          '<input type="range" class="arashi-seek" min="0" max="1000" value="0" aria-label="シークバー">' +
-          '<span class="arashi-time">-00:00</span>' +
-          '<button type="button" class="arashi-btn fs-btn" aria-label="全画面">' + ICONS.fsEnter + '</button>';
-        wrap.appendChild(bar);
+  document.querySelectorAll('.custom-video-player, .arashi-player').forEach((wrap) => {
+    const video = wrap.querySelector('video');
+    if (!video) return;
+    video.removeAttribute('controls');
 
-        const playBtn = bar.querySelector('.play-btn');
-        const muteBtn = bar.querySelector('.mute-btn');
-        const seek = bar.querySelector('.arashi-seek');
-        const timeEl = bar.querySelector('.arashi-time');
-        const fsBtn = bar.querySelector('.fs-btn');
+    const ph = document.createElement('div');
+    ph.style.display = 'none';
+    wrap.parentNode.insertBefore(ph, wrap);
+    wrap.classList.remove('custom-video-player');
+    wrap.classList.add('arashi-player', 'show-controls');
 
-        const updateSeekBg = (val) => {
-          const pct = (Number(val) / 1000) * 100;
-          seek.style.background = `linear-gradient(to right, #fff ${pct}%, rgba(255,255,255,0.35) ${pct}%)`;
-        };
-        updateSeekBg(0);
+    const centerBtn = Object.assign(document.createElement('button'), { type: 'button', className: 'arashi-center-play', innerHTML: '▶' });
+    const controls = Object.assign(document.createElement('div'), { className: 'arashi-controls' });
+    const playBtn = Object.assign(document.createElement('button'), { type: 'button', className: 'arashi-btn', innerHTML: ICONS.play });
+    const seek = Object.assign(document.createElement('input'), { type: 'range', className: 'arashi-seek', min: '0', max: '1000', value: '0' });
+    const time = Object.assign(document.createElement('span'), { className: 'arashi-time', textContent: '0:00' });
+    const muteBtn = Object.assign(document.createElement('button'), { type: 'button', className: 'arashi-btn', innerHTML: ICONS.mute });
+    const fsBtn = Object.assign(document.createElement('button'), { type: 'button', className: 'arashi-btn', innerHTML: ICONS.fs });
 
-        const showBar = () => wrap.classList.add('show-controls');
-        const hideBar = () => wrap.classList.remove('show-controls');
+    controls.append(playBtn, seek, time, muteBtn, fsBtn);
+    wrap.append(centerBtn, controls);
 
-        const togglePlay = () => {
-          videos.forEach((v) => {
-            if (v !== video && !v.paused) v.pause();
-          });
-          last = wrap;
-          if (video.paused) {
-            video.play().catch(() => {});
-          } else {
-            video.pause();
-          }
-        };
+    const toBody = () => {
+      if (wrap.parentElement !== document.body) document.body.appendChild(wrap);
+      wrap.classList.add('is-fullscreen');
+    };
+    const toCard = () => {
+      wrap.classList.remove('is-fullscreen');
+      if (ph.parentNode && wrap.parentElement === document.body) ph.parentNode.insertBefore(wrap, ph);
+    };
+    const entry = { wrap, video, toBody, toCard };
+    players.push(entry);
 
-        centerBtn.addEventListener('click', togglePlay);
-        playBtn.addEventListener('click', togglePlay);
-        video.addEventListener('click', () => {
-          if (video.paused) {
-            togglePlay();
-          } else {
-            wrap.classList.toggle('show-controls');
-          }
-        });
+    const togglePlay = () => {
+      if (video.paused) {
+        players.forEach((p) => { if (p.video !== video) p.video.pause(); });
+        active = entry;
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    };
 
-        muteBtn.addEventListener('click', () => {
-          video.muted = !video.muted;
-          muteBtn.innerHTML = video.muted ? ICONS.volOff : ICONS.volOn;
-        });
+    centerBtn.addEventListener('click', (e) => { e.stopPropagation(); togglePlay(); });
+    playBtn.addEventListener('click', (e) => { e.stopPropagation(); togglePlay(); });
+    controls.addEventListener('click', (e) => e.stopPropagation());
+    wrap.addEventListener('click', () => { if (!video.paused) wrap.classList.toggle('show-controls'); });
 
-        seek.addEventListener('input', () => {
-          updateSeekBg(seek.value);
-          if (!Number.isFinite(video.duration)) return;
-          video.currentTime = (Number(seek.value) / 1000) * video.duration;
-        });
+    video.addEventListener('play', () => {
+      wrap.classList.add('is-playing');
+      wrap.classList.remove('show-controls');
+      playBtn.innerHTML = ICONS.pause;
+      syncOrientation();
+    });
+    video.addEventListener('pause', () => {
+      wrap.classList.remove('is-playing');
+      wrap.classList.add('show-controls');
+      playBtn.innerHTML = ICONS.play;
+    });
+    video.addEventListener('ended', toCard);
+    video.addEventListener('timeupdate', () => {
+      if (!video.duration) return;
+      seek.value = String(Math.round((video.currentTime / video.duration) * 1000));
+      time.textContent = fmt(Math.max(0, video.duration - video.currentTime));
+    });
 
-        fsBtn.addEventListener('click', () => {
-          manual = !wrap.classList.contains('is-fullscreen');
-          if (manual) {
-            enterFs(wrap);
-            fsBtn.innerHTML = ICONS.fsExit;
-          } else {
-            exitFs(wrap);
-            fsBtn.innerHTML = ICONS.fsEnter;
-          }
-        });
+    seek.addEventListener('input', () => {
+      if (video.duration) video.currentTime = (Number(seek.value) / 1000) * video.duration;
+    });
+    muteBtn.addEventListener('click', () => {
+      video.muted = !video.muted;
+      muteBtn.innerHTML = video.muted ? ICONS.muted : ICONS.mute;
+    });
+    fsBtn.addEventListener('click', () => {
+      if (wrap.classList.contains('is-fullscreen')) toCard();
+      else { active = entry; toBody(); }
+    });
+  });
 
-        video.addEventListener('play', () => {
-          wrap.classList.add('is-playing');
-          playBtn.innerHTML = ICONS.pause;
-          hideBar();
-          last = wrap;
-          if (isLandscape()) {
-            enterFs(wrap);
-            fsBtn.innerHTML = ICONS.fsExit;
-          }
-        });
-
-        video.addEventListener('pause', () => {
-          wrap.classList.remove('is-playing');
-          playBtn.innerHTML = ICONS.play;
-          showBar();
-        });
-
-        video.addEventListener('loadedmetadata', () => {
-          if (Number.isFinite(video.duration)) {
-            timeEl.textContent = '-' + fmt(video.duration);
-          }
-        });
-
-        video.addEventListener('timeupdate', () => {
-          if (!Number.isFinite(video.duration) || video.duration <= 0) return;
-          const val = Math.round((video.currentTime / video.duration) * 1000);
-          seek.value = String(val);
-          updateSeekBg(val);
-          timeEl.textContent = '-' + fmt(video.duration - video.currentTime);
-        });
-      });
-    </script>
+  const isLandscape = () => window.matchMedia('(orientation: landscape)').matches;
+  const syncOrientation = () => {
+    if (!active) return;
+    if (isLandscape() && !active.video.paused) active.toBody();
+    else if (!isLandscape()) active.toCard();
+  };
+  window.addEventListener('resize', syncOrientation);
+  window.addEventListener('orientationchange', syncOrientation);
+})();
+</script>
 </body>
 </html>
