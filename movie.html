@@ -589,6 +589,16 @@
   const players = document.querySelectorAll('.custom-video-player');
   let activePlayer = null;
 
+  const ICONS = {
+    centerPlay: '<svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>',
+    play: '<svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>',
+    pause: '<svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>',
+    volOn: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#fff"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
+    volOff: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#fff"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>',
+    fsEnter: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="square"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
+    fsExit: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="square"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>'
+  };
+
   const formatRemaining = (sec) => {
     if (!Number.isFinite(sec) || sec < 0) return '-00:00';
     const s = Math.floor(sec);
@@ -614,17 +624,19 @@
     if (!document.hidden) setBlackout(false);
   });
 
-  const exitLandscapeFs = (player) => {
+  const exitLandscapeFs = (player, fsBtn) => {
     player.classList.remove('is-landscape-fs');
     document.body.classList.remove('fs-locked');
+    if (fsBtn) fsBtn.innerHTML = ICONS.fsEnter;
     if (screen.orientation && screen.orientation.unlock) {
       try { screen.orientation.unlock(); } catch (_) {}
     }
   };
 
-  const enterLandscapeFs = async (player) => {
+  const enterLandscapeFs = async (player, fsBtn) => {
     player.classList.add('is-landscape-fs');
     document.body.classList.add('fs-locked');
+    if (fsBtn) fsBtn.innerHTML = ICONS.fsExit;
     if (screen.orientation && screen.orientation.lock) {
       try { await screen.orientation.lock('landscape'); } catch (_) {}
     }
@@ -644,30 +656,53 @@
     centerBtn.type = 'button';
     centerBtn.className = 'center-play-btn';
     centerBtn.setAttribute('aria-label', '再生');
-    centerBtn.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>';
+    centerBtn.innerHTML = ICONS.centerPlay;
     player.appendChild(centerBtn);
 
     const bar = document.createElement('div');
     bar.className = 'control-bar';
     bar.innerHTML = `
-      <button type="button" class="ctrl-btn play-btn" aria-label="再生/一時停止">▶</button>
+      <button type="button" class="ctrl-btn play-btn" aria-label="再生/一時停止">${ICONS.play}</button>
+      <button type="button" class="ctrl-btn mute-btn" aria-label="ミュート">${ICONS.volOn}</button>
       <div class="seek-wrap"><input type="range" class="seek-bar" min="0" max="1000" value="0" step="1" aria-label="シーク"></div>
       <span class="time-remaining">-00:00</span>
-      <button type="button" class="ctrl-btn mute-btn" aria-label="ミュート">🔊</button>
-      <button type="button" class="ctrl-btn fs-btn" aria-label="全画面">⛶</button>
+      <button type="button" class="ctrl-btn fs-btn" aria-label="全画面">${ICONS.fsEnter}</button>
     `;
     player.appendChild(bar);
 
     const playBtn = bar.querySelector('.play-btn');
+    const muteBtn = bar.querySelector('.mute-btn');
     const seekBar = bar.querySelector('.seek-bar');
     const timeEl = bar.querySelector('.time-remaining');
-    const muteBtn = bar.querySelector('.mute-btn');
     const fsBtn = bar.querySelector('.fs-btn');
+
+    let hideTimer = null;
+    const clearHideTimer = () => {
+      if (hideTimer) {
+        clearTimeout(hideTimer);
+        hideTimer = null;
+      }
+    };
+
+    const showControlsTemporarily = () => {
+      player.classList.remove('is-playing');
+      clearHideTimer();
+      if (!video.paused && !video.ended) {
+        hideTimer = setTimeout(() => {
+          player.classList.add('is-playing');
+        }, 2500);
+      }
+    };
 
     const syncPlayState = () => {
       const playing = !video.paused && !video.ended;
-      player.classList.toggle('is-playing', playing);
-      playBtn.textContent = playing ? '❚❚' : '▶';
+      playBtn.innerHTML = playing ? ICONS.pause : ICONS.play;
+      if (playing) {
+        showControlsTemporarily();
+      } else {
+        clearHideTimer();
+        player.classList.remove('is-playing');
+      }
     };
 
     const togglePlay = async () => {
@@ -676,15 +711,12 @@
           if (other !== player) {
             const ov = other.querySelector('video');
             if (ov && !ov.paused) ov.pause();
-            exitLandscapeFs(other);
+            exitLandscapeFs(other, other.querySelector('.fs-btn'));
           }
         });
         activePlayer = player;
         try {
           await video.play();
-          if (window.matchMedia('(max-width: 900px)').matches) {
-            await enterLandscapeFs(player);
-          }
         } catch (_) {}
       } else {
         video.pause();
@@ -692,18 +724,31 @@
       syncPlayState();
     };
 
-    centerBtn.addEventListener('click', (e) => { e.stopPropagation(); togglePlay(); });
-    playBtn.addEventListener('click', (e) => { e.stopPropagation(); togglePlay(); });
+    centerBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      togglePlay();
+    });
+    playBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      togglePlay();
+    });
+
     player.addEventListener('click', () => {
-      if (!video.paused) video.pause();
-      syncPlayState();
+      if (video.paused) {
+        togglePlay();
+      } else if (player.classList.contains('is-playing')) {
+        showControlsTemporarily();
+      } else {
+        video.pause();
+        syncPlayState();
+      }
     });
 
     video.addEventListener('play', syncPlayState);
     video.addEventListener('pause', syncPlayState);
     video.addEventListener('ended', () => {
       syncPlayState();
-      exitLandscapeFs(player);
+      exitLandscapeFs(player, fsBtn);
     });
 
     video.addEventListener('timeupdate', () => {
@@ -719,21 +764,24 @@
     seekBar.addEventListener('input', () => {
       if (!video.duration) return;
       video.currentTime = (Number(seekBar.value) / 1000) * video.duration;
+      showControlsTemporarily();
     });
 
     muteBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       video.muted = !video.muted;
-      muteBtn.textContent = video.muted ? '🔇' : '🔊';
+      muteBtn.innerHTML = video.muted ? ICONS.volOff : ICONS.volOn;
+      showControlsTemporarily();
     });
 
     fsBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       if (player.classList.contains('is-landscape-fs')) {
-        exitLandscapeFs(player);
+        exitLandscapeFs(player, fsBtn);
       } else {
-        enterLandscapeFs(player);
+        enterLandscapeFs(player, fsBtn);
       }
+      showControlsTemporarily();
     });
   });
 })();
