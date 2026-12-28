@@ -9,187 +9,190 @@
 <meta name="mobile-web-app-capable" content="yes">
   <link rel="icon" type="image/png" sizes="32x32" href="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798009275/9da061aa9402d04ae3362753e6a30.jpg">
   <link rel="stylesheet" href="style.css?">
- <style>
-    .arashi-player {
-      position: relative !important;
-      width: 100% !important;
-      aspect-ratio: 16 / 9 !important;
-      background: #000 !important;
-      overflow: hidden !important;
-      user-select: none !important;
-      -webkit-user-select: none !important;
-    }
-    .arashi-player video {
-      width: 100% !important;
-      height: 100% !important;
-      object-fit: contain !important;
-      display: block !important;
-      background: #000 !important;
-      -webkit-touch-callout: none;
-      -webkit-user-select: none;
-      user-select: none;
-      pointer-events: none;
-    }
-    .arashi-player .center-play-btn {
-      position: absolute !important;
-      top: 50% !important;
-      left: 50% !important;
-      transform: translate(-50%, -50%) !important;
-      width: 68px !important;
-      height: 48px !important;
-      background: rgba(30, 30, 30, 0.72) !important;
-      border: none !important;
-      border-radius: 12px !important;
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      cursor: pointer !important;
-      z-index: 15 !important;
-      transition: opacity 0.25s ease !important;
-    }
-    .arashi-player .control-bar {
-      position: absolute !important;
-      left: 0 !important;
-      right: 0 !important;
-      bottom: 0 !important;
-      height: 44px !important;
-      padding: 0 14px !important;
-      background: rgba(38, 38, 38, 0.78) !important;
-      display: flex !important;
-      align-items: center !important;
-      gap: 14px !important;
-      z-index: 15 !important;
-      box-sizing: border-box !important;
-      transition: opacity 0.25s ease !important;
-    }
-    .arashi-player.is-playing .center-play-btn,
-    .arashi-player.is-playing .control-bar,
-    .arashi-player.is-playing .video-banner {
-      opacity: 0 !important;
-      pointer-events: none !important;
-    }
-    .arashi-player .ctrl-btn {
-      background: transparent !important;
-      border: none !important;
-      padding: 4px !important;
-      margin: 0 !important;
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      cursor: pointer !important;
-      flex-shrink: 0 !important;
-      color: #fff;
-      font-size: 14px;
-    }
-    .arashi-player .seek-wrap {
-      flex: 1 !important;
-      display: flex !important;
-      align-items: center !important;
-    }
-    .arashi-player .seek-bar {
-      -webkit-appearance: none !important;
-      appearance: none !important;
-      width: 100% !important;
-      height: 4px !important;
-      background: rgba(255, 255, 255, 0.35) !important;
-      border-radius: 2px !important;
-      outline: none !important;
-      margin: 0 !important;
-      padding: 0 !important;
-      cursor: pointer !important;
-    }
-    .arashi-player .seek-bar::-webkit-slider-thumb {
-      -webkit-appearance: none !important;
-      appearance: none !important;
-      width: 14px !important;
-      height: 14px !important;
-      border-radius: 50% !important;
-      background: #ffffff !important;
-      border: none !important;
-      cursor: pointer !important;
-    }
-    .arashi-player .seek-bar::-moz-range-thumb {
-      width: 14px !important;
-      height: 14px !important;
-      border-radius: 50% !important;
-      background: #ffffff !important;
-      border: none !important;
-      cursor: pointer !important;
-    }
-    .arashi-player .time-remaining {
-      color: #ffffff !important;
-      font-size: 13px !important;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-      font-variant-numeric: tabular-nums !important;
-      white-space: nowrap !important;
-      flex-shrink: 0 !important;
-    }
-    .arashi-player .blackout-shield {
-      position: absolute !important;
-      inset: 0 !important;
-      background: #000 !important;
-      z-index: 30 !important;
-      display: none !important;
-    }
-    .arashi-player.is-blackout .blackout-shield {
-      display: block !important;
-    }
+<style>
+  .arashi-player, .tgu-player {
+    position: relative !important;
+    width: 100% !important;
+    aspect-ratio: 16 / 9 !important;
+    background: #000 !important;
+    overflow: hidden !important;
+    user-select: none !important;
+    -webkit-user-select: none !important;
+  }
+  .arashi-player video, .tgu-player video {
+    width: 100% !important;
+    height: 100% !important;
+    aspect-ratio: 16 / 9 !important;
+    object-fit: contain !important;
+    display: block !important;
+    background: #000 !important;
+    -webkit-touch-callout: none !important;
+    -webkit-user-select: none !important;
+    user-select: none !important;
+    pointer-events: none !important;
+  }
+  .center-play-btn {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: 68px !important;
+    height: 48px !important;
+    background: rgba(30, 30, 30, 0.72) !important;
+    border: none !important;
+    border-radius: 12px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    z-index: 15 !important;
+    transition: opacity 0.25s ease !important;
+  }
+  .control-bar {
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    height: 44px !important;
+    padding: 0 14px !important;
+    background: rgba(38, 38, 38, 0.78) !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    z-index: 15 !important;
+    box-sizing: border-box !important;
+    transition: opacity 0.25s ease !important;
+  }
+  .is-playing .center-play-btn,
+  .is-playing .control-bar {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+  .ctrl-btn {
+    background: transparent !important;
+    border: none !important;
+    padding: 4px !important;
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    flex-shrink: 0 !important;
+    color: #fff !important;
+    font-size: 14px !important;
+  }
+  .seek-wrap { flex: 1 !important; display: flex !important; align-items: center !important; }
+  .seek-bar {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    width: 100% !important;
+    height: 4px !important;
+    background: rgba(255, 255, 255, 0.35) !important;
+    border-radius: 2px !important;
+    outline: none !important;
+    margin: 0 !important;
+    cursor: pointer !important;
+  }
+  .seek-bar::-webkit-slider-thumb {
+    -webkit-appearance: none !important;
+    width: 14px !important;
+    height: 14px !important;
+    border-radius: 50% !important;
+    background: #fff !important;
+    cursor: pointer !important;
+  }
+  .seek-bar::-moz-range-thumb {
+    width: 14px !important;
+    height: 14px !important;
+    border-radius: 50% !important;
+    background: #fff !important;
+    border: none !important;
+    cursor: pointer !important;
+  }
+  .time-remaining {
+    color: #fff !important;
+    font-size: 13px !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-variant-numeric: tabular-nums !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+  .blackout-shield {
+    position: absolute !important;
+    inset: 0 !important;
+    background: #000 !important;
+    z-index: 30 !important;
+    display: none !important;
+  }
+  .is-blackout .blackout-shield { display: block !important; }
 
-    @media (orientation: portrait) {
-      .arashi-player.is-landscape-fs {
-        position: fixed !important;
-        top: 50% !important;
-        left: 50% !important;
-        width: 100vh !important;
-        width: 100dvh !important;
-        height: 100vw !important;
-        height: 100dvw !important;
-        max-width: none !important;
-        max-height: none !important;
-        transform: translate(-50%, -50%) rotate(90deg) !important;
-        z-index: 99999 !important;
-        background: #000 !important;
-      }
+  /* 完全横画面全画面（16:9維持・画面中央配置） */
+  .is-landscape-fs {
+    position: fixed !important;
+    inset: 0 !important;
+    top: 50% !important;
+    left: 50% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    background: #000 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 2147483640 !important;
+  }
+  @media (orientation: portrait) {
+    .is-landscape-fs {
+      width: 100vh !important;
+      width: 100dvh !important;
+      height: 100vw !important;
+      height: 100dvw !important;
+      transform: translate(-50%, -50%) rotate(90deg) !important;
     }
-    @media (orientation: landscape) {
-      .arashi-player.is-landscape-fs {
-        position: fixed !important;
-        top: 50% !important;
-        left: 50% !important;
-        width: 100vw !important;
-        width: 100dvw !important;
-        height: 100vh !important;
-        height: 100dvh !important;
-        transform: translate(-50%, -50%) rotate(0deg) !important;
-        z-index: 99999 !important;
-        background: #000 !important;
-      }
+  }
+  @media (orientation: landscape) {
+    .is-landscape-fs {
+      width: 100vw !important;
+      width: 100dvw !important;
+      height: 100vh !important;
+      height: 100dvh !important;
+      transform: translate(-50%, -50%) rotate(0deg) !important;
     }
+  }
+  .is-landscape-fs video {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    aspect-ratio: 16 / 9 !important;
+    object-fit: contain !important;
+  }
 
-    .movie-hashtags span { color: #1d9bf0; }
-
-    .arashi-blackout {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      background: #000000;
-      color: #ffffff;
-      z-index: 2147483647;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      font-size: 15px;
-      font-weight: bold;
-      letter-spacing: 0.05em;
-      padding: 20px;
-    }
-    body.is-blackout .arashi-blackout,
-    .arashi-blackout.active {
-      display: flex;
-    }
-      </style>
+  .arashi-blackout, .tgu-blackout {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    background: #000 !important;
+    color: #fff !important;
+    z-index: 2147483647 !important;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 15px;
+    font-weight: bold;
+    padding: 20px;
+  }
+  body.is-blackout .arashi-blackout,
+  body.is-blackout .tgu-blackout,
+  .arashi-blackout.active,
+  .tgu-blackout.active {
+    display: flex !important;
+  }
+</style>
 </head>
   <div id="arashiBlackout" class="arashi-blackout">
   画面録画・キャプチャ、または別画面への移動が検知されたため再生を停止しました。
@@ -525,136 +528,199 @@
 <div class="arashi-blackout tgu-blackout" aria-hidden="true"></div>
 <script>
 (() => {
-  const blackout = document.getElementById('arashiBlackout');
-  const players = document.querySelectorAll('.custom-video-player');
+  const blackoutEl = document.getElementById('arashiBlackout') || document.getElementById('tguBlackout');
+  const players = [];
+  let lockTimer = null;
 
-  const fmt = (sec) => {
-    if (!Number.isFinite(sec) || sec < 0) return '0:00';
-    const s = Math.floor(sec);
-    const m = Math.floor(s / 60);
-    const r = s % 60;
-    return `${m}:${String(r).padStart(2, '0')}`;
+  const fmtTime = (sec) => {
+    if (!Number.isFinite(sec) || sec < 0) return '-0:00';
+    const s = Math.floor(sec), m = Math.floor(s / 60), r = s % 60;
+    return `-${m}:${String(r).padStart(2, '0')}`;
   };
 
-  players.forEach((wrap) => {
+  const triggerBlackout = (active, holdMs = 0) => {
+    clearTimeout(lockTimer);
+    document.body.classList.toggle('is-blackout', active);
+    if (blackoutEl) blackoutEl.classList.toggle('active', active);
+    players.forEach(({ wrap, video }) => {
+      wrap.classList.toggle('is-blackout', active);
+      if (active && !video.paused) video.pause();
+    });
+    if (active && holdMs > 0) lockTimer = setTimeout(() => triggerBlackout(false), holdMs);
+  };
+
+  document.addEventListener('visibilitychange', () => { if (document.hidden) triggerBlackout(true); });
+  window.addEventListener('blur', () => triggerBlackout(true));
+  window.addEventListener('pagehide', () => triggerBlackout(true));
+  window.addEventListener('focus', () => { if (!document.hidden) triggerBlackout(false); });
+  document.addEventListener('contextmenu', (e) => e.preventDefault());
+  document.addEventListener('dragstart', (e) => e.preventDefault());
+
+  document.addEventListener('keydown', (e) => {
+    const k = e.key.toLowerCase();
+    if (
+      e.key === 'PrintScreen' ||
+      (e.metaKey && e.shiftKey && ['3', '4', '5', 's'].includes(k)) ||
+      (e.ctrlKey && e.shiftKey && ['s', 'i', 'j', 'c'].includes(k)) ||
+      (e.ctrlKey && ['s', 'u'].includes(k)) ||
+      e.key === 'F12'
+    ) {
+      e.preventDefault();
+      triggerBlackout(true, 4000);
+      if (navigator.clipboard?.writeText) navigator.clipboard.writeText('').catch(() => {});
+    }
+  });
+  document.addEventListener('keyup', (e) => { if (e.key === 'PrintScreen') triggerBlackout(true, 4000); });
+
+  if (navigator.mediaDevices?.getDisplayMedia) {
+    const orig = navigator.mediaDevices.getDisplayMedia.bind(navigator.mediaDevices);
+    navigator.mediaDevices.getDisplayMedia = (...args) => { triggerBlackout(true, 5000); return orig(...args); };
+  }
+
+  document.querySelectorAll('.arashi-player, .tgu-player, .custom-video-player').forEach((wrap) => {
     const video = wrap.querySelector('video');
     if (!video) return;
 
+    const sourceEl = video.querySelector('source');
+    const vUrl = wrap.dataset.v ? atob(wrap.dataset.v) : (sourceEl?.getAttribute('src') || video.getAttribute('src') || '');
+    const pUrl = wrap.dataset.p ? atob(wrap.dataset.p) : (video.getAttribute('poster') || '');
+
+    // HTML上のURL痕跡を即座にすべて消去
+    wrap.removeAttribute('data-v');
+    wrap.removeAttribute('data-p');
+    video.removeAttribute('src');
     video.removeAttribute('controls');
-    wrap.classList.add('arashi-player');
+    video.removeAttribute('poster');
+    video.setAttribute('controlsList', 'nodownload noplaybackrate');
+    video.setAttribute('disablePictureInPicture', '');
+    if (sourceEl) sourceEl.remove();
+
+    if (pUrl) {
+      fetch(pUrl).then(r => r.blob()).then(b => { video.poster = URL.createObjectURL(b); }).catch(() => {});
+    }
+
+    const placeholder = document.createComment('player-slot');
+    const shield = document.createElement('div');
+    shield.className = 'blackout-shield';
 
     const centerBtn = document.createElement('button');
     centerBtn.type = 'button';
     centerBtn.className = 'center-play-btn';
-    centerBtn.setAttribute('aria-label', '再生');
-    centerBtn.innerHTML = '▶';
+    centerBtn.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>';
 
     const bar = document.createElement('div');
     bar.className = 'control-bar';
-
     const playBtn = document.createElement('button');
     playBtn.type = 'button';
     playBtn.className = 'ctrl-btn';
     playBtn.textContent = '▶';
-
     const seekWrap = document.createElement('div');
     seekWrap.className = 'seek-wrap';
-    const seek = document.createElement('input');
-    seek.type = 'range';
-    seek.className = 'seek-bar';
-    seek.min = 0;
-    seek.max = 100;
-    seek.value = 0;
-    seekWrap.appendChild(seek);
-
-    const timeEl = document.createElement('span');
-    timeEl.className = 'time-remaining';
-    timeEl.textContent = '-0:00';
-
+    const seekBar = document.createElement('input');
+    seekBar.type = 'range';
+    seekBar.className = 'seek-bar';
+    seekBar.min = '0';
+    seekBar.max = '1000';
+    seekBar.value = '0';
+    seekWrap.appendChild(seekBar);
+    const timeRem = document.createElement('span');
+    timeRem.className = 'time-remaining';
+    timeRem.textContent = '-0:00';
     const fsBtn = document.createElement('button');
     fsBtn.type = 'button';
     fsBtn.className = 'ctrl-btn';
     fsBtn.textContent = '⛶';
 
-    const shield = document.createElement('div');
-    shield.className = 'blackout-shield';
+    bar.append(playBtn, seekWrap, timeRem, fsBtn);
+    wrap.append(shield, centerBtn, bar);
+    let blobLoaded = false;
+    let loading = false;
 
-    bar.append(playBtn, seekWrap, timeEl, fsBtn);
-    wrap.append(centerBtn, bar, shield);
+    const loadBlobVideo = async () => {
+      if (blobLoaded || loading || !vUrl) return;
+      loading = true;
+      try {
+        const res = await fetch(vUrl);
+        const blob = await res.blob();
+        video.src = URL.createObjectURL(blob);
+        blobLoaded = true;
+      } catch (_) {
+        video.src = vUrl;
+        blobLoaded = true;
+      } finally {
+        loading = false;
+      }
+    };
 
-    const togglePlay = () => {
+    const enterFullLandscape = async () => {
+      if (!wrap.classList.contains('is-landscape-fs')) {
+        wrap.parentNode?.insertBefore(placeholder, wrap);
+        document.body.appendChild(wrap);
+        wrap.classList.add('is-landscape-fs');
+      }
+      try {
+        if (!document.fullscreenElement && wrap.requestFullscreen) await wrap.requestFullscreen();
+        if (screen.orientation?.lock) await screen.orientation.lock('landscape');
+      } catch (_) {}
+    };
+
+    const exitFullLandscape = async () => {
+      if (wrap.classList.contains('is-landscape-fs')) {
+        wrap.classList.remove('is-landscape-fs');
+        if (placeholder.parentNode) {
+          placeholder.parentNode.insertBefore(wrap, placeholder);
+          placeholder.remove();
+        }
+      }
+      try {
+        if (screen.orientation?.unlock) screen.orientation.unlock();
+        if (document.fullscreenElement) await document.exitFullscreen();
+      } catch (_) {}
+    };
+
+    const togglePlay = async () => {
       if (video.paused) {
-        players.forEach((other) => {
-          const ov = other.querySelector('video');
-          if (ov && ov !== video && !ov.paused) ov.pause();
-        });
-        video.play().catch(() => {});
+        players.forEach((p) => { if (p.video !== video && !p.video.paused) p.video.pause(); });
+        await loadBlobVideo();
+        try {
+          await video.play();
+          await enterFullLandscape();
+        } catch (_) {}
       } else {
         video.pause();
       }
     };
 
-    centerBtn.addEventListener('click', (e) => { e.stopPropagation(); togglePlay(); });
-    playBtn.addEventListener('click', (e) => { e.stopPropagation(); togglePlay(); });
-    wrap.addEventListener('click', () => {
-      if (!video.paused) video.pause();
+    centerBtn.addEventListener('click', togglePlay);
+    playBtn.addEventListener('click', togglePlay);
+    wrap.addEventListener('click', (e) => { if (e.target === wrap || e.target === shield) togglePlay(); });
+
+    fsBtn.addEventListener('click', () => {
+      if (wrap.classList.contains('is-landscape-fs')) exitFullLandscape();
+      else enterFullLandscape();
     });
 
-    video.addEventListener('play', () => {
-      wrap.classList.add('is-playing');
-      playBtn.textContent = '❚❚';
-      if (window.matchMedia('(max-width: 768px)').matches) {
-        wrap.classList.add('is-landscape-fs');
-        screen.orientation?.lock?.('landscape').catch(() => {});
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement && wrap.classList.contains('is-landscape-fs')) {
+        exitFullLandscape();
       }
     });
 
-    const onStop = () => {
-      wrap.classList.remove('is-playing');
-      playBtn.textContent = '▶';
-    };
-    video.addEventListener('pause', onStop);
-    video.addEventListener('ended', () => {
-      onStop();
-      wrap.classList.remove('is-landscape-fs');
-    });
-
+    video.addEventListener('play', () => { wrap.classList.add('is-playing'); playBtn.textContent = '❚❚'; });
+    video.addEventListener('pause', () => { wrap.classList.remove('is-playing'); playBtn.textContent = '▶'; });
+    video.addEventListener('ended', () => { wrap.classList.remove('is-playing'); playBtn.textContent = '▶'; exitFullLandscape(); });
     video.addEventListener('timeupdate', () => {
-      if (!video.duration) return;
-      seek.value = (video.currentTime / video.duration) * 100;
-      timeEl.textContent = '-' + fmt(video.duration - video.currentTime);
-    });
-
-    seek.addEventListener('input', () => {
-      if (!video.duration) return;
-      video.currentTime = (seek.value / 100) * video.duration;
-    });
-
-    fsBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      if (window.matchMedia('(max-width: 768px)').matches) {
-        wrap.classList.toggle('is-landscape-fs');
-      } else if (document.fullscreenElement) {
-        document.exitFullscreen?.().catch(() => {});
-      } else {
-        wrap.requestFullscreen?.().catch(() => {});
+      if (video.duration) {
+        seekBar.value = String(Math.round((video.currentTime / video.duration) * 1000));
+        timeRem.textContent = fmtTime(video.duration - video.currentTime);
       }
     });
-  });
-
-  const setBlackout = (active) => {
-    document.body.classList.toggle('is-blackout', active);
-    blackout?.classList.toggle('active', active);
-    players.forEach((p) => {
-      p.classList.toggle('is-blackout', active);
-      const v = p.querySelector('video');
-      if (active && v && !v.paused) v.pause();
+    seekBar.addEventListener('input', () => {
+      if (video.duration) video.currentTime = (Number(seekBar.value) / 1000) * video.duration;
     });
-  };
 
-  document.addEventListener('visibilitychange', () => setBlackout(document.hidden));
-  window.addEventListener('blur', () => setBlackout(true));
-  window.addEventListener('focus', () => setBlackout(false));
+    players.push({ wrap, video });
+  });
 })();
 </script>
 </body>
