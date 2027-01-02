@@ -537,7 +537,7 @@
   <footer class="footer">
     <p>&copy; ARASHI LOVERS ALL Rights Reserved.</p>
   </footer>
-<script>
+  <script>
 document.addEventListener('DOMContentLoaded', () => {
   const players = document.querySelectorAll('.custom-video-player');
   let hideTimeout = null;
@@ -570,7 +570,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <span class="time-display">-00:00</span>
       <button class="ctrl-btn fullscreen-btn"><svg class="icon-expand" viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg><svg class="icon-compress" viewBox="0 0 24 24" style="display:none;"><path d="M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z"/></svg></button>
     `;
-        const blackout = document.createElement('div');
+    const blackout = document.createElement('div');
     blackout.className = 'blackout-overlay';
     blackout.style.cssText = 'position:absolute;inset:0;background:#000;display:none;z-index:999;pointer-events:none;';
     player.append(centerBtn, controlsBar, blackout);
@@ -614,30 +614,27 @@ document.addEventListener('DOMContentLoaded', () => {
       syncFsIcon();
     };
 
-    const showTemp = () => {
-      if (video.paused) return;
-      controlsBar.classList.add('visible');
+    // 表示したあと、再生中・一時停止中に関わらず自動フェードアウト
+    const showAndAutoFade = (delay = 1200) => {
       clearTimeout(hideTimeout);
-      hideTimeout = setTimeout(() => controlsBar.classList.remove('visible'), 2000);
+      centerBtn.classList.remove('fade-out');
+      controlsBar.classList.add('visible');
+      hideTimeout = setTimeout(() => {
+        centerBtn.classList.add('fade-out');
+        controlsBar.classList.remove('visible');
+      }, delay);
     };
 
     const updateState = () => {
-      clearTimeout(hideTimeout);
       if (video.paused) {
-        centerBtn.classList.remove('fade-out');
-        controlsBar.classList.add('visible');
         iconPlay.style.display = 'block';
         iconPause.style.display = 'none';
       } else {
         iconPlay.style.display = 'none';
         iconPause.style.display = 'block';
-        centerBtn.classList.remove('fade-out');
-        controlsBar.classList.add('visible');
-        hideTimeout = setTimeout(() => {
-          centerBtn.classList.add('fade-out');
-          controlsBar.classList.remove('visible');
-        }, 1200);
       }
+      // 再生しても一時停止しても、表示後に自動でフェードアウト
+      showAndAutoFade(1200);
     };
 
     const togglePlay = async () => {
@@ -650,13 +647,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     centerBtn.addEventListener('click', e => { e.stopPropagation(); togglePlay(); });
     playPauseBtn.addEventListener('click', e => { e.stopPropagation(); togglePlay(); });
+
+    // 画面タップ時は表示/非表示を切り替え（表示されたらまた自動でフェードアウト）
     video.addEventListener('click', () => {
-      if (video.paused) togglePlay();
-      else if (controlsBar.classList.contains('visible')) {
+      if (controlsBar.classList.contains('visible') || !centerBtn.classList.contains('fade-out')) {
+        clearTimeout(hideTimeout);
         centerBtn.classList.add('fade-out');
         controlsBar.classList.remove('visible');
-        clearTimeout(hideTimeout);
-      } else showTemp();
+      } else {
+        showAndAutoFade(2000);
+      }
     });
 
     video.addEventListener('play', updateState);
@@ -674,7 +674,7 @@ document.addEventListener('DOMContentLoaded', () => {
     seekBar.addEventListener('input', e => {
       e.stopPropagation();
       if (video.duration) video.currentTime = (seekBar.value / 100) * video.duration;
-      if (!video.paused) showTemp();
+      showAndAutoFade(2000);
     });
 
     muteBtn.addEventListener('click', e => {
@@ -682,18 +682,18 @@ document.addEventListener('DOMContentLoaded', () => {
       video.muted = !video.muted;
       iconVol.style.display = video.muted ? 'none' : 'block';
       iconMute.style.display = video.muted ? 'block' : 'none';
-      if (!video.paused) showTemp();
+      showAndAutoFade(2000);
     });
 
     fullscreenBtn.addEventListener('click', async e => {
       e.stopPropagation();
       isFs() ? await exitFs() : await enterFs();
-      if (!video.paused) showTemp();
+      showAndAutoFade(2000);
     });
 
     document.addEventListener('fullscreenchange', syncFsIcon);
     document.addEventListener('webkitfullscreenchange', syncFsIcon);
-    player.addEventListener('mousemove', () => { if (!video.paused) showTemp(); });
+    player.addEventListener('mousemove', () => showAndAutoFade(2000));
   });
 
   const triggerBlackout = hide => {
