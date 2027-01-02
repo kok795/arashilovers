@@ -537,7 +537,7 @@
   <footer class="footer">
     <p>&copy; ARASHI LOVERS ALL Rights Reserved.</p>
   </footer>
- <script>
+<script>
 document.addEventListener('DOMContentLoaded', () => {
   const players = document.querySelectorAll('.custom-video-player');
   let hideTimeout = null;
@@ -614,31 +614,54 @@ document.addEventListener('DOMContentLoaded', () => {
       syncFsIcon();
     };
 
-    const hideAllUI = () => {
-      clearTimeout(hideTimeout);
+    const hideCenterBtn = () => {
       centerBtn.classList.add('fade-out');
       centerBtn.style.opacity = '0';
       centerBtn.style.pointerEvents = 'none';
+    };
+
+    const showCenterBtn = () => {
+      centerBtn.classList.remove('fade-out');
+      centerBtn.style.opacity = '1';
+      centerBtn.style.pointerEvents = 'auto';
+    };
+
+    const hideBar = () => {
       controlsBar.classList.remove('visible');
       controlsBar.style.opacity = '0';
       controlsBar.style.pointerEvents = 'none';
     };
 
-    const showAndAutoFade = (delay = 1500) => {
-      clearTimeout(hideTimeout);
-      centerBtn.classList.remove('fade-out');
-      centerBtn.style.opacity = '1';
-      centerBtn.style.pointerEvents = 'auto';
+    const showBar = () => {
       controlsBar.classList.add('visible');
       controlsBar.style.opacity = '1';
       controlsBar.style.pointerEvents = 'auto';
-      hideTimeout = setTimeout(hideAllUI, delay);
+    };
+
+    const showUIAndAutoFade = (delay = 1500) => {
+      clearTimeout(hideTimeout);
+      if (video.paused) {
+        // 停止中は中央再生ボタンと再生バーの両方を表示し、一定時間後に両方フェードアウト
+        showCenterBtn();
+        showBar();
+        hideTimeout = setTimeout(() => {
+          hideCenterBtn();
+          hideBar();
+        }, delay);
+      } else {
+        // 再生中は中央再生ボタンをすぐ消し、再生バーだけを表示して一定時間後にフェードアウト
+        hideCenterBtn();
+        showBar();
+        hideTimeout = setTimeout(() => {
+          hideBar();
+        }, delay);
+      }
     };
 
     const updateState = () => {
       iconPlay.style.display = video.paused ? 'block' : 'none';
       iconPause.style.display = video.paused ? 'none' : 'block';
-      showAndAutoFade(1200);
+      showUIAndAutoFade(1500);
     };
 
     const togglePlay = async () => {
@@ -653,9 +676,9 @@ document.addEventListener('DOMContentLoaded', () => {
     playPauseBtn.addEventListener('click', e => { e.stopPropagation(); togglePlay(); });
     controlsBar.addEventListener('click', e => e.stopPropagation());
 
-    // 画面のどこを押しても再生ボタンと再生バーがフェードインし、一定時間後にフェードアウト
+    // 画面のどこを押してもUI表示（再生中は再生バーのみ、停止中は再生ボタン＋再生バー）
     player.addEventListener('click', () => {
-      showAndAutoFade(1500);
+      showUIAndAutoFade(1500);
     });
 
     video.addEventListener('play', updateState);
@@ -673,7 +696,7 @@ document.addEventListener('DOMContentLoaded', () => {
     seekBar.addEventListener('input', e => {
       e.stopPropagation();
       if (video.duration) video.currentTime = (seekBar.value / 100) * video.duration;
-      showAndAutoFade(2000);
+      showUIAndAutoFade(2000);
     });
 
     muteBtn.addEventListener('click', e => {
@@ -681,13 +704,13 @@ document.addEventListener('DOMContentLoaded', () => {
       video.muted = !video.muted;
       iconVol.style.display = video.muted ? 'none' : 'block';
       iconMute.style.display = video.muted ? 'block' : 'none';
-      showAndAutoFade(2000);
+      showUIAndAutoFade(2000);
     });
 
     fullscreenBtn.addEventListener('click', async e => {
       e.stopPropagation();
       isFs() ? await exitFs() : await enterFs();
-      showAndAutoFade(2000);
+      showUIAndAutoFade(2000);
     });
 
     document.addEventListener('fullscreenchange', syncFsIcon);
