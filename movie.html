@@ -10,7 +10,29 @@
   <link rel="icon" type="image/png" sizes="32x32" href="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798009275/9da061aa9402d04ae3362753e6a30.jpg">
   <link rel="stylesheet" href="style.css">
   <style>
-      /* 全画面時の背景黒幕（16:9の余白を黒く埋める） */
+      /* プレイヤー全体の枠（通常時は16:9維持） */
+    .arashi-player,
+    .tgu-player,
+    .custom-video-player {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .arashi-player video,
+    .tgu-player video,
+    .custom-video-player video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* 全画面時の背景黒幕（16:9の余白を黒く埋める） */
     .fs-backdrop {
       position: fixed;
       inset: 0;
@@ -18,9 +40,11 @@
       z-index: 99998;
       display: none;
     }
-    .fs-backdrop.is-active { display: block; }
+    .fs-backdrop.is-active {
+      display: block;
+    }
 
-    /* 横画面16:9全画面表示（縦持ち端末時は90度回転して16:9最大化） */
+    /* 横画面16:9擬似全画面表示（縦持ち端末時は90度回転して16:9最大化） */
     .arashi-player.is-pseudo-fs,
     .tgu-player.is-pseudo-fs,
     .custom-video-player.is-pseudo-fs {
@@ -37,7 +61,6 @@
       background: #000 !important;
     }
 
-    /* 端末自体が横向きの時は回転せず16:9最大化 */
     @media (orientation: landscape) {
       .arashi-player.is-pseudo-fs,
       .tgu-player.is-pseudo-fs,
@@ -49,7 +72,7 @@
       }
     }
 
-    /* 標準フルスクリーン時の16:9維持 */
+    /* 標準フルスクリーン時（URLバー非表示・16:9維持） */
     .arashi-player:fullscreen,
     .tgu-player:fullscreen,
     .custom-video-player:fullscreen {
@@ -68,41 +91,46 @@
       aspect-ratio: 16 / 9;
     }
 
-    /* 中央の大きな再生ボタン */
+    /* 中央の大きな横長角丸再生ボタン（1枚目イメージ準拠） */
     .center-play-btn {
       position: absolute;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 64px;
-      height: 64px;
-      background: rgba(0, 0, 0, 0.6);
-      border: none;
-      border-radius: 50%;
+      width: 120px;
+      height: 76px;
+      background: rgba(70, 75, 82, 0.72);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      border-radius: 16px;
       color: #fff;
-      font-size: 24px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       z-index: 10;
       opacity: 1;
-      transition: opacity 0.35s ease;
+      transition: opacity 0.35s ease, transform 0.2s ease;
+    }
+    .center-play-btn svg {
+      width: 34px;
+      height: 34px;
+      fill: #fff;
+      margin-left: 4px;
     }
 
-    /* 下部コントロールバー */
+    /* 下部コントロールバー（2枚目イメージ準拠） */
     .control-bar {
       position: absolute;
       bottom: 0;
       left: 0;
       width: 100%;
-      height: 44px;
-      padding: 0 16px;
+      height: 46px;
+      padding: 0 18px;
       box-sizing: border-box;
-      background: rgba(45, 45, 45, 0.75);
+      background: rgba(95, 100, 108, 0.85);
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
       z-index: 20;
       opacity: 1;
       transition: opacity 0.35s ease;
@@ -117,6 +145,74 @@
     .custom-video-player.is-faded .control-bar {
       opacity: 0;
       pointer-events: none;
+    }
+
+    /* コントロール内のアイコンボタン */
+    .ctrl-btn {
+      background: none;
+      border: none;
+      color: #fff;
+      cursor: pointer;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+    .ctrl-btn svg {
+      width: 22px;
+      height: 22px;
+      fill: #fff;
+    }
+
+    /* シークバー */
+    .seek-bar {
+      flex: 1;
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.35);
+      border-radius: 3px;
+      outline: none;
+      cursor: pointer;
+    }
+    .seek-bar::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #fff;
+      cursor: pointer;
+    }
+    .seek-bar::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border: none;
+      border-radius: 50%;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    /* 残り時間表示 */
+    .time-display {
+      color: #fff;
+      font-size: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      font-variant-numeric: tabular-nums;
+      min-width: 52px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    /* 親要素のoverflow/transform干渉防止 */
+    .movie-card:has(.is-pseudo-fs),
+    .movie-grid:has(.is-pseudo-fs) {
+      transform: none !important;
+      filter: none !important;
+      overflow: visible !important;
     }
     </style>
 </head>
@@ -512,6 +608,19 @@
         if (backdrop) backdrop.classList.add('is-active');
         document.documentElement.style.overflow = 'hidden';
         document.body.style.overflow = 'hidden';
+
+        /* URLバーを極力隠す処理（FullScreen API優先 + スクロール補助） */
+        try {
+          window.scrollTo(0, 1);
+        } catch (e) {}
+        if (!document.fullscreenElement && targetPlayer.requestFullscreen) {
+          targetPlayer.requestFullscreen({ navigationUI: 'hide' }).then(function () {
+            if (screen.orientation && screen.orientation.lock) {
+              screen.orientation.lock('landscape').catch(function () {});
+            }
+          }).catch(function () {});
+        }
+
         var btn = targetPlayer.querySelector('.fs-btn');
         if (btn) btn.innerHTML = FS_EXIT_ICON;
       }
@@ -525,6 +634,9 @@
         if (backdrop) backdrop.classList.remove('is-active');
         document.documentElement.style.overflow = '';
         document.body.style.overflow = '';
+        if (screen.orientation && screen.orientation.unlock) {
+          try { screen.orientation.unlock(); } catch (e) {}
+        }
         if (document.fullscreenElement) {
           document.exitFullscreen().catch(function () {});
         }
@@ -560,28 +672,30 @@
         video.setAttribute('controlsList', 'nodownload noplaybackrate');
         video.setAttribute('disablePictureInPicture', '');
 
+        /* 1枚目イメージの横長角丸四角＋右向き再生三角 */
         var centerBtn = document.createElement('button');
         centerBtn.type = 'button';
         centerBtn.className = 'center-play-btn';
         centerBtn.setAttribute('aria-label', '再生');
-        centerBtn.textContent = '▶';
+        centerBtn.innerHTML = PLAY_ICON;
 
+        /* 2枚目イメージの並び順：再生/一時停止 → 音量 → シークバー → 残り時間 → 全画面 */
         var bar = document.createElement('div');
         bar.className = 'control-bar';
         bar.innerHTML =
           '<button type="button" class="ctrl-btn play-btn" aria-label="再生/一時停止">' + PLAY_ICON + '</button>' +
+          '<button type="button" class="ctrl-btn mute-btn" aria-label="ミュート">' + VOL_ON_ICON + '</button>' +
           '<input type="range" class="seek-bar" min="0" max="100" step="0.1" value="0" aria-label="シークバー">' +
           '<span class="time-display">-0:00</span>' +
-          '<button type="button" class="ctrl-btn mute-btn" aria-label="ミュート">' + VOL_ON_ICON + '</button>' +
           '<button type="button" class="ctrl-btn fs-btn" aria-label="全画面">' + FS_ENTER_ICON + '</button>';
 
         player.appendChild(centerBtn);
         player.appendChild(bar);
 
         var playBtn = bar.querySelector('.play-btn');
+        var muteBtn = bar.querySelector('.mute-btn');
         var seekBar = bar.querySelector('.seek-bar');
         var timeDisp = bar.querySelector('.time-display');
-        var muteBtn = bar.querySelector('.mute-btn');
         var fsBtn = bar.querySelector('.fs-btn');
 
         var fadeTimer = null;
@@ -642,7 +756,7 @@
         });
 
         video.addEventListener('play', function () {
-          centerBtn.textContent = '❚❚';
+          centerBtn.innerHTML = PAUSE_ICON;
           playBtn.innerHTML = PAUSE_ICON;
           enterLandscapeFs(player);
           startFadeOut(400);
@@ -651,20 +765,23 @@
         video.addEventListener('pause', function () {
           clearTimeout(fadeTimer);
           player.classList.remove('is-faded');
-          centerBtn.textContent = '▶';
+          centerBtn.innerHTML = PLAY_ICON;
           playBtn.innerHTML = PLAY_ICON;
         });
 
         video.addEventListener('ended', function () {
           clearTimeout(fadeTimer);
           player.classList.remove('is-faded');
-          centerBtn.textContent = '▶';
+          centerBtn.innerHTML = PLAY_ICON;
           playBtn.innerHTML = PLAY_ICON;
         });
 
         video.addEventListener('timeupdate', function () {
           if (!video.duration) return;
-          seekBar.value = (video.currentTime / video.duration) * 100;
+          var pct = (video.currentTime / video.duration) * 100;
+          seekBar.value = pct;
+          seekBar.style.background =
+            'linear-gradient(to right, #fff ' + pct + '%, rgba(255,255,255,0.35) ' + pct + '%)';
           timeDisp.textContent = '-' + formatTime(video.duration - video.currentTime);
         });
 
@@ -683,7 +800,7 @@
 
         fsBtn.addEventListener('click', function (e) {
           e.stopPropagation();
-          if (player.classList.contains('is-pseudo-fs')) {
+          if (player.classList.contains('is-pseudo-fs') || document.fullscreenElement) {
             exitAllFullscreen();
           } else {
             enterLandscapeFs(player);
