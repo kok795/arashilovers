@@ -358,26 +358,46 @@
       </div>
     </section>
     <!-- ================= MUSIC VIDEO セクション ================= -->
-   <section class="movie-section">
-      <h2 class="section-title">MUSIC VIDEO <span>ミュージックビデオ</span></h2>
-      <div class="movie-grid">
-                <!-- MV 1：NOW or NEVER -->
-        <article class="movie-card">
-          <div class="custom-video-player">
-            <video poster="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798848488/thumbnail-QqYUJ_iBmJ4-1280x720.jpg" playsinline preload="metadata" oncontextmenu="return false;">
-              <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798853985/ARASHI_-_NOW_or_NEVER_Official_Music_Video.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="movie-info">
-            <span class="category">MUSIC VIDEO</span>
-            <h3>ARASHI - NOW or NEVER[Official Music Video]</h3>
-            <p>
-              ARASHI - NOW or NEVER [Official Music Video]<br>
-              2017.11.08 Release<br>
-            </p>
-            <div class="movie-hashtags"><span>#嵐</span> <span>#ARASHI</span> <span>#NOWorNEVER</span></div>
-          </div>
-        </article>
+  <section class="movie-section">
+  <h2 class="section-title">MUSIC VIDEO <span>ミュージックビデオ</span></h2>
+  <div class="movie-grid">
+    <!-- MV 1：NOW or NEVER -->
+    <article class="movie-card">
+      <div class="custom-video-player">
+        <video poster="https://res.cloudinary.com/b1q6fpjt/image/upload/v1798848488/thumbnail-QqYUJ_iBmJ4-1280x720.jpg" playsinline preload="metadata" oncontextmenu="return false;">
+          <source src="https://res.cloudinary.com/b1q6fpjt/video/upload/v1798853985/ARASHI_-_NOW_or_NEVER_Official_Music_Video.mp4" type="video/mp4">
+        </video>
+        
+        <!-- 中央の再生ボタン -->
+        <button type="button" class="center-play-btn" aria-label="再生">▶</button>
+        
+        <!-- 下部コントロールバー -->
+        <div class="controls-bar">
+          <button type="button" class="play-pause-btn">▶</button>
+          <input type="range" class="seek-bar" value="0" min="0" step="0.1">
+          <span class="time-display">-0:00</span>
+          <button type="button" class="mute-btn">🔊</button>
+          <button type="button" class="fullscreen-btn">⛶</button>
+        </div>
+
+        <!-- ブラックアウト保護用オーバーレイ -->
+        <div class="blackout-overlay"></div>
+      </div>
+
+      <div class="movie-info">
+        <span class="category">MUSIC VIDEO</span>
+        <h3>ARASHI - NOW or NEVER [Official Music Video]</h3>
+        <p>
+          ARASHI - NOW or NEVER [Official Music Video]<br>
+          2017.11.08 Release
+        </p>
+        <div class="movie-hashtags">
+          <span>#嵐</span> <span>#ARASHI</span> <span>#NOWorNEVER</span>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
           <!-- MV 2：Power of The Paradise -->
         <article class="movie-card">
           <div class="custom-video-player">
