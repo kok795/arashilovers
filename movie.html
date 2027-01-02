@@ -70,8 +70,7 @@
   aspect-ratio: 16 / 9;
   object-fit: contain;
 }
-
-/* 中央の角丸半透明再生ボタン */
+/* 中央の角丸半透明再生ボタン（確実にフェードイン・フェードアウトする設定） */
 .center-play-btn {
   position: absolute;
   top: 50%;
@@ -82,19 +81,21 @@
   background: rgba(80, 82, 86, 0.65);
   border: 2.5px solid rgba(255, 255, 255, 0.85);
   border-radius: 16px;
-  display: flex;
+  display: flex !important;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   z-index: 10;
   backdrop-filter: blur(2px);
   opacity: 1;
-  transition: opacity 0.3s ease, transform 0.15s ease, background 0.15s ease;
+  visibility: visible;
+  transition: opacity 0.35s ease, visibility 0.35s ease, transform 0.15s ease, background 0.15s ease !important;
 }
 
 .center-play-btn.fade-out {
-  opacity: 0;
-  pointer-events: none;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
 }
 
 .center-play-btn:hover {
@@ -108,7 +109,6 @@
   fill: #fff;
   margin-left: 4px;
 }
-
 /* 下部コントロールバー（フェードアウト対応） */
 .controls-bar {
   position: absolute;
